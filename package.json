@@ -9,6 +9,7 @@
     "dev": "node scripts/generate-chrome-locales.js && vite build --watch --mode development",
     "build": "npm run clean && node scripts/generate-chrome-locales.js && vite build",
     "build:dev": "node scripts/generate-chrome-locales.js && vite build --mode development",
+    "zip": "npm run build && node scripts/zip.js",
     "preview": "vite preview",
     "clean": "node -e \"import('fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
     "i18n": "node scripts/generate-chrome-locales.js"
