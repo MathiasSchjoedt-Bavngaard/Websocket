@@ -1016,12 +1016,48 @@
     "description": "Translation for popup.status.disabled"
   },
   "popup_status_activeOnNewPages": {
-    "message": "Actif sur les nouvelles pages",
+    "message": "Actif sur les sites autorisés",
     "description": "Translation for popup.status.activeOnNewPages"
   },
   "popup_status_disabledOnNewPages": {
-    "message": "Désactivé sur les nouvelles pages",
+    "message": "Désactivé sur tous les sites",
     "description": "Translation for popup.status.disabledOnNewPages"
+  },
+  "popup_allowedSites_title": {
+    "message": "Sites autorisés",
+    "description": "Translation for popup.allowedSites.title"
+  },
+  "popup_allowedSites_placeholder": {
+    "message": "ex. localhost:3000 ou *.exemple.fr",
+    "description": "Translation for popup.allowedSites.placeholder"
+  },
+  "popup_allowedSites_add": {
+    "message": "Ajouter",
+    "description": "Translation for popup.allowedSites.add"
+  },
+  "popup_allowedSites_allowCurrent": {
+    "message": "Autoriser ce site",
+    "description": "Translation for popup.allowedSites.allowCurrent"
+  },
+  "popup_allowedSites_removeCurrent": {
+    "message": "Retirer ce site",
+    "description": "Translation for popup.allowedSites.removeCurrent"
+  },
+  "popup_allowedSites_empty": {
+    "message": "Aucun site autorisé — capture désactivée partout.",
+    "description": "Translation for popup.allowedSites.empty"
+  },
+  "popup_allowedSites_invalid": {
+    "message": "Domaine ou hôte invalide",
+    "description": "Translation for popup.allowedSites.invalid"
+  },
+  "popup_allowedSites_added": {
+    "message": "Ajouté — rechargez l'onglet pour activer",
+    "description": "Translation for popup.allowedSites.added"
+  },
+  "popup_allowedSites_removed": {
+    "message": "Retiré des sites autorisés",
+    "description": "Translation for popup.allowedSites.removed"
   },
   "popup_openDevTools": {
     "message": "Ouvrir le panneau DevTools",

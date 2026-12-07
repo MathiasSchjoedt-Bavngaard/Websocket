@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import i18n, { t, initForPopup } from "../utils/i18n.js";
-import { Power, MonitorSpeaker, Send, Ban, SquareActivity, Activity } from "lucide-react";
+import { normalizeSitePattern, getHostFromUrl, isUrlAllowed } from "../utils/allowedSites.js";
+import { Power, MonitorSpeaker, Send, Ban, SquareActivity, Activity, Shield, Plus, Trash2 } from "lucide-react";
 
 const extensionVersion = chrome.runtime.getManifest().version;
 
 const Popup = () => {
-  const [isEnabled, setIsEnabled] = useState(true);
+  const [isEnabled, setIsEnabled] = useState(false);
+  const [allowedSites, setAllowedSites] = useState([]);
+  const [siteInput, setSiteInput] = useState("");
+  const [currentTabUrl, setCurrentTabUrl] = useState(null);
   const [isMonitoring, setIsMonitoring] = useState(true);
   const [isBlocking, setIsBlocking] = useState(false);
   const [statusFeedback, setStatusFeedback] = useState("");
@@ -25,10 +29,24 @@ const Popup = () => {
         // Initialize popup language settings (prioritize browser language)
         await initForPopup();
 
-        // Load extension state
-        chrome.storage.local.get(["websocket-proxy-enabled"], (result) => {
-          setIsEnabled(result["websocket-proxy-enabled"] !== false); // Enabled by default
-          setIsLoading(false);
+        // Load extension state & allowed sites (OFF by default)
+        chrome.storage.local.get(
+          ["websocket-proxy-enabled", "websocket-allowed-sites"],
+          (result) => {
+            setIsEnabled(result["websocket-proxy-enabled"] === true);
+            setAllowedSites(
+              Array.isArray(result["websocket-allowed-sites"])
+                ? result["websocket-allowed-sites"]
+                : []
+            );
+            setIsLoading(false);
+          }
+        );
+
+        // Detect active tab URL for quick 1-click allow/remove
+        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+          const url = tabs?.[0]?.url || null;
+          setCurrentTabUrl(url);
         });
 
         // Sync live monitoring & blocking state from background
@@ -70,6 +88,45 @@ const Popup = () => {
       type: "toggle-extension",
       enabled: newState,
     });
+  };
+
+  // Persist allowed sites list
+  const saveAllowedSites = (nextSites) => {
+    setAllowedSites(nextSites);
+    chrome.storage.local.set({ "websocket-allowed-sites": nextSites });
+  };
+
+  const currentTabHost = getHostFromUrl(currentTabUrl);
+  const isCurrentSiteAllowed = currentTabUrl ? isUrlAllowed(currentTabUrl, allowedSites) : false;
+
+  const handleAddSite = (e) => {
+    e.preventDefault();
+    const normalized = normalizeSitePattern(siteInput);
+    if (!normalized) {
+      showFeedback(t("popup.allowedSites.invalid"));
+      return;
+    }
+    if (!allowedSites.includes(normalized)) {
+      saveAllowedSites([...allowedSites, normalized]);
+    }
+    setSiteInput("");
+    showFeedback(t("popup.allowedSites.added"));
+  };
+
+  const handleRemoveSite = (site) => {
+    const nextSites = allowedSites.filter((item) => item !== site);
+    saveAllowedSites(nextSites);
+    showFeedback(t("popup.allowedSites.removed"));
+  };
+
+  const handleToggleCurrentSite = () => {
+    if (!currentTabHost) return;
+    if (allowedSites.includes(currentTabHost)) {
+      handleRemoveSite(currentTabHost);
+    } else if (!isCurrentSiteAllowed) {
+      saveAllowedSites([...allowedSites, currentTabHost]);
+      showFeedback(t("popup.allowedSites.added"));
+    }
   };
 
   // Helper to get current active tabId
@@ -220,6 +277,68 @@ const Popup = () => {
             />
           </button>
         </div>
+      </div>
+
+      {/* Allowed Sites card */}
+      <div style={styles.allowedSitesCard}>
+        <div style={styles.allowedSitesHeader}>
+          <div style={styles.allowedSitesTitleRow}>
+            <Shield size={15} style={{ color: "#38bdf8", flexShrink: 0 }} />
+            <span style={styles.allowedSitesTitle}>{t("popup.allowedSites.title")}</span>
+            <span style={styles.allowedSitesCount}>{allowedSites.length}</span>
+          </div>
+          {currentTabHost && (
+            <button
+              type="button"
+              onClick={handleToggleCurrentSite}
+              disabled={isCurrentSiteAllowed && !allowedSites.includes(currentTabHost)}
+              style={{
+                ...styles.currentSiteButton,
+                ...(allowedSites.includes(currentTabHost)
+                  ? styles.currentSiteButtonRemove
+                  : styles.currentSiteButtonAdd),
+              }}
+              title={currentTabHost}
+            >
+              {allowedSites.includes(currentTabHost)
+                ? t("popup.allowedSites.removeCurrent")
+                : `+ ${currentTabHost}`}
+            </button>
+          )}
+        </div>
+
+        <form onSubmit={handleAddSite} style={styles.addSiteForm}>
+          <input
+            type="text"
+            value={siteInput}
+            onChange={(e) => setSiteInput(e.target.value)}
+            placeholder={t("popup.allowedSites.placeholder")}
+            style={styles.addSiteInput}
+          />
+          <button type="submit" style={styles.addSiteButton} title={t("popup.allowedSites.add")}>
+            <Plus size={14} />
+          </button>
+        </form>
+
+        {allowedSites.length > 0 ? (
+          <div style={styles.allowedSitesList}>
+            {allowedSites.map((site) => (
+              <div key={site} style={styles.allowedSiteRow}>
+                <span style={styles.allowedSiteText} title={site}>{site}</span>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveSite(site)}
+                  style={styles.removeSiteButton}
+                  aria-label={`Remove ${site}`}
+                >
+                  <Trash2 size={12} />
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div style={styles.allowedSitesEmpty}>{t("popup.allowedSites.empty")}</div>
+        )}
       </div>
 
       {/* Action buttons */}
@@ -672,6 +791,140 @@ const styles = {
     position: "relative",
   },
   
+  // Allowed Sites section
+  allowedSitesCard: {
+    position: "relative",
+    zIndex: 1,
+    background: "rgba(30, 41, 59, 0.72)",
+    backdropFilter: "blur(10px)",
+    borderRadius: "14px",
+    padding: "12px 14px",
+    marginBottom: "14px",
+    border: "1px solid rgba(148, 163, 184, 0.2)",
+  },
+  allowedSitesHeader: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
+    marginBottom: "8px",
+  },
+  allowedSitesTitleRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    minWidth: 0,
+  },
+  allowedSitesTitle: {
+    fontSize: "12px",
+    fontWeight: "600",
+    color: "#f1f5f9",
+  },
+  allowedSitesCount: {
+    fontSize: "10px",
+    fontWeight: "700",
+    color: "#cbd5e1",
+    background: "rgba(148, 163, 184, 0.2)",
+    padding: "1px 6px",
+    borderRadius: "10px",
+  },
+  currentSiteButton: {
+    fontSize: "11px",
+    fontWeight: "600",
+    padding: "3px 8px",
+    borderRadius: "8px",
+    border: "1px solid transparent",
+    cursor: "pointer",
+    maxWidth: "155px",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+    transition: "all 0.2s ease",
+  },
+  currentSiteButtonAdd: {
+    background: "rgba(56, 189, 248, 0.16)",
+    color: "#7dd3fc",
+    borderColor: "rgba(56, 189, 248, 0.35)",
+  },
+  currentSiteButtonRemove: {
+    background: "rgba(200, 16, 46, 0.2)",
+    color: "#fda4af",
+    borderColor: "rgba(200, 16, 46, 0.45)",
+  },
+  addSiteForm: {
+    display: "flex",
+    gap: "6px",
+    marginBottom: "8px",
+  },
+  addSiteInput: {
+    flex: 1,
+    minWidth: 0,
+    background: "rgba(15, 23, 42, 0.75)",
+    color: "#f8fafc",
+    border: "1px solid rgba(148, 163, 184, 0.28)",
+    borderRadius: "8px",
+    padding: "6px 10px",
+    fontSize: "12px",
+    outline: "none",
+  },
+  addSiteButton: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "30px",
+    height: "30px",
+    borderRadius: "8px",
+    border: "1px solid rgba(56, 189, 248, 0.4)",
+    background: "rgba(56, 189, 248, 0.2)",
+    color: "#e0f2fe",
+    cursor: "pointer",
+    flexShrink: 0,
+  },
+  allowedSitesList: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    maxHeight: "92px",
+    overflowY: "auto",
+  },
+  allowedSiteRow: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
+    padding: "5px 8px",
+    borderRadius: "8px",
+    background: "rgba(15, 23, 42, 0.55)",
+    border: "1px solid rgba(148, 163, 184, 0.14)",
+  },
+  allowedSiteText: {
+    fontSize: "12px",
+    color: "#e2e8f0",
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+  removeSiteButton: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "22px",
+    height: "22px",
+    borderRadius: "6px",
+    border: "none",
+    background: "rgba(200, 16, 46, 0.18)",
+    color: "#fda4af",
+    cursor: "pointer",
+    flexShrink: 0,
+  },
+  allowedSitesEmpty: {
+    fontSize: "11px",
+    color: "rgba(203, 213, 225, 0.72)",
+    lineHeight: "1.4",
+    padding: "2px 2px",
+  },
+
   // Loading state
   loading: {
     textAlign: "center",

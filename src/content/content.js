@@ -15,12 +15,84 @@ if (window === window.top) {
   }
 }
 
-// Check if extension is enabled
-function checkExtensionEnabled() {
+// Check if a URL matches the user's explicit allowed-sites list (fail-closed)
+function isUrlAllowed(url, allowedSites) {
+  if (!url || !Array.isArray(allowedSites) || allowedSites.length === 0) {
+    return false;
+  }
+
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch (e) {
+    return false;
+  }
+
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return false;
+  }
+
+  const hostname = parsed.hostname.toLowerCase();
+  const hostWithPort = parsed.port ? `${hostname}:${parsed.port}` : hostname;
+
+  for (const rawEntry of allowedSites) {
+    if (typeof rawEntry !== "string") continue;
+    let pattern = rawEntry.trim().toLowerCase().replace(/^\*:\/\//, "");
+    if (!pattern) continue;
+
+    if (pattern.startsWith("*.")) {
+      const base = pattern.slice(2).split("/")[0].trim();
+      if (!base || base.includes("*")) continue;
+      const colonIdx = base.lastIndexOf(":");
+      const baseHost = colonIdx !== -1 ? base.slice(0, colonIdx) : base;
+      const basePort = colonIdx !== -1 ? base.slice(colonIdx + 1) : "";
+
+      if (basePort && parsed.port !== basePort) continue;
+      if (hostname.endsWith(`.${baseHost}`) && hostname.length > baseHost.length + 1) {
+        return true;
+      }
+      continue;
+    }
+
+    // Normalize full URL entries if any were stored
+    if (/^https?:\/\//i.test(pattern)) {
+      try {
+        const entryUrl = new URL(pattern);
+        pattern = entryUrl.port
+          ? `${entryUrl.hostname.toLowerCase()}:${entryUrl.port}`
+          : entryUrl.hostname.toLowerCase();
+      } catch (e) {
+        continue;
+      }
+    } else {
+      pattern = pattern.split("/")[0].trim();
+    }
+
+    if (pattern.includes(":")) {
+      if (hostWithPort === pattern) return true;
+    } else if (hostname === pattern) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+// Check if extension is explicitly enabled AND this site is on the allowlist (off by default)
+function checkShouldInject() {
   return new Promise((resolve) => {
-    chrome.storage.local.get(["websocket-proxy-enabled"], (result) => {
-      resolve(result["websocket-proxy-enabled"] !== false); // Default enabled
-    });
+    chrome.storage.local.get(
+      ["websocket-proxy-enabled", "websocket-allowed-sites"],
+      (result) => {
+        const enabled = result["websocket-proxy-enabled"] === true;
+        if (!enabled) {
+          resolve(false);
+          return;
+        }
+        const currentUrl = window.location && window.location.href;
+        resolve(isUrlAllowed(currentUrl, result["websocket-allowed-sites"]));
+      }
+    );
   });
 }
 
@@ -33,12 +105,69 @@ function generateMessageId() {
     .substr(2, 9)}_${frameContext.length}`;
 }
 
+// Compute exact page origin so fallback postMessage never targets "*"
+const expectedOrigin = (() => {
+  try {
+    if (window.location && window.location.origin && window.location.origin !== "null") {
+      return window.location.origin;
+    }
+    if (window.location && window.location.href) {
+      const parsed = new URL(window.location.href);
+      if (parsed.origin && parsed.origin !== "null") {
+        return parsed.origin;
+      }
+    }
+  } catch (e) {
+    // Ignore invalid URL
+  }
+  return null;
+})();
+
+function generateChannelToken() {
+  try {
+    if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+  } catch (e) {
+    // Fall back if crypto is unavailable
+  }
+  return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
+}
+
+const useMessageChannel = typeof MessageChannel === "function";
+const channelToken = generateChannelToken();
+let pagePort = null;
+const pendingControlMessages = [];
+const MAX_PENDING_CONTROL_MESSAGES = 50;
+
+function postToInjected(payload) {
+  try {
+    if (pagePort) {
+      pagePort.postMessage(payload);
+    } else if (useMessageChannel) {
+      if (pendingControlMessages.length >= MAX_PENDING_CONTROL_MESSAGES) {
+        pendingControlMessages.shift();
+      }
+      pendingControlMessages.push(payload);
+    } else {
+      window.postMessage(payload, expectedOrigin || "*");
+    }
+  } catch (error) {
+    // Ignore errors
+  }
+}
+
 // Inject using external file to avoid CSP inline script restrictions
 function injectWebSocketProxy() {
 
   try {
     const script = document.createElement("script");
     script.src = chrome.runtime.getURL("src/content/injected.js");
+    if (useMessageChannel) {
+      script.dataset.wsChannelToken = channelToken;
+    }
     script.onload = function () {
       this.remove(); // Clean up script tag
     };
@@ -51,121 +180,128 @@ function injectWebSocketProxy() {
   }
 }
 
-// Execute injection after checking extension status
-checkExtensionEnabled().then((enabled) => {
-  if (enabled) {
-    if (document.readyState === "loading") {
-      injectWebSocketProxy();
-    } else {
-      injectWebSocketProxy();
-    }
-    
-
-  } else {
+// Execute injection only when extension is enabled AND current site is explicitly allowed
+checkShouldInject().then((shouldInject) => {
+  if (shouldInject) {
+    injectWebSocketProxy();
   }
 });
 
-// Listen for messages from injected script
-window.addEventListener("message", (event) => {
+// Handle messages received from injected script (via private MessageChannel or fallback)
+function handleInjectedMessage(data) {
+  if (!data || data.source !== "websocket-proxy-injected") return;
+
+  // Handle batched events
+  if (data.type === "websocket-event-batch") {
+    const batch = data.payload;
+    if (!batch || !Array.isArray(batch)) return;
+
+    const batchWithIds = batch.map(item => {
+      // Generate ID if missing (should be present for messages, but safe to add)
+      // Also ensure timestamp and source are correct
+      return {
+        ...item,
+        messageId: item.messageId || generateMessageId(),
+        timestamp: item.timestamp || Date.now(),
+        source: "content-script", // Retag source for background
+      };
+    });
+
+    // Send batch to Background Script
+    chrome.runtime
+      .sendMessage({
+        type: "websocket-event-batch",
+        data: batchWithIds,
+        timestamp: Date.now(),
+        source: "content-script"
+      })
+      .catch(() => {
+         // Ignore errors
+      });
+
+    return;
+  }
+
+  // Handle keep-alive messages
+  if (data.type === "keep-alive") {
+    // Just acknowledge to keep connection alive
+    return;
+  }
+
+  // Add unique ID to message for deduplication
+  const messageId = generateMessageId();
+
+  const messageWithId = {
+    type: "websocket-event",
+    data: data.payload,
+    messageId: messageId,
+    timestamp: Date.now(),
+    source: "content-script",
+    frameContext: {
+      url: window.location.href,
+      stableId: (() => {
+        try {
+          const url = new URL(window.location.href);
+          return `${url.origin}${url.pathname}`;
+        } catch (e) {
+          return window.location.href;
+        }
+      })(),
+      isIframe: window !== window.top,
+      frameId: window !== window.top ? (() => {
+        try {
+          const url = new URL(window.location.href);
+          return `${url.origin}${url.pathname}`;
+        } catch (e) {
+          return window.location.href;
+        }
+      })() : null
+    }
+  };
+
+  // Send directly to DevTools Panel, also send to Background Script for data storage
+  chrome.runtime
+    .sendMessage(messageWithId)
+    .then(() => {
+      // Response handled successfully
+    })
+    .catch(() => {
+      // This is normal if no listener responds
+    });
+}
+
+// Listen for one-time MessageChannel handshake (or fallback messages when MessageChannel is unavailable)
+const onWindowMessage = (event) => {
   if (event.source !== window) return;
+  if (expectedOrigin && event.origin !== expectedOrigin) return;
   if (!event.data || !event.data.source) return;
 
-  if (event.data.source === "websocket-proxy-injected") {
-
-    // Handle batched events
-    if (event.data.type === "websocket-event-batch") {
-      const batch = event.data.payload;
-      if (!batch || !Array.isArray(batch)) return;
-
-      const batchWithIds = batch.map(item => {
-        // Generate ID if missing (should be present for messages, but safe to add)
-        // Also ensure timestamp and source are correct
-        return {
-          ...item,
-          messageId: item.messageId || generateMessageId(),
-          timestamp: item.timestamp || Date.now(),
-          source: "content-script", // Retag source for background
-        };
-      });
-
-      // Send batch to Background Script
-      chrome.runtime
-        .sendMessage({
-          type: "websocket-event-batch",
-          data: batchWithIds,
-          timestamp: Date.now(),
-          source: "content-script"
-        })
-        .catch(() => {
-           // Ignore errors
-        });
-
-      return;
-    }
-
-    // Handle keep-alive messages
-    if (event.data.type === "keep-alive") {
-      // Just acknowledge to keep connection alive
-      return;
-    }
-
-    // Handle active keep-alive from page context
-    if (event.data.type === "keep-alive-active") {
-      // Forward active keep-alive to background script
-      chrome.runtime.sendMessage({
-        type: "keep-alive-active",
-        timestamp: event.data.timestamp,
-        source: "page-context"
-      }).catch(() => {
-        // Ignore errors
-      });
-      return;
-    }
-
-    // Add unique ID to message for deduplication
-    const messageId = generateMessageId();
-    
-    const messageWithId = {
-      type: "websocket-event",
-      data: event.data.payload,
-      messageId: messageId,
-      timestamp: Date.now(),
-      source: "content-script",
-      frameContext: {
-        url: window.location.href,
-        stableId: (() => {
-          try {
-            const url = new URL(window.location.href);
-            return `${url.origin}${url.pathname}`;
-          } catch (e) {
-            return window.location.href;
-          }
-        })(),
-        isIframe: window !== window.top,
-        frameId: window !== window.top ? (() => {
-          try {
-            const url = new URL(window.location.href);
-            return `${url.origin}${url.pathname}`;
-          } catch (e) {
-            return window.location.href;
-          }
-        })() : null
-      }
+  if (
+    useMessageChannel &&
+    !pagePort &&
+    event.data.source === "websocket-proxy-handshake" &&
+    event.data.token === channelToken &&
+    event.ports &&
+    event.ports[0]
+  ) {
+    pagePort = event.ports[0];
+    pagePort.onmessage = (portEvent) => {
+      handleInjectedMessage(portEvent.data);
     };
-    
-
-
-    // Send directly to DevTools Panel, also send to Background Script for data storage
-    chrome.runtime
-      .sendMessage(messageWithId)
-      .then((response) => {
-        // Response handled successfully
-      })
-      .catch((error) => {
-        // This is normal if no listener responds
-      });
+    if (typeof window.removeEventListener === "function") {
+      window.removeEventListener("message", onWindowMessage);
+    }
+    while (pendingControlMessages.length > 0) {
+      pagePort.postMessage(pendingControlMessages.shift());
+    }
+    return;
   }
-});
+
+  if (!useMessageChannel) {
+    handleInjectedMessage(event.data);
+  }
+};
+window.addEventListener("message", onWindowMessage);
 
 // Listen for control messages from background script
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -173,11 +309,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   // Handle keep-alive messages
   if (message.type === "keep-alive") {
     // Forward keep-alive to injected script
-    window.postMessage({
+    postToInjected({
       source: "websocket-proxy-content",
       type: "keep-alive",
       timestamp: message.timestamp
-    }, "*");
+    });
     
     // Respond to background script
     sendResponse({ received: true });
@@ -187,118 +323,87 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   // Forward control commands to injected script
   switch (message.type) {
     case "start-monitoring":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "start-monitoring",
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "start-monitoring",
+      });
       break;
 
     case "stop-monitoring":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "stop-monitoring",
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "stop-monitoring",
+      });
       break;
 
     case "block-outgoing":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "block-outgoing",
-          enabled: message.enabled,
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "block-outgoing",
+        enabled: message.enabled,
+      });
       break;
 
     case "block-incoming":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "block-incoming",
-          enabled: message.enabled,
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "block-incoming",
+        enabled: message.enabled,
+      });
       break;
 
     case "ignore-connection":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "ignore-connection",
-          connectionId: message.connectionId,
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "ignore-connection",
+        connectionId: message.connectionId,
+      });
       break;
 
     case "unignore-connection":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "unignore-connection",
-          connectionId: message.connectionId,
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "unignore-connection",
+        connectionId: message.connectionId,
+      });
       break;
 
     case "resume-traffic-monitoring":
-      console.log("[WebSocket Proxy Content] Forwarding resume-traffic-monitoring to page");
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "resume-traffic-monitoring",
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "resume-traffic-monitoring",
+      });
       sendResponse({ success: true, forwarded: true });
       break;
 
     case "get-proxy-state":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "get-proxy-state",
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "get-proxy-state",
+      });
       break;
 
     case "simulate-message":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "simulate-message",
-          connectionId: message.connectionId,
-          message: message.message,
-          direction: message.direction,
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "simulate-message",
+        connectionId: message.connectionId,
+        message: message.message,
+        direction: message.direction,
+      });
       break;
 
     case "simulate-system-event":
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "simulate-system-event",
-          connectionId: message.connectionId,
-          eventType: message.eventType,
-          code: message.code,
-          reason: message.reason,
-          message: message.message,
-          errorType: message.errorType,
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "simulate-system-event",
+        connectionId: message.connectionId,
+        eventType: message.eventType,
+        code: message.code,
+        reason: message.reason,
+        message: message.message,
+        errorType: message.errorType,
+      });
       break;
 
     case "show-devtools-hint":
@@ -308,24 +413,18 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     case "create-manual-websocket":
       // Forward to injected script to create WebSocket connection
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "create-manual-websocket",
-          url: message.url,
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "create-manual-websocket",
+        url: message.url,
+      });
       break;
     // NEW: Reset proxyState to initial value
     case "reset-proxy-state": {
-      window.postMessage(
-        {
-          source: "websocket-proxy-content",
-          type: "reset-proxy-state",
-        },
-        "*"
-      );
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "reset-proxy-state",
+      });
       break;
     }
     default:

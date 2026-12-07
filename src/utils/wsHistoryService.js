@@ -34,6 +34,26 @@ class WSHistoryService {
     }
   }
 
+  // Strip credentials and sensitive query parameters before persisting URLs to disk
+  sanitizeUrlForStorage(url) {
+    try {
+      const parsed = new URL(url);
+      parsed.username = "";
+      parsed.password = "";
+
+      const sensitiveParamPattern =
+        /^(token|access_?token|id_?token|refresh_?token|auth|authorization|api_?key|key|secret|password|passwd|pwd|session|session_?id|sid|jwt|bearer|sig|signature|credential|cred)$/i;
+      for (const key of [...parsed.searchParams.keys()]) {
+        if (sensitiveParamPattern.test(key)) {
+          parsed.searchParams.delete(key);
+        }
+      }
+      return parsed.toString();
+    } catch {
+      return url;
+    }
+  }
+
   // Add new connection to history
   addConnection(url, connectionName = null) {
     if (!url || !url.trim()) {
@@ -41,7 +61,7 @@ class WSHistoryService {
     }
 
     const currentHistory = this.getHistory();
-    const normalizedUrl = url.trim();
+    const normalizedUrl = this.sanitizeUrlForStorage(url.trim());
     
     // Generate connection name if not provided
     const name = connectionName || this.generateConnectionName(normalizedUrl);

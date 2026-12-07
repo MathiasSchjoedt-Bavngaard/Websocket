@@ -74,6 +74,7 @@ const WebSocketPanel = () => {
       try {
         const response = await chrome.runtime.sendMessage({
           type: "get-existing-data",
+          tabId,
         });
 
         if (response && response.success) {

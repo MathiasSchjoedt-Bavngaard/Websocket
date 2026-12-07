@@ -1016,12 +1016,48 @@
     "description": "Translation for popup.status.disabled"
   },
   "popup_status_activeOnNewPages": {
-    "message": "Active on new pages",
+    "message": "Active on allowed sites",
     "description": "Translation for popup.status.activeOnNewPages"
   },
   "popup_status_disabledOnNewPages": {
-    "message": "Disabled on new pages",
+    "message": "Disabled on all sites",
     "description": "Translation for popup.status.disabledOnNewPages"
+  },
+  "popup_allowedSites_title": {
+    "message": "Allowed Sites",
+    "description": "Translation for popup.allowedSites.title"
+  },
+  "popup_allowedSites_placeholder": {
+    "message": "e.g. localhost:3000 or *.example.com",
+    "description": "Translation for popup.allowedSites.placeholder"
+  },
+  "popup_allowedSites_add": {
+    "message": "Add",
+    "description": "Translation for popup.allowedSites.add"
+  },
+  "popup_allowedSites_allowCurrent": {
+    "message": "Allow this site",
+    "description": "Translation for popup.allowedSites.allowCurrent"
+  },
+  "popup_allowedSites_removeCurrent": {
+    "message": "Remove this site",
+    "description": "Translation for popup.allowedSites.removeCurrent"
+  },
+  "popup_allowedSites_empty": {
+    "message": "No allowed sites yet — capture is blocked everywhere.",
+    "description": "Translation for popup.allowedSites.empty"
+  },
+  "popup_allowedSites_invalid": {
+    "message": "Invalid domain or host",
+    "description": "Translation for popup.allowedSites.invalid"
+  },
+  "popup_allowedSites_added": {
+    "message": "Added — reload the tab to activate",
+    "description": "Translation for popup.allowedSites.added"
+  },
+  "popup_allowedSites_removed": {
+    "message": "Removed from allowed sites",
+    "description": "Translation for popup.allowedSites.removed"
   },
   "popup_openDevTools": {
     "message": "Open DevTools Panel",

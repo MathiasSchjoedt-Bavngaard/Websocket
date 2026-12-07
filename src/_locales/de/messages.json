@@ -1012,12 +1012,48 @@
     "description": "Translation for popup.status.disabled"
   },
   "popup_status_activeOnNewPages": {
-    "message": "Aktiv auf neuen Seiten",
+    "message": "Aktiv auf erlaubten Seiten",
     "description": "Translation for popup.status.activeOnNewPages"
   },
   "popup_status_disabledOnNewPages": {
-    "message": "Deaktiviert auf neuen Seiten",
+    "message": "Auf allen Seiten deaktiviert",
     "description": "Translation for popup.status.disabledOnNewPages"
+  },
+  "popup_allowedSites_title": {
+    "message": "Erlaubte Seiten",
+    "description": "Translation for popup.allowedSites.title"
+  },
+  "popup_allowedSites_placeholder": {
+    "message": "z.B. localhost:3000 oder *.beispiel.de",
+    "description": "Translation for popup.allowedSites.placeholder"
+  },
+  "popup_allowedSites_add": {
+    "message": "Hinzufügen",
+    "description": "Translation for popup.allowedSites.add"
+  },
+  "popup_allowedSites_allowCurrent": {
+    "message": "Diese Seite erlauben",
+    "description": "Translation for popup.allowedSites.allowCurrent"
+  },
+  "popup_allowedSites_removeCurrent": {
+    "message": "Diese Seite entfernen",
+    "description": "Translation for popup.allowedSites.removeCurrent"
+  },
+  "popup_allowedSites_empty": {
+    "message": "Noch keine erlaubten Seiten — Erfassung überall deaktiviert.",
+    "description": "Translation for popup.allowedSites.empty"
+  },
+  "popup_allowedSites_invalid": {
+    "message": "Ungültige Domain oder Host",
+    "description": "Translation for popup.allowedSites.invalid"
+  },
+  "popup_allowedSites_added": {
+    "message": "Hinzugefügt — Tab neu laden zum Aktivieren",
+    "description": "Translation for popup.allowedSites.added"
+  },
+  "popup_allowedSites_removed": {
+    "message": "Von erlaubten Seiten entfernt",
+    "description": "Translation for popup.allowedSites.removed"
   },
   "popup_openDevTools": {
     "message": "DevTools-Panel öffnen",

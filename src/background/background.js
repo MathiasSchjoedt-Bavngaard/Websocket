@@ -1,12 +1,24 @@
 // Background script - Service Worker for Chrome Extension V3
 
-// Store WebSocket connection data
+// Store WebSocket connection data (bounded in-memory ring buffer)
+const MAX_STORED_EVENTS = 10000;
+
 let websocketData = {
   connections: [],
   isMonitoring: true, // Monitoring enabled by default
   blockOutgoing: false,
   blockIncoming: false,
 };
+
+function pushStoredEvent(eventData) {
+  websocketData.connections.push(eventData);
+  if (websocketData.connections.length > MAX_STORED_EVENTS) {
+    websocketData.connections.splice(
+      0,
+      websocketData.connections.length - MAX_STORED_EVENTS
+    );
+  }
+}
 
 // New: Maintain DevTools port <-> tabId mapping
 const devtoolsPorts = new Map(); // port -> tabId
@@ -72,18 +84,37 @@ chrome.runtime.onUpdateAvailable.addListener(() => {
   stopKeepAlive();
 });
 
-// Check if extension is enabled
+// Check if extension is enabled (off by default)
 async function isExtensionEnabled() {
   return new Promise((resolve) => {
     chrome.storage.local.get(["websocket-proxy-enabled"], (result) => {
-      resolve(result["websocket-proxy-enabled"] !== false); // Enabled by default
+      resolve(result["websocket-proxy-enabled"] === true);
     });
   });
 }
 
-// Listen for messages from DevTools Panel
+// Listen for messages from DevTools Panel, Popup, and Content Scripts
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  const tabId = message.tabId || sender.tab?.id;
+  const isFromContentScript = Boolean(sender && sender.tab);
+  const tabId = message.tabId || sender?.tab?.id;
+
+  // Reject privileged control commands if sent from a content script context
+  const privilegedTypes = new Set([
+    "start-monitoring",
+    "stop-monitoring",
+    "block-outgoing",
+    "block-incoming",
+    "open-simulate-panel",
+    "simulate-message",
+    "simulate-system-event",
+    "create-manual-websocket",
+    "resume-traffic-monitoring",
+    "toggle-extension",
+  ]);
+  if (isFromContentScript && privilegedTypes.has(message.type)) {
+    sendResponse({ success: false, error: "Forbidden from content script" });
+    return true;
+  }
 
   switch (message.type) {
     case "start-monitoring": {
@@ -91,7 +122,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         notifyAllTabs("start-monitoring", {}, tabId);
       }
       websocketData.isMonitoring = true;
-      forwardToDevTools({ type: "popup-monitoring-changed", isMonitoring: true, tabId });
+      forwardToDevTools({ type: "popup-monitoring-changed", isMonitoring: true, tabId }, tabId || null);
       sendResponse({ success: true, monitoring: true });
       break;
     }
@@ -101,16 +132,23 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         notifyAllTabs("stop-monitoring", {}, tabId);
       }
       websocketData.isMonitoring = false;
-      forwardToDevTools({ type: "popup-monitoring-changed", isMonitoring: false, tabId });
+      forwardToDevTools({ type: "popup-monitoring-changed", isMonitoring: false, tabId }, tabId || null);
       sendResponse({ success: true, monitoring: false });
       break;
     }
 
     case "get-existing-data": {
-      // Send existing data to DevTools Panel and Popup
+      // Never leak other tabs' data to a content script; filter by tabId when specified
+      const filterTabId = isFromContentScript
+        ? sender.tab.id
+        : (message.tabId ?? null);
+      const data = filterTabId !== null
+        ? websocketData.connections.filter((conn) => conn.tabId === filterTabId)
+        : websocketData.connections;
+
       sendResponse({
         success: true,
-        data: websocketData.connections,
+        data,
         isMonitoring: websocketData.isMonitoring,
         blockOutgoing: websocketData.blockOutgoing,
         blockIncoming: websocketData.blockIncoming,
@@ -123,7 +161,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       if (tabId) {
         notifyAllTabs("block-outgoing", { enabled: !!message.enabled }, tabId);
       }
-      forwardToDevTools({ type: "popup-block-changed", blockOutgoing: websocketData.blockOutgoing, blockIncoming: websocketData.blockIncoming, tabId });
+      forwardToDevTools({ type: "popup-block-changed", blockOutgoing: websocketData.blockOutgoing, blockIncoming: websocketData.blockIncoming, tabId }, tabId || null);
       sendResponse({ success: true, blockOutgoing: websocketData.blockOutgoing });
       break;
     }
@@ -133,13 +171,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       if (tabId) {
         notifyAllTabs("block-incoming", { enabled: !!message.enabled }, tabId);
       }
-      forwardToDevTools({ type: "popup-block-changed", blockOutgoing: websocketData.blockOutgoing, blockIncoming: websocketData.blockIncoming, tabId });
+      forwardToDevTools({ type: "popup-block-changed", blockOutgoing: websocketData.blockOutgoing, blockIncoming: websocketData.blockIncoming, tabId }, tabId || null);
       sendResponse({ success: true, blockIncoming: websocketData.blockIncoming });
       break;
     }
 
     case "open-simulate-panel": {
-      forwardToDevTools({ type: "open-simulate-panel", tabId });
+      forwardToDevTools({ type: "open-simulate-panel", tabId }, tabId || null);
       sendResponse({ success: true });
       break;
     }
@@ -161,11 +199,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         websocketData.isMonitoring = false;
       }
 
-      // Store connection data
-      websocketData.connections.push(message.data);
+      // Store connection data (bounded)
+      pushStoredEvent(message.data);
 
-      // Forward to DevTools Panel
-      forwardToDevTools(message);
+      // Forward only to the DevTools panel attached to this tab
+      forwardToDevTools(message, sender.tab.id);
       sendResponse({ received: true });
       break;
     }
@@ -188,11 +226,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         // Add tabId to each event
         eventData.tabId = sender.tab.id;
         
-        // Store connection data
-        websocketData.connections.push(eventData);
+        // Store connection data (bounded)
+        pushStoredEvent(eventData);
       });
 
-      // Forward batch to DevTools Panel
+      // Forward batch only to the DevTools panel attached to this tab
       const batchMessage = {
         type: "websocket-event-batch",
         data: batchData,
@@ -201,14 +239,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         source: message.source
       };
       
-      forwardToDevTools(batchMessage);
+      forwardToDevTools(batchMessage, sender.tab.id);
       sendResponse({ received: true, batchSize: batchData.length });
       break;
     }
 
     case "proxy-state-change": {
-      // Forward state change to DevTools Panel
-      forwardToDevTools(message);
+      // Forward state change to DevTools Panel for this tab
+      forwardToDevTools(message, sender.tab?.id || message.tabId || null);
       sendResponse({ received: true });
       break;
     }
@@ -353,11 +391,14 @@ async function notifyAllTabs(type, data = {}, targetTabId = null) {
   }
 }
 
-// Forward message to DevTools Panel
-function forwardToDevTools(message) {
+// Forward message to DevTools Panel (scoped to targetTabId when specified)
+function forwardToDevTools(message, targetTabId = null) {
   try {
-    // Send to all connected DevTools panels through their ports
-    for (const [port, tabId] of devtoolsPorts.entries()) {
+    // Send to matching connected DevTools panels through their ports
+    for (const [port, portTabId] of devtoolsPorts.entries()) {
+      if (targetTabId !== null && portTabId !== targetTabId) {
+        continue;
+      }
       try {
         port.postMessage(message);
       } catch (error) {
@@ -387,6 +428,13 @@ function clearTabConnections(tabId, navigationUrl = null) {
       removedConnections: originalCount - websocketData.connections.length,
       navigationUrl: navigationUrl,
     },
+  }, tabId);
+}
+
+// Immediately purge a tab's captured traffic from RAM when the tab is closed
+if (chrome.tabs?.onRemoved?.addListener) {
+  chrome.tabs.onRemoved.addListener((tabId) => {
+    clearTabConnections(tabId, null);
   });
 }
 
@@ -418,12 +466,14 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
 chrome.runtime.onStartup.addListener(() => {
   websocketData = {
     connections: [],
-    isMonitoring: true, // Monitoring enabled by default
+    isMonitoring: true,
+    blockOutgoing: false,
+    blockIncoming: false,
   };
 
-  // Auto-start monitoring on startup (if enabled)
+  // Only start monitoring on startup when explicitly enabled
   chrome.storage.local.get(["websocket-proxy-enabled"], (result) => {
-    if (result["websocket-proxy-enabled"] !== false) {
+    if (result["websocket-proxy-enabled"] === true) {
       notifyAllTabs("start-monitoring", {}, null); // Notify all tabs
     }
   });
@@ -431,12 +481,12 @@ chrome.runtime.onStartup.addListener(() => {
 
 // When extension is installed or updated
 chrome.runtime.onInstalled.addListener((details) => {
-  // Initialize extension state on first install
+  // Default to OFF with an empty allowlist on first install (fail-closed)
   if (details.reason === "install") {
     chrome.storage.local.set({
-      "websocket-proxy-enabled": true, // Enable by default on install
+      "websocket-proxy-enabled": false,
+      "websocket-allowed-sites": [],
     });
-    notifyAllTabs("start-monitoring", {}, null); // Notify all tabs
   }
 });
 

@@ -12,6 +12,75 @@
   // Immediately set flag
   window.websocketProxyInjected = true;
 
+  // Determine the page's exact origin so fallback postMessage never uses "*"
+  const expectedOrigin = (() => {
+    try {
+      if (window.location && window.location.origin && window.location.origin !== "null") {
+        return window.location.origin;
+      }
+      if (window.location && window.location.href) {
+        const parsed = new URL(window.location.href);
+        if (parsed.origin && parsed.origin !== "null") {
+          return parsed.origin;
+        }
+      }
+    } catch (e) {
+      // Ignore invalid URL
+    }
+    return null;
+  })();
+
+  // Establish a private MessageChannel with content.js using a one-time token
+  // passed on the injected <script> tag, then immediately strip the attribute.
+  let privatePort = null;
+  let pendingControlHandler = null;
+  const queuedControlMessages = [];
+
+  (() => {
+    try {
+      const currentScript = typeof document !== "undefined" ? document.currentScript : null;
+      const channelToken = currentScript?.dataset?.wsChannelToken || null;
+      if (currentScript) {
+        delete currentScript.dataset.wsChannelToken;
+        currentScript.removeAttribute("data-ws-channel-token");
+      }
+
+      if (channelToken && typeof MessageChannel === "function") {
+        const channel = new MessageChannel();
+        privatePort = channel.port1;
+        privatePort.onmessage = (event) => {
+          if (pendingControlHandler) {
+            pendingControlHandler(event.data);
+          } else {
+            queuedControlMessages.push(event.data);
+          }
+        };
+        window.postMessage(
+          {
+            source: "websocket-proxy-handshake",
+            token: channelToken,
+          },
+          expectedOrigin || "*",
+          [channel.port2]
+        );
+      }
+    } catch (e) {
+      privatePort = null;
+    }
+  })();
+
+  function postToContent(message) {
+    try {
+      if (privatePort) {
+        privatePort.postMessage(message);
+      } else {
+        window.postMessage(message, expectedOrigin || "*");
+      }
+    } catch (error) {
+      // Silent error
+    }
+  }
+
   // Save original WebSocket constructor
   const OriginalWebSocket = window.WebSocket;
 
@@ -488,20 +557,16 @@
 
       // Notify (will be received by panel if open, or background will update state)
       setTimeout(() => {
-        try {
-          window.postMessage({
-            source: "websocket-proxy-injected",
-            type: "websocket-event",
-            payload: {
-              type: "circuit-breaker-triggered",
-              connectionId: connectionId,
-              messagesPerSecond: traffic.count,
-              timestamp: Date.now()
-            }
-          }, "*");
-        } catch (error) {
-          // Ignore
-        }
+        postToContent({
+          source: "websocket-proxy-injected",
+          type: "websocket-event",
+          payload: {
+            type: "circuit-breaker-triggered",
+            connectionId: connectionId,
+            messagesPerSecond: traffic.count,
+            timestamp: Date.now()
+          }
+        });
       }, 0);
 
       return true; // Circuit breaker triggered
@@ -521,18 +586,11 @@
       batchTimer = null;
     }
 
-    try {
-      window.postMessage(
-        {
-          source: "websocket-proxy-injected",
-          type: "websocket-event-batch",
-          payload: batchToSend,
-        },
-        "*"
-      );
-    } catch (error) {
-      // Silent error
-    }
+    postToContent({
+      source: "websocket-proxy-injected",
+      type: "websocket-event-batch",
+      payload: batchToSend,
+    });
   }
 
   // Send event to content script (buffered)
@@ -1176,15 +1234,6 @@
       });
     });
 
-    // Add proxy control methods
-    ws._proxyControl = {
-      getBlockedMessages: () => connectionInfo.blockedMessages,
-      clearBlockedMessages: () => {
-        connectionInfo.blockedMessages = [];
-      },
-      getConnectionInfo: () => connectionInfo,
-    };
-
     // Add proxy flag
     ws._isProxied = true;
     ws._connectionId = connectionId;
@@ -1227,8 +1276,6 @@
   const checkUrlChange = () => {
     const currentUrl = window.location.href;
     if (currentUrl !== lastUrl) {
-      console.log(`[WebSocket Proxy] URL changed from ${lastUrl} to ${currentUrl}`);
-      
       // Send URL change notification
       sendEvent({
         type: "url-changed",
@@ -1263,217 +1310,167 @@
   // Method 3: Periodic check as fallback
   setInterval(checkUrlChange, 1000);
 
-  // Listen for control messages from content script
-  window.addEventListener("message", (event) => {
-    if (event.data && event.data.source === "websocket-proxy-content") {
+  // Handle control messages from content script
+  function handleControlMessage(data) {
+    if (!data || data.source !== "websocket-proxy-content") {
+      return;
+    }
 
-      switch (event.data.type) {
-        case "start-monitoring":
-          proxyState.isMonitoring = true;
-          // Send state update
-          sendEvent({
-            type: "proxy-state-change",
-            state: proxyState,
-            timestamp: Date.now(),
-            messageId: generateMessageId(),
-          });
-          break;
+    switch (data.type) {
+      case "start-monitoring":
+        proxyState.isMonitoring = true;
+        // Send state update
+        sendEvent({
+          type: "proxy-state-change",
+          state: proxyState,
+          timestamp: Date.now(),
+          messageId: generateMessageId(),
+        });
+        break;
 
-        case "stop-monitoring":
-          proxyState.isMonitoring = false;
-          // // Send state update
-          // sendEvent({
-          //   type: "proxy-state-change",
-          //   state: proxyState,
-          //   timestamp: Date.now(),
-          // });
-          break;
+      case "stop-monitoring":
+        proxyState.isMonitoring = false;
+        break;
 
-        case "block-outgoing":
-          proxyState.blockOutgoing = event.data.enabled;
-          // sendEvent({
-          //   type: "proxy-state-change",
-          //   state: proxyState,
-          //   timestamp: Date.now(),
-          // });
-          break;
+      case "block-outgoing":
+        proxyState.blockOutgoing = data.enabled;
+        break;
 
-        case "block-incoming":
-          proxyState.blockIncoming = event.data.enabled;
-          sendEvent({
-            type: "proxy-state-change",
-            state: proxyState,
-            timestamp: Date.now(),
-            messageId: generateMessageId(),
-          });
-          break;
+      case "block-incoming":
+        proxyState.blockIncoming = data.enabled;
+        sendEvent({
+          type: "proxy-state-change",
+          state: proxyState,
+          timestamp: Date.now(),
+          messageId: generateMessageId(),
+        });
+        break;
 
-        case "ignore-connection":
-          if (event.data.connectionId) {
-            const traffic = connectionTraffic.get(event.data.connectionId);
-            if (traffic) {
-              traffic.userIgnored = true;
-              sendEvent({
-                type: "connection-ignored",
-                id: event.data.connectionId,
-                reason: "user-request",
-                timestamp: Date.now(),
-                messageId: generateMessageId(),
-              });
-            }
-          }
-          break;
-
-        case "unignore-connection":
-          if (event.data.connectionId) {
-            const traffic = connectionTraffic.get(event.data.connectionId);
-            if (traffic) {
-              traffic.userIgnored = false;
-              traffic.ignored = false;
-              sendEvent({
-                type: "connection-unignored",
-                id: event.data.connectionId,
-                timestamp: Date.now(),
-                messageId: generateMessageId(),
-              });
-            }
-          }
-          break;
-
-        case "get-proxy-state":
-          sendEvent({
-            type: "proxy-state-response",
-            state: proxyState,
-            connectionCount: connections.size,
-            timestamp: Date.now(),
-            messageId: generateMessageId(),
-          });
-          break;
-
-        case "simulate-message":
-          handleSimulateMessage(
-            event.data.connectionId,
-            event.data.message,
-            event.data.direction
-          );
-          break;
-
-        case "simulate-system-event":
-          handleSimulateSystemEvent(
-            event.data.connectionId,
-            event.data
-          );
-          break;
-
-        case "create-manual-websocket":
-          // Only allow manual connections in main page, not in iframe
-          if (window !== window.top) {
-            // Silently ignore manual connection requests from iframe
-            return;
-          }
-          
-          try {
-            // Create WebSocket connection directly in page context
-            // This will be intercepted by our proxy, just like a connection created by the user's page
-            const manualWs = new window.WebSocket(event.data.url);
-            
-            // Get new connection ID
-            const newConnectionId = manualWs._connectionId;
-            
-            // Send success event back to content script, including connection ID
+      case "ignore-connection":
+        if (data.connectionId) {
+          const traffic = connectionTraffic.get(data.connectionId);
+          if (traffic) {
+            traffic.userIgnored = true;
             sendEvent({
-              type: "manual-connection-created",
-              connectionId: newConnectionId,
-              url: event.data.url,
-              timestamp: Date.now(),
-              messageId: generateMessageId(),
-            });
-            
-            // Optional: Add some basic event listeners for manual connections
-            manualWs.addEventListener('open', () => {
-            });
-            
-            manualWs.addEventListener('error', (error) => {
-            });
-            
-            manualWs.addEventListener('close', () => {
-            });
-            
-          } catch (error) {
-            // Send error event
-            sendEvent({
-              type: "manual-connection-error",
-              error: error.message,
-              url: event.data.url,
+              type: "connection-ignored",
+              id: data.connectionId,
+              reason: "user-request",
               timestamp: Date.now(),
               messageId: generateMessageId(),
             });
           }
-          break;
-        case "reset-proxy-state":
-          Object.assign(proxyState, JSON.parse(JSON.stringify(proxyStateInitial)));
+        }
+        break;
 
-          break;
-          
-        case "keep-alive":
-          // Respond to keep-alive to maintain connection
-          // No action needed, just receiving the message keeps the connection alive
-          break;
-      }
+      case "unignore-connection":
+        if (data.connectionId) {
+          const traffic = connectionTraffic.get(data.connectionId);
+          if (traffic) {
+            traffic.userIgnored = false;
+            traffic.ignored = false;
+            sendEvent({
+              type: "connection-unignored",
+              id: data.connectionId,
+              timestamp: Date.now(),
+              messageId: generateMessageId(),
+            });
+          }
+        }
+        break;
+
+      case "get-proxy-state":
+        sendEvent({
+          type: "proxy-state-response",
+          state: proxyState,
+          connectionCount: connections.size,
+          timestamp: Date.now(),
+          messageId: generateMessageId(),
+        });
+        break;
+
+      case "simulate-message":
+        handleSimulateMessage(
+          data.connectionId,
+          data.message,
+          data.direction
+        );
+        break;
+
+      case "simulate-system-event":
+        handleSimulateSystemEvent(
+          data.connectionId,
+          data
+        );
+        break;
+
+      case "create-manual-websocket":
+        // Only allow manual connections in main page, not in iframe
+        if (window !== window.top) {
+          // Silently ignore manual connection requests from iframe
+          return;
+        }
+
+        try {
+          // Create WebSocket connection directly in page context
+          // This will be intercepted by our proxy, just like a connection created by the user's page
+          const manualWs = new window.WebSocket(data.url);
+
+          // Get new connection ID
+          const newConnectionId = manualWs._connectionId;
+
+          // Send success event back to content script, including connection ID
+          sendEvent({
+            type: "manual-connection-created",
+            connectionId: newConnectionId,
+            url: data.url,
+            timestamp: Date.now(),
+            messageId: generateMessageId(),
+          });
+
+          // Optional: Add some basic event listeners for manual connections
+          manualWs.addEventListener('open', () => {
+          });
+
+          manualWs.addEventListener('error', () => {
+          });
+
+          manualWs.addEventListener('close', () => {
+          });
+
+        } catch (error) {
+          // Send error event
+          sendEvent({
+            type: "manual-connection-error",
+            error: error.message,
+            url: data.url,
+            timestamp: Date.now(),
+            messageId: generateMessageId(),
+          });
+        }
+        break;
+
+      case "reset-proxy-state":
+        Object.assign(proxyState, JSON.parse(JSON.stringify(proxyStateInitial)));
+        break;
+
+      case "keep-alive":
+        // Respond to keep-alive to maintain connection
+        // No action needed, just receiving the message keeps the connection alive
+        break;
     }
-  });
+  }
 
-  // Expose debug info to global
-  window.websocketProxyDebug = {
-    connections: connections,
-    originalWebSocket: OriginalWebSocket,
-    proxiedWebSocket: ProxiedWebSocket,
-    proxyState: proxyState,
-    connectionTraffic: connectionTraffic,
-    getConnectionCount: () => connections.size,
-    getConnectionIds: () => Array.from(connections.keys()),
-    getTrafficStats: () => {
-      const stats = {};
-      for (const [id, traffic] of connectionTraffic.entries()) {
-        stats[id] = {
-          messagesPerSecond: traffic.count
-        };
-      }
-      return stats;
-    },
-    blockOutgoing: (enabled) => {
-      proxyState.blockOutgoing = enabled;
-    },
-    blockIncoming: (enabled) => {
-      proxyState.blockIncoming = enabled;
-    },
-  };
-
-  // New: Active keep-alive from page context
-  const keepAliveInterval = setInterval(() => {
-    try {
-      // Send keep-alive to content script
-      window.postMessage({
-        source: "websocket-proxy-injected",
-        type: "keep-alive-active",
-        timestamp: Date.now()
-      }, "*");
-    } catch (error) {
-      // Ignore errors
+  if (privatePort) {
+    pendingControlHandler = handleControlMessage;
+    while (queuedControlMessages.length > 0) {
+      handleControlMessage(queuedControlMessages.shift());
     }
-  }, 15000); // Every 15 seconds
-
-  // Clean up interval when page is unloaded
-  window.addEventListener('beforeunload', () => {
-    if (keepAliveInterval) {
-      clearInterval(keepAliveInterval);
-    }
-  });
-
-  // Also clean up when the script context is destroyed
-  window.addEventListener('unload', () => {
-    if (keepAliveInterval) {
-      clearInterval(keepAliveInterval);
-    }
-  });
+  } else {
+    // Fallback when MessageChannel is unavailable: enforce strict same-window & same-origin checks
+    window.addEventListener("message", (event) => {
+      if (event.source !== window) return;
+      if (expectedOrigin && event.origin !== expectedOrigin) return;
+      handleControlMessage(event.data);
+    });
+  }
 })();

@@ -143,7 +143,7 @@ async function createHarness() {
     postedMessages,
     sendControlMessage(data) {
       for (const listener of windowListeners.get("message") ?? []) {
-        listener({ data });
+        listener({ data, source: fakeWindow, origin: "https://example.com" });
       }
     },
   };

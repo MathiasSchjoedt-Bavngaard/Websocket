@@ -1072,12 +1072,48 @@
     "description": "Translation for popup.status.disabled"
   },
   "popup_status_activeOnNewPages": {
-    "message": "Aktiv på nye sider",
+    "message": "Aktiv på tilladte sider",
     "description": "Translation for popup.status.activeOnNewPages"
   },
   "popup_status_disabledOnNewPages": {
-    "message": "Deaktiveret på nye sider",
+    "message": "Deaktiveret på alle sider",
     "description": "Translation for popup.status.disabledOnNewPages"
+  },
+  "popup_allowedSites_title": {
+    "message": "Tilladte sider",
+    "description": "Translation for popup.allowedSites.title"
+  },
+  "popup_allowedSites_placeholder": {
+    "message": "f.eks. localhost:3000 eller *.eksempel.dk",
+    "description": "Translation for popup.allowedSites.placeholder"
+  },
+  "popup_allowedSites_add": {
+    "message": "Tilføj",
+    "description": "Translation for popup.allowedSites.add"
+  },
+  "popup_allowedSites_allowCurrent": {
+    "message": "Tillad denne side",
+    "description": "Translation for popup.allowedSites.allowCurrent"
+  },
+  "popup_allowedSites_removeCurrent": {
+    "message": "Fjern denne side",
+    "description": "Translation for popup.allowedSites.removeCurrent"
+  },
+  "popup_allowedSites_empty": {
+    "message": "Ingen tilladte sider endnu — overvågning er slået fra overalt.",
+    "description": "Translation for popup.allowedSites.empty"
+  },
+  "popup_allowedSites_invalid": {
+    "message": "Ugyldigt domæne eller vært",
+    "description": "Translation for popup.allowedSites.invalid"
+  },
+  "popup_allowedSites_added": {
+    "message": "Tilføjet — genindlæs fanen for at aktivere",
+    "description": "Translation for popup.allowedSites.added"
+  },
+  "popup_allowedSites_removed": {
+    "message": "Fjernet fra tilladte sider",
+    "description": "Translation for popup.allowedSites.removed"
   },
   "popup_openDevTools": {
     "message": "Åbn DevTools-panel",

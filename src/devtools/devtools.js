@@ -1,10 +1,10 @@
 // DevTools main entry file
 
-// Check if extension is enabled
+// Check if extension is enabled (off by default)
 function checkExtensionEnabled() {
   return new Promise((resolve) => {
     chrome.storage.local.get(["websocket-proxy-enabled"], (result) => {
-      resolve(result["websocket-proxy-enabled"] !== false); // Default enabled
+      resolve(result["websocket-proxy-enabled"] === true);
     });
   });
 }
