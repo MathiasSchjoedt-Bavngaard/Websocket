@@ -1163,6 +1163,22 @@
     "message": "Copy path",
     "description": "Translation for jsonViewer.tree.copyPath"
   },
+  "favorites_editAndSend": {
+    "message": "Edit in editor before sending",
+    "description": "Translation for favorites.editAndSend"
+  },
+  "favorites_saveAndSend": {
+    "message": "Save & Send now",
+    "description": "Translation for favorites.saveAndSend"
+  },
+  "messageDetails_actions_saveForLater": {
+    "message": "Save message for later",
+    "description": "Translation for messageDetails.actions.saveForLater"
+  },
+  "messageDetails_actions_editAndSend": {
+    "message": "Edit & send message",
+    "description": "Translation for messageDetails.actions.editAndSend"
+  },
   "extensionName": {
     "message": "WebSocket Værktøj",
     "description": "Extension name"

@@ -283,5 +283,9 @@
   "jsonViewer.tree.items": "{{count}} Elemente",
   "jsonViewer.tree.keys": "{{count}} Schlüssel",
   "jsonViewer.tree.copyValue": "Wert kopieren",
-  "jsonViewer.tree.copyPath": "Pfad kopieren"
+  "jsonViewer.tree.copyPath": "Pfad kopieren",
+  "favorites.editAndSend": "Vor dem Senden im Editor bearbeiten",
+  "favorites.saveAndSend": "Speichern & jetzt senden",
+  "messageDetails.actions.saveForLater": "Nachricht für später speichern",
+  "messageDetails.actions.editAndSend": "Nachricht bearbeiten & senden"
 }

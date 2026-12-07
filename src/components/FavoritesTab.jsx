@@ -25,6 +25,7 @@ import {
   Check,
   CircleArrowDown,
   CircleArrowUp,
+  FilePenLine,
 } from "lucide-react";
 import JsonViewer from "./JsonViewer";
 import favoritesService from "../utils/favoritesService";
@@ -37,6 +38,7 @@ const FavoritesItem = React.memo(
     favorite,
     onSend,
     onReceive,
+    onLoadToEditor,
     onEdit,
     onDelete,
     isSelected,
@@ -74,10 +76,39 @@ const FavoritesItem = React.memo(
 
     const handleSaveEdit = useCallback(() => {
       onSaveEdit(favoriteId, {
-        name: editName.trim(),
+        name: editName.trim() || favorite.name || t("favorites.unnamedMessage"),
         data: editData.trim(),
       });
-    }, [favoriteId, editName, editData, onSaveEdit]);
+    }, [favoriteId, editName, editData, favorite.name, onSaveEdit]);
+
+    const handleSaveAndSend = useCallback(
+      (e) => {
+        e.stopPropagation();
+        const trimmedData = editData.trim();
+        if (!trimmedData) return;
+        const updated = {
+          ...favorite,
+          name: editName.trim() || favorite.name || t("favorites.unnamedMessage"),
+          data: trimmedData,
+        };
+        onSaveEdit(favoriteId, {
+          name: updated.name,
+          data: updated.data,
+        });
+        onSend(updated);
+      },
+      [favorite, favoriteId, editName, editData, onSaveEdit, onSend]
+    );
+
+    const handleLoadToEditorClick = useCallback(
+      (e) => {
+        e.stopPropagation();
+        if (onLoadToEditor) {
+          onLoadToEditor(favorite);
+        }
+      },
+      [favorite, onLoadToEditor]
+    );
 
     const handleCancelEdit = useCallback(() => {
       setEditName(favorite.name);
@@ -246,14 +277,35 @@ const FavoritesItem = React.memo(
                   size="md"
                   className="action-btn save-btn"
                   onClick={handleSaveEditClick}
-                  disabled={!editName.trim() || !editData.trim()}
+                  disabled={!editData.trim()}
                   title={t("common.save")}
                 >
                   <Check size={18} />
                 </ActionIcon>
+                <ActionIcon
+                  variant="subtle"
+                  size="md"
+                  className="action-btn send-btn"
+                  onClick={handleSaveAndSend}
+                  disabled={!editData.trim()}
+                  title={t("favorites.saveAndSend")}
+                >
+                  <Send size={16} />
+                </ActionIcon>
               </>
             ) : (
               <>
+                {onLoadToEditor && (
+                  <ActionIcon
+                    variant="subtle"
+                    size="md"
+                    className="action-btn edit-send-btn"
+                    onClick={handleLoadToEditorClick}
+                    title={t("favorites.editAndSend")}
+                  >
+                    <FilePenLine size={17} />
+                  </ActionIcon>
+                )}
                 <ActionIcon
                   variant="subtle"
                   size="md"
@@ -340,12 +392,12 @@ const FavoritesItem = React.memo(
       return false;
     }
     
-    const funcProps = ['onSend', 'onReceive', 'onDelete', 'onSelect', 'onStartEdit', 'onCancelEdit', 'onSaveEdit'];
+    const funcProps = ['onSend', 'onReceive', 'onLoadToEditor', 'onDelete', 'onSelect', 'onStartEdit', 'onCancelEdit', 'onSaveEdit'];
     return funcProps.every(prop => prevProps[prop] === nextProps[prop]);
   }
 );
 
-const FavoritesTab = ({ onSendMessage, onReceiveMessage, onAddFavorite }) => {
+const FavoritesTab = ({ onSendMessage, onReceiveMessage, onLoadToEditor, onAddFavorite }) => {
   const [favorites, setFavorites] = useState([]);
   const [searchText, setSearchText] = useState("");
   const [selectedFavoriteId, setSelectedFavoriteId] = useState(null);
@@ -371,6 +423,12 @@ const FavoritesTab = ({ onSendMessage, onReceiveMessage, onAddFavorite }) => {
         onSendMessage(favorite.data);
       } else if (type === "receive" && onReceiveMessage) {
         onReceiveMessage(favorite.data);
+      }
+    };
+
+    const loadToEditorHandler = (favorite) => {
+      if (onLoadToEditor) {
+        onLoadToEditor(favorite.data);
       }
     };
 
@@ -424,10 +482,12 @@ const FavoritesTab = ({ onSendMessage, onReceiveMessage, onAddFavorite }) => {
       handleSaveEdit,
       sendHandler,
       receiveHandler,
+      loadToEditorHandler,
     };
   }, [
     onSendMessage,
     onReceiveMessage,
+    onLoadToEditor,
     selectedFavoriteId,
     editingFavoriteId,
     favorites,
@@ -564,6 +624,7 @@ const FavoritesTab = ({ onSendMessage, onReceiveMessage, onAddFavorite }) => {
                 favorite={favorite}
                 onSend={stableHandlers.sendHandler}
                 onReceive={stableHandlers.receiveHandler}
+                onLoadToEditor={stableHandlers.loadToEditorHandler}
                 onDelete={stableHandlers.handleDeleteFavorite}
                 isSelected={selectedFavoriteId === favorite.id}
                 onSelect={stableHandlers.handleSelectFavorite}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
+import { Panel, Group, Separator } from "react-resizable-panels";
 import { filterMessages } from "../utils/filterUtils";
 import JsonViewer from "./JsonViewer";
 import useNewMessageHighlight from "../hooks/useNewMessageHighlight";
@@ -13,6 +13,8 @@ import {
   Columns2,
   Rows2,
   Zap,
+  Star,
+  FilePenLine,
 } from "lucide-react";
 import { t } from "../utils/i18n.js";
 import {
@@ -472,6 +474,41 @@ const MessageDetails = ({
     const isSelected = selectedMessageKey === messageKey;
     const isNewMsg = isNewMessage(messageKey);
     const isHovered = hoveredMessageKey === messageKey;
+    const isSystemMsg =
+      message.type === "open" ||
+      message.type === "close" ||
+      message.type === "error" ||
+      message.type === "connection";
+
+    const getRawPayload = () => {
+      if (typeof message.data === "string") return message.data;
+      try {
+        return JSON.stringify(message.data, null, 2);
+      } catch {
+        return String(message.data ?? "");
+      }
+    };
+
+    const handleQuickSave = (e) => {
+      e.stopPropagation();
+      if (onOpenSimulatePanel) {
+        onOpenSimulatePanel({
+          tab: "favorites",
+          data: getRawPayload(),
+          direction: message.direction || "",
+        });
+      }
+    };
+
+    const handleQuickEditAndSend = (e) => {
+      e.stopPropagation();
+      if (onOpenSimulatePanel) {
+        onOpenSimulatePanel({
+          tab: "editor",
+          data: getRawPayload(),
+        });
+      }
+    };
 
     return (
       <tr
@@ -487,7 +524,29 @@ const MessageDetails = ({
         onMouseLeave={() => setHoveredMessageKey(null)}
       >
         <td className="col-data">
-          <div className="data-cell-wrapper">{renderDataCell(message)}</div>
+          <div className="data-cell-wrapper">
+            {renderDataCell(message)}
+            {!isSystemMsg && (isHovered || isSelected) && (
+              <div className="message-row-quick-actions">
+                <button
+                  type="button"
+                  className="row-quick-btn save-btn"
+                  onClick={handleQuickSave}
+                  title={t("messageDetails.actions.saveForLater")}
+                >
+                  <Star size={12} />
+                </button>
+                <button
+                  type="button"
+                  className="row-quick-btn edit-send-btn"
+                  onClick={handleQuickEditAndSend}
+                  title={t("messageDetails.actions.editAndSend")}
+                >
+                  <FilePenLine size={12} />
+                </button>
+              </div>
+            )}
+          </div>
         </td>
         <td className="col-length">{getMessageLength(message)}</td>
         <td className="col-time">{formatTimestamp(message.timestamp)}</td>
@@ -521,12 +580,12 @@ const MessageDetails = ({
   return (
     <div className="message-details">
       <div className="messages-container">
-        <PanelGroup direction={layoutDirection}>
+        <Group orientation={layoutDirection}>
           <Panel
             defaultSize={
-              selectedMessage ? (isHorizontal ? 55 : 70) : 100
+              selectedMessage ? (isHorizontal ? "55%" : "70%") : "100%"
             }
-            minSize={5}
+            minSize="5%"
           >
             <div className="message-list-pane">
               <div className="details-header">
@@ -700,11 +759,11 @@ const MessageDetails = ({
 
           {selectedMessage && (
               <>
-                <PanelResizeHandle className={resizeHandleClass} />
+                <Separator className={resizeHandleClass} />
                 <Panel
-                  defaultSize={isHorizontal ? 45 : 50}
-                  minSize={10}
-                  maxSize={95}
+                  defaultSize={isHorizontal ? "45%" : "50%"}
+                  minSize="10%"
+                  maxSize="95%"
                   style={detailPanelStyle}
                 >
                   <div className="message-detail-simple" key={selectedConnectionId}>
@@ -758,7 +817,7 @@ const MessageDetails = ({
                 </Panel>
               </>
             )}
-        </PanelGroup>
+        </Group>
       </div>
     </div>
   );

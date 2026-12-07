@@ -1163,6 +1163,22 @@
     "message": "Skift til top/bund-layout",
     "description": "Translation for messageDetails.controls.verticalLayout"
   },
+  "favorites_editAndSend": {
+    "message": "Redigér i editor før afsendelse",
+    "description": "Translation for favorites.editAndSend"
+  },
+  "favorites_saveAndSend": {
+    "message": "Gem og send nu",
+    "description": "Translation for favorites.saveAndSend"
+  },
+  "messageDetails_actions_saveForLater": {
+    "message": "Gem besked til senere",
+    "description": "Translation for messageDetails.actions.saveForLater"
+  },
+  "messageDetails_actions_editAndSend": {
+    "message": "Redigér og send besked",
+    "description": "Translation for messageDetails.actions.editAndSend"
+  },
   "extensionName": {
     "message": "WebSocket Værktøj",
     "description": "Extension name"

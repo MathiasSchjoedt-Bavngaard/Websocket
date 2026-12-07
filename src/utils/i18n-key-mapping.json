@@ -289,5 +289,9 @@
   "panel_circuitBreaker_description": "panel.circuitBreaker.description",
   "jsonViewer_tooltips_search": "jsonViewer.tooltips.search",
   "messageDetails_controls_horizontalLayout": "messageDetails.controls.horizontalLayout",
-  "messageDetails_controls_verticalLayout": "messageDetails.controls.verticalLayout"
+  "messageDetails_controls_verticalLayout": "messageDetails.controls.verticalLayout",
+  "favorites_editAndSend": "favorites.editAndSend",
+  "favorites_saveAndSend": "favorites.saveAndSend",
+  "messageDetails_actions_saveForLater": "messageDetails.actions.saveForLater",
+  "messageDetails_actions_editAndSend": "messageDetails.actions.editAndSend"
 }

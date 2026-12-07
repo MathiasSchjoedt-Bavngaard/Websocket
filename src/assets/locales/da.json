@@ -289,5 +289,9 @@
   "panel.circuitBreaker.description": "Overvågning stoppet pga. høj trafik ({{rate}} besk./s). Klik Overvåg for at genoptage.",
   "jsonViewer.tooltips.search": "Søg (Ctrl / Cmd + F)",
   "messageDetails.controls.horizontalLayout": "Skift til venstre/højre-layout",
-  "messageDetails.controls.verticalLayout": "Skift til top/bund-layout"
+  "messageDetails.controls.verticalLayout": "Skift til top/bund-layout",
+  "favorites.editAndSend": "Redigér i editor før afsendelse",
+  "favorites.saveAndSend": "Gem og send nu",
+  "messageDetails.actions.saveForLater": "Gem besked til senere",
+  "messageDetails.actions.editAndSend": "Redigér og send besked"
 }

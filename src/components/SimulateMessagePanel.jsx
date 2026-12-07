@@ -309,29 +309,36 @@ const SimulateMessagePanel = forwardRef(
       setSimulateMessage("");
     };
 
-    // Expose openPanel function to external use
+    // Expose openPanel & openWithMessage functions to external use
     useImperativeHandle(ref, () => ({
+      openWithMessage: (data = "") => {
+        openPanel();
+        setActiveTab("editor");
+        if (data) {
+          setSimulateMessage(data);
+        }
+      },
       openPanel: (options = {}) => {
-        // ); Removed for clean up.
         openPanel();
 
         // If tab is specified, switch to the corresponding tab
         if (options.tab) {
           setActiveTab(options.tab);
 
-          // New: fill content when switching to editor
+          // Fill content when switching to editor
           if (options.tab === "editor" && options.data) {
             setSimulateMessage(options.data);
           }
 
-          // If data is specified and switching to favorites tab, add to favorites with a delay
+          // If data is specified and switching to favorites tab, save it with a smart name
           if (options.tab === "favorites" && options.data) {
             setTimeout(() => {
-              const newFavorite = addFromEditor(options.data, {
-                switchToFavoritesTab: false, // Do not switch tab again, as we have already switched
-                generateName: false, // Generate an empty name for user editing
-                autoEdit: true, // Automatically enter edit mode
-                showNotification: false, // Do not show notification
+              addFromEditor(options.data, {
+                switchToFavoritesTab: false,
+                generateName: true,
+                direction: options.direction || "",
+                autoEdit: true,
+                showNotification: false,
               });
             }, 100);
           }
@@ -383,14 +390,20 @@ const SimulateMessagePanel = forwardRef(
       </button>
     );
 
+    const handleLoadFavoriteToEditor = useCallback((data) => {
+      setSimulateMessage(data);
+      setActiveTab("editor");
+    }, []);
+
     // Optimization: use useMemo to cache FavoritesTab props to avoid unnecessary re-renders
     const favoritesTabProps = useMemo(
       () => ({
         onSendMessage: (data) => handleSimulateMessage("outgoing", data),
         onReceiveMessage: (data) => handleSimulateMessage("incoming", data),
+        onLoadToEditor: handleLoadFavoriteToEditor,
         onAddFavorite: (callback) => setAddFavoriteCallback(() => callback),
       }),
-      [handleSimulateMessage]
+      [handleSimulateMessage, handleLoadFavoriteToEditor]
     );
 
     // Implement handleSimulateNestedParse within the component

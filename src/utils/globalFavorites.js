@@ -22,7 +22,36 @@ class GlobalFavorites {
     });
   }
 
-  // Quick add favorite (used for adding from editor)
+  // Generate a descriptive default name from JSON fields or timestamp
+  generateSmartName(messageData, direction = "") {
+    const prefix = direction === "outgoing" ? "Sendt" : direction === "incoming" ? "Modtaget" : "";
+    const timeStr = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+
+    if (typeof messageData === "string") {
+      try {
+        const parsed = JSON.parse(messageData);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          const candidateKey = ["type", "event", "action", "target", "method", "cmd", "op", "name"].find(
+            (k) => typeof parsed[k] === "string" && parsed[k].trim().length > 0
+          );
+          if (candidateKey) {
+            const label = parsed[candidateKey].trim().slice(0, 32);
+            return prefix ? `${prefix} · ${label}` : label;
+          }
+        }
+      } catch {
+        // Not plain JSON, fall back to timestamp
+      }
+    }
+
+    return prefix ? `${prefix} ${timeStr}` : `Besked ${timeStr}`;
+  }
+
+  // Quick add favorite (used for adding from editor or message list)
   quickAdd(messageData, options = {}) {
 
     const defaultOptions = {
@@ -30,17 +59,15 @@ class GlobalFavorites {
       generateName: true,
       autoEdit: true,
       showNotification: true,
+      direction: "",
     };
 
     const finalOptions = { ...defaultOptions, ...options };
 
     // Decide name
-    let name = "";
-    if (finalOptions.generateName) {
-      // Changed to not generate name by default, let user fill it in
-      name = "";
-    } else {
-      name = ""; // Empty name, user needs to fill in
+    let name = typeof finalOptions.name === "string" ? finalOptions.name.trim() : "";
+    if (!name && finalOptions.generateName) {
+      name = this.generateSmartName(messageData, finalOptions.direction);
     }
 
     //   "🌟 GlobalFavorites: calling favoritesService.addFavorite with name:",

@@ -289,5 +289,9 @@
   "jsonViewer.tree.items": "{{count}} items",
   "jsonViewer.tree.keys": "{{count}} keys",
   "jsonViewer.tree.copyValue": "Copy value",
-  "jsonViewer.tree.copyPath": "Copy path"
+  "jsonViewer.tree.copyPath": "Copy path",
+  "favorites.editAndSend": "Edit in editor before sending",
+  "favorites.saveAndSend": "Save & Send now",
+  "messageDetails.actions.saveForLater": "Save message for later",
+  "messageDetails.actions.editAndSend": "Edit & send message"
 }
