@@ -1,0 +1,754 @@
+/* SystemEventsTab.css - Modern system event simulation interface styles */
+
+/* Base container styles */
+.system-events-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: 12px;
+  min-height: 100%;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  background: var(--bg-primary); /* Lighter black background */
+}
+
+/* Empty state styles */
+.sys-evt-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 20px;
+  background: var(--bg-content); /* Lighter black background */
+}
+
+.sys-evt-empty-state {
+  text-align: center;
+  opacity: 0.7;
+  color: #b0b0b0; /* Lighter gray text color */
+}
+
+.sys-evt-empty-icon {
+  color: #909090; /* Lighter gray icon color */
+  margin-bottom: 8px;
+  width: 32px;
+  height: 32px;
+}
+
+.sys-evt-empty-state h4 {
+  color: #c0c0c0; /* Lighter gray heading color */
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sys-evt-empty-state p {
+  color: #b0b0b0; /* Lighter gray paragraph color */
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Header styles */
+.sys-evt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light); /* Lighter gray border color */
+}
+
+.sys-evt-header-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b0b0b0; /* Lighter gray text color */
+}
+
+.sys-evt-header-icon {
+  color: #909090; /* Lighter gray icon color */
+  width: 18px;
+  height: 18px;
+}
+
+.sys-evt-header-text h2 {
+  color: #c0c0c0; /* Lighter gray heading color */
+  margin: 0 0 2px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sys-evt-header-text p {
+  color: #b0b0b0; /* Lighter gray paragraph color */
+  margin: 0;
+  font-size: 11px;
+}
+
+.sys-evt-connection-info {
+  background: var(--bg-input); /* Lighter black background with opacity */
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light); /* Lighter gray border color */
+}
+
+.sys-evt-connection-url {
+  color: #b0b0b0; /* Lighter gray text color */
+  font-size: 10px;
+  font-family: 'Courier New', monospace;
+}
+
+/* Tab styles */
+.sys-evt-tabs-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: none; /* Removed border */
+  overflow: hidden;
+  background: var(--bg-content); /* Lighter black background with opacity */
+}
+
+.sys-evt-tabs-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-tab); /* Lighter gray tab area */
+  border-bottom: 0px solid var(--border-light); /* Lighter gray border color */
+}
+
+.sys-evt-tab-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 15px;
+  background: #3a3a3a; 
+  border: none;
+  color: #b0b0b0;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-right: 0px solid var(--border-light);
+}
+
+.sys-evt-tab-trigger:last-child {
+  border-right: none;
+}
+
+.sys-evt-tab-trigger:hover {
+  /* background: #5a5a5a; 
+  color: #e0e0e0; */
+  filter: brightness(1.2);
+}
+
+.sys-evt-tab-trigger.active {
+  
+  color: #fff;
+  border: 0px solid var(--border);
+  /* border-bottom: 2px solid var(--accent-color);  */
+  background: #595959; 
+  font-weight: 700;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+.sys-evt-tab-trigger svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+.sys-evt-tab-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  background: var(--bg-content); /* Lighter black background with opacity */
+}
+
+
+.sys-evt-events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: var(--bg-content); /* Lighter black background */
+}
+
+
+@media (max-width: 900px) {
+  .sys-evt-events-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .sys-evt-events-grid {
+    gap: 8px;
+  }
+}
+
+
+.sys-evt-event-card {
+  background: var(--bg-card); /* Lighter black gradient background */
+  border: 1px solid var(--border); /* Lighter gray border color */
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 2px 6px 8px 3px rgba(0, 0, 0, 0.4);
+}
+
+.sys-evt-event-card:hover {
+  border-color: #505050; /* Lighter gray border on hover */
+  box-shadow: 2px 6px 8px 3px rgba(0, 0, 0, 0.8);
+  /* transform: translateY(-1px); */
+}
+
+.sys-evt-card-header {
+  padding: 12px 12px 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-content); /* Lighter black background with opacity */
+}
+
+.sys-evt-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c0c0c0; /* Lighter gray text color */
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.sys-evt-card-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.sys-evt-close-icon {
+  color: #fb923c;
+}
+
+.sys-evt-error-icon {
+  color: #fca5a5;
+}
+
+.sys-evt-card-description {
+  color: #b0b0b0; /* Lighter gray text color */
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.sys-evt-card-content {
+  height: 100%;
+  padding: 12px;
+  background: var(--bg-input); /* Lighter black background */
+}
+
+
+.sys-evt-form-group {
+  margin-bottom: 10px;
+}
+
+.sys-evt-form-label {
+  display: block;
+  color: #c0c0c0; /* Lighter gray text color */
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.sys-evt-form-select,
+.sys-evt-form-input {
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--bg-input); /* Lighter gray background */
+  border: 1px solid var(--border-light); /* Lighter gray border color */
+  border-radius: 4px;
+  color: #c0c0c0; /* Lighter gray text color */
+  font-size: 11px;
+  transition: all 0.2s ease;
+}
+
+.sys-evt-form-select:focus,
+.sys-evt-form-input:focus {
+  outline: none;
+  background: var(--bg-card); /* Lighter black background with opacity on focus */
+}
+
+.sys-evt-form-input::placeholder {
+  color: #909090; /* Lighter gray placeholder color */
+}
+
+
+.sys-evt-custom-code-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sys-evt-custom-code-container .sys-evt-form-input {
+  flex: 1;
+}
+
+.sys-evt-reset-button {
+  background: var(--bg-input);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 600;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sys-evt-reset-button:hover {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: #cbd5e1;
+}
+
+.sys-evt-reset-button:active {
+  transform: scale(0.95);
+}
+
+
+.sys-evt-code-info {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  border-left: 3px solid;
+}
+
+.sys-evt-code-info-success {
+  background: rgba(34, 197, 94, 0.1);
+  border-left-color: #22c55e;
+  color: #86efac;
+}
+
+.sys-evt-code-info-warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-left-color: #f59e0b;
+  color: #fbbf24;
+}
+
+.sys-evt-code-info-error {
+  background: rgba(239, 68, 68, 0.1);
+  border-left-color: #ef4444;
+  color: #fca5a5;
+}
+
+
+.sys-evt-event-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sys-evt-event-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sys-evt-event-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+.sys-evt-close-button {
+  background: #2d16026b;
+  color: #fb923c;
+  border: 1px solid #bb5811;
+  margin-bottom: 6px;
+}
+
+.sys-evt-close-button:hover:not(:disabled) {
+  background: #bb5811;
+  border-color: #bb5811;
+  color: #fff;
+  box-shadow: none;
+}
+
+.sys-evt-close-button:last-child {
+  margin-bottom: 0;
+}
+
+
+.sys-evt-error-button {
+  background: #2a090a6c;
+  color: #fca5a5;
+  border: 1px solid #a93030;
+  margin-bottom: 6px;
+}
+
+.sys-evt-error-button:hover:not(:disabled) {
+  background: #a93030;
+  border-color: #a93030;
+  color: #fff;
+  box-shadow: none;
+}
+
+.sys-evt-error-button:last-child {
+  margin-bottom: 0;
+}
+
+
+.sys-evt-error-buttons,
+.sys-evt-server-close-buttons {
+  display: flex;
+  flex-direction: column;
+}
+
+.sys-evt-server-close-buttons .sys-evt-event-button {
+  margin-bottom: 6px;
+}
+
+.sys-evt-server-close-buttons .sys-evt-event-button:last-child {
+  margin-bottom: 0;
+}
+
+
+.sys-evt-event-button:active:not(:disabled) {
+  /* transform: translateY(0) scale(0.98); */
+}
+
+
+.sys-evt-event-button:disabled::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+
+
+.system-events-tab {
+  
+  container-type: inline-size;
+}
+
+
+@container (max-width: 500px) {
+  .system-events-tab .sys-evt-events-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .system-events-tab .sys-evt-tab-content {
+    padding: 12px;
+  }
+  
+  .system-events-tab .sys-evt-card-header {
+    padding: 10px 10px 6px 10px;
+  }
+  
+  .system-events-tab .sys-evt-card-content {
+    padding: 10px;
+  }
+}
+
+
+@container (max-width: 400px) {
+  .system-events-tab {
+    font-size: 12px;
+  }
+  
+  .system-events-tab .sys-evt-header {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+  
+  .system-events-tab .sys-evt-header-text h2 {
+    font-size: 15px;
+  }
+  
+  .system-events-tab .sys-evt-header-text p {
+    font-size: 10px;
+  }
+  
+  .system-events-tab .sys-evt-tab-trigger {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  
+  .system-events-tab .sys-evt-tab-trigger svg {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .system-events-tab .sys-evt-events-grid {
+    gap: 8px;
+  }
+}
+
+
+@supports not (container-type: inline-size) {
+  
+  @media (max-width: 900px) {
+    .system-events-tab .sys-evt-events-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    
+    .system-events-tab .sys-evt-tab-content {
+      padding: 12px;
+    }
+    
+    .system-events-tab .sys-evt-card-header {
+      padding: 10px 10px 6px 10px;
+    }
+    
+    .system-events-tab .sys-evt-card-content {
+      padding: 10px;
+    }
+  }
+  
+  
+  @media (max-width: 600px) {
+    .system-events-tab {
+      padding: 10px;
+      font-size: 12px;
+    }
+    
+    .system-events-tab .sys-evt-header {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+    }
+    
+    .system-events-tab .sys-evt-header-text h2 {
+      font-size: 15px;
+    }
+    
+    .system-events-tab .sys-evt-header-text p {
+      font-size: 10px;
+    }
+    
+    .system-events-tab .sys-evt-tab-trigger {
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+    
+    .system-events-tab .sys-evt-tab-trigger svg {
+      width: 12px;
+      height: 12px;
+    }
+    
+    .system-events-tab .sys-evt-events-grid {
+      gap: 8px;
+    }
+  }
+  
+  
+  @media (max-width: 480px) {
+    .system-events-tab {
+      padding: 8px;
+    }
+    
+    .system-events-tab .sys-evt-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .system-events-tab .sys-evt-header-text h2 {
+      font-size: 14px;
+    }
+    
+    .system-events-tab .sys-evt-connection-info {
+      padding: 3px 6px;
+    }
+    
+    .system-events-tab .sys-evt-connection-url {
+      font-size: 9px;
+    }
+    
+    .system-events-tab .sys-evt-tab-content {
+      padding: 8px;
+    }
+    
+    .system-events-tab .sys-evt-card-header {
+      padding: 8px 8px 6px 8px;
+    }
+    
+    .system-events-tab .sys-evt-card-content {
+      padding: 8px;
+    }
+    
+    .system-events-tab .sys-evt-card-title {
+      font-size: 12px;
+      gap: 4px;
+    }
+    
+    .system-events-tab .sys-evt-card-icon {
+      width: 14px;
+      height: 14px;
+    }
+    
+    .system-events-tab .sys-evt-card-description {
+      font-size: 10px;
+    }
+    
+    .system-events-tab .sys-evt-form-group {
+      margin-bottom: 8px;
+    }
+    
+    .system-events-tab .sys-evt-form-label {
+      font-size: 10px;
+    }
+    
+    .system-events-tab .sys-evt-form-select,
+    .system-events-tab .sys-evt-form-input {
+      padding: 5px 6px;
+      font-size: 10px;
+    }
+    
+    .system-events-tab .sys-evt-event-button {
+      padding: 6px 8px;
+      font-size: 10px;
+      gap: 4px;
+    }
+    
+    .system-events-tab .sys-evt-event-button svg {
+      width: 12px;
+      height: 12px;
+    }
+    
+    .system-events-tab .sys-evt-error-button,
+    .system-events-tab .sys-evt-close-button {
+      margin-bottom: 4px;
+    }
+  }
+  
+  
+  @media (max-width: 350px) {
+    .system-events-tab {
+      padding: 6px;
+    }
+    
+    .system-events-tab .sys-evt-header {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+    }
+    
+    .system-events-tab .sys-evt-header-content {
+      gap: 6px;
+    }
+    
+    .system-events-tab .sys-evt-header-icon {
+      width: 16px;
+      height: 16px;
+    }
+    
+    .system-events-tab .sys-evt-header-text h2 {
+      font-size: 13px;
+    }
+    
+    .system-events-tab .sys-evt-header-text p {
+      display: none;
+    }
+    
+    .system-events-tab .sys-evt-tab-trigger {
+      padding: 6px 8px;
+      font-size: 10px;
+      gap: 4px;
+    }
+    
+    .system-events-tab .sys-evt-tab-trigger svg {
+      width: 10px;
+      height: 10px;
+    }
+    
+    .system-events-tab .sys-evt-tab-content {
+      padding: 6px;
+    }
+    
+    .system-events-tab .sys-evt-card-title {
+      font-size: 11px;
+    }
+    
+    .system-events-tab .sys-evt-card-description {
+      font-size: 9px;
+    }
+    
+    .system-events-tab .sys-evt-connection-info {
+      padding: 2px 4px;
+    }
+    
+    .system-events-tab .sys-evt-connection-url {
+      font-size: 8px;
+    }
+  }
+}
+
+
+
+
+.sys-evt-tab-trigger:focus,
+.sys-evt-event-button:focus,
+.sys-evt-form-select:focus,
+.sys-evt-form-input:focus {
+  outline: none; /* Removed outline for focus accessibility */
+}
+
+
+.system-events-tab::-webkit-scrollbar {
+  width: 8px;
+}
+
+.system-events-tab::-webkit-scrollbar-track {
+  background: rgba(20, 20, 20, 0.5); /* Lighter gray scrollbar track */
+}
+
+.system-events-tab::-webkit-scrollbar-thumb {
+  background: rgba(70, 70, 70, 0.8); /* Lighter gray scrollbar thumb */
+  border-radius: 4px;
+}
+
+.system-events-tab::-webkit-scrollbar-thumb:hover {
+  background: rgba(90, 90, 90, 0.9); /* Lighter gray scrollbar thumb on hover */
+} 
+
+.sys-evt-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+} 

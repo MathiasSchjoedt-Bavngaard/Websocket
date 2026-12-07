@@ -1,0 +1,1178 @@
+{
+  "app_title": {
+    "message": "WebSocket Værktøj",
+    "description": "Translation for app.title"
+  },
+  "app_description": {
+    "message": "Overvåg, inspicér som JSON-objekter, simulér og styr WebSocket-forbindelser i Chrome og Edge",
+    "description": "Translation for app.description"
+  },
+  "monitor_status_active": {
+    "message": "Overvågning aktiv",
+    "description": "Translation for monitor.status.active"
+  },
+  "monitor_status_inactive": {
+    "message": "Overvågning stoppet",
+    "description": "Translation for monitor.status.inactive"
+  },
+  "monitor_status_paused": {
+    "message": "Overvågning på pause",
+    "description": "Translation for monitor.status.paused"
+  },
+  "monitor_actions_start": {
+    "message": "Start overvågning",
+    "description": "Translation for monitor.actions.start"
+  },
+  "monitor_actions_stop": {
+    "message": "Stop overvågning",
+    "description": "Translation for monitor.actions.stop"
+  },
+  "monitor_actions_pause": {
+    "message": "Sæt på pause",
+    "description": "Translation for monitor.actions.pause"
+  },
+  "monitor_actions_resume": {
+    "message": "Genoptag overvågning",
+    "description": "Translation for monitor.actions.resume"
+  },
+  "panel_header_title": {
+    "message": "WebSocket Værktøj",
+    "description": "Translation for panel.header.title"
+  },
+  "panel_header_status_active": {
+    "message": "Overvågning aktiv",
+    "description": "Translation for panel.header.status_active"
+  },
+  "panel_header_status_inactive": {
+    "message": "Overvågning stoppet",
+    "description": "Translation for panel.header.status_inactive"
+  },
+  "panel_header_block_send": {
+    "message": "Blokér afsendelse",
+    "description": "Translation for panel.header.block_send"
+  },
+  "panel_header_block_receive": {
+    "message": "Blokér modtagelse",
+    "description": "Translation for panel.header.block_receive"
+  },
+  "panel_header_block_all": {
+    "message": "Blokér alt",
+    "description": "Translation for panel.header.block_all"
+  },
+  "panel_messageDetails_title": {
+    "message": "💬 Beskeddetaljer",
+    "description": "Translation for panel.messageDetails.title"
+  },
+  "panel_messageDetails_noConnection": {
+    "message": "Ingen forbindelse valgt",
+    "description": "Translation for panel.messageDetails.noConnection"
+  },
+  "panel_messageDetails_selectConnection": {
+    "message": "Vælg en WebSocket-forbindelse for at se beskeddetaljer",
+    "description": "Translation for panel.messageDetails.selectConnection"
+  },
+  "panel_messageDetails_noMessages": {
+    "message": "Ingen beskeder endnu",
+    "description": "Translation for panel.messageDetails.noMessages"
+  },
+  "panel_messageDetails_waitingForMessages": {
+    "message": "Venter på WebSocket-beskeder...",
+    "description": "Translation for panel.messageDetails.waitingForMessages"
+  },
+  "panel_messageDetails_clear": {
+    "message": "Ryd beskeder",
+    "description": "Translation for panel.messageDetails.clear"
+  },
+  "panel_messageDetails_simulate": {
+    "message": "Simulér besked",
+    "description": "Translation for panel.messageDetails.simulate"
+  },
+  "panel_messageDetails_addToFavorites": {
+    "message": "Tilføj til favoritter",
+    "description": "Translation for panel.messageDetails.addToFavorites"
+  },
+  "panel_connectionList_title": {
+    "message": "WebSocket-forbindelser",
+    "description": "Translation for panel.connectionList.title"
+  },
+  "panel_connectionList_noConnections": {
+    "message": "Ingen forbindelser fundet",
+    "description": "Translation for panel.connectionList.noConnections"
+  },
+  "panel_connectionList_waiting": {
+    "message": "Venter på WebSocket-forbindelser...",
+    "description": "Translation for panel.connectionList.waiting"
+  },
+  "panel_connectionList_activeConnections": {
+    "message": "Aktive forbindelser",
+    "description": "Translation for panel.connectionList.activeConnections"
+  },
+  "panel_connectionList_inactiveConnections": {
+    "message": "Inaktive forbindelser",
+    "description": "Translation for panel.connectionList.inactiveConnections"
+  },
+  "panel_connectionList_messagesCount": {
+    "message": "{{count}} beskeder",
+    "description": "Translation for panel.connectionList.messagesCount"
+  },
+  "panel_connectionList_created": {
+    "message": "Oprettet kl. {{time}}",
+    "description": "Translation for panel.connectionList.created"
+  },
+  "panel_connectionList_addConnection": {
+    "message": "Tilføj forbindelse",
+    "description": "Translation for panel.connectionList.addConnection"
+  },
+  "panel_connectionList_modal_title": {
+    "message": "Tilføj WebSocket-forbindelse",
+    "description": "Translation for panel.connectionList.modal.title"
+  },
+  "panel_connectionList_modal_description": {
+    "message": "Opret en manuel WebSocket-forbindelse for at teste og fejlfinde dine applikationer. Proxyen overvåger automatisk alle hændelser og beskeder.",
+    "description": "Translation for panel.connectionList.modal.description"
+  },
+  "panel_connectionList_modal_feature1": {
+    "message": "Automatisk proxy for WebSocket-forbindelser",
+    "description": "Translation for panel.connectionList.modal.feature1"
+  },
+  "panel_connectionList_modal_feature2": {
+    "message": "Realtidsovervågning af beskeder",
+    "description": "Translation for panel.connectionList.modal.feature2"
+  },
+  "panel_connectionList_modal_urlLabel": {
+    "message": "WebSocket-URL",
+    "description": "Translation for panel.connectionList.modal.urlLabel"
+  },
+  "panel_connectionList_modal_urlPlaceholder": {
+    "message": "wss://eksempel.dk/websocket",
+    "description": "Translation for panel.connectionList.modal.urlPlaceholder"
+  },
+  "panel_connectionList_modal_urlError": {
+    "message": "Indtast venligst en gyldig WebSocket-URL",
+    "description": "Translation for panel.connectionList.modal.urlError"
+  },
+  "panel_connectionList_modal_cancel": {
+    "message": "Annuller",
+    "description": "Translation for panel.connectionList.modal.cancel"
+  },
+  "panel_connectionList_modal_connect": {
+    "message": "Forbind",
+    "description": "Translation for panel.connectionList.modal.connect"
+  },
+  "panel_connectionList_modal_history_title": {
+    "message": "Seneste forbindelser",
+    "description": "Translation for panel.connectionList.modal.history.title"
+  },
+  "panel_connectionList_modal_history_empty": {
+    "message": "Ingen seneste forbindelser",
+    "description": "Translation for panel.connectionList.modal.history.empty"
+  },
+  "panel_connectionList_status_connected": {
+    "message": "Forbundet",
+    "description": "Translation for panel.connectionList.status.connected"
+  },
+  "panel_connectionList_status_disconnected": {
+    "message": "Lukket",
+    "description": "Translation for panel.connectionList.status.disconnected"
+  },
+  "panel_connectionList_status_connecting": {
+    "message": "Forbinder",
+    "description": "Translation for panel.connectionList.status.connecting"
+  },
+  "panel_connectionList_status_closing": {
+    "message": "Lukker",
+    "description": "Translation for panel.connectionList.status.closing"
+  },
+  "panel_connectionList_status_error": {
+    "message": "Fejl",
+    "description": "Translation for panel.connectionList.status.error"
+  },
+  "panel_connectionList_tooltips_closeConnection": {
+    "message": "Luk forbindelse",
+    "description": "Translation for panel.connectionList.tooltips.closeConnection"
+  },
+  "panel_connectionList_tooltips_clearAll": {
+    "message": "Ryd alle forbindelser",
+    "description": "Translation for panel.connectionList.tooltips.clearAll"
+  },
+  "panel_connectionList_tooltips_iframeConnection": {
+    "message": "Denne forbindelse stammer fra en iframe",
+    "description": "Translation for panel.connectionList.tooltips.iframeConnection"
+  },
+  "panel_connectionList_source_iframe": {
+    "message": "iframe",
+    "description": "Translation for panel.connectionList.source.iframe"
+  },
+  "panel_controlPanel_title": {
+    "message": "Kontrolpanel",
+    "description": "Translation for panel.controlPanel.title"
+  },
+  "panel_controlPanel_monitor": {
+    "message": "Overvåg",
+    "description": "Translation for panel.controlPanel.monitor"
+  },
+  "panel_controlPanel_messageControl": {
+    "message": "Trafikstyring",
+    "description": "Translation for panel.controlPanel.messageControl"
+  },
+  "panel_controlPanel_messageControlTooltip": {
+    "message": "Trafikstyring opfanger ikke simulerede beskeder. Hvis trafikstyring ikke virker, genstart browseren og prøv igen.",
+    "description": "Translation for panel.controlPanel.messageControlTooltip"
+  },
+  "panel_controlPanel_blockOutgoing": {
+    "message": "Blokér udgående",
+    "description": "Translation for panel.controlPanel.blockOutgoing"
+  },
+  "panel_controlPanel_blockIncoming": {
+    "message": "Blokér indgående",
+    "description": "Translation for panel.controlPanel.blockIncoming"
+  },
+  "panel_controlPanel_status_active": {
+    "message": "Aktiv",
+    "description": "Translation for panel.controlPanel.status.active"
+  },
+  "panel_controlPanel_status_inactive": {
+    "message": "Inaktiv",
+    "description": "Translation for panel.controlPanel.status.inactive"
+  },
+  "simulate_title": {
+    "message": "Simuleringskonsol",
+    "description": "Translation for simulate.title"
+  },
+  "simulate_direction_label": {
+    "message": "Retning",
+    "description": "Translation for simulate.direction.label"
+  },
+  "simulate_direction_incoming": {
+    "message": "Indgående (Server → Klient)",
+    "description": "Translation for simulate.direction.incoming"
+  },
+  "simulate_direction_outgoing": {
+    "message": "Udgående (Klient → Server)",
+    "description": "Translation for simulate.direction.outgoing"
+  },
+  "simulate_content_placeholder": {
+    "message": "Indtast beskedindhold her...",
+    "description": "Translation for simulate.content.placeholder"
+  },
+  "simulate_content_jsonPlaceholder": {
+    "message": "{\n  \"besked\": \"Hej verden\",\n  \"tidspunkt\": \"{{timestamp}}\"\n}",
+    "description": "Translation for simulate.content.jsonPlaceholder"
+  },
+  "simulate_actions_send": {
+    "message": "Send besked",
+    "description": "Translation for simulate.actions.send"
+  },
+  "simulate_actions_clear": {
+    "message": "Ryd",
+    "description": "Translation for simulate.actions.clear"
+  },
+  "simulate_actions_addToFavorites": {
+    "message": "Tilføj til favoritter",
+    "description": "Translation for simulate.actions.addToFavorites"
+  },
+  "simulate_actions_loadFromFavorites": {
+    "message": "Indlæs fra favoritter",
+    "description": "Translation for simulate.actions.loadFromFavorites"
+  },
+  "simulate_actions_simulateReceive": {
+    "message": "Simulér modtagelse",
+    "description": "Translation for simulate.actions.simulateReceive"
+  },
+  "simulate_actions_simulateReceiveTooltip": {
+    "message": "Simulerede beskeder påvirkes ikke af trafikstyring. Hvis simulering ikke virker, genstart browseren.",
+    "description": "Translation for simulate.actions.simulateReceiveTooltip"
+  },
+  "simulate_actions_simulateSend": {
+    "message": "Simulér afsendelse",
+    "description": "Translation for simulate.actions.simulateSend"
+  },
+  "simulate_status_sending": {
+    "message": "Sender...",
+    "description": "Translation for simulate.status.sending"
+  },
+  "simulate_status_sent": {
+    "message": "Besked sendt",
+    "description": "Translation for simulate.status.sent"
+  },
+  "simulate_status_error": {
+    "message": "Kunne ikke sende besked",
+    "description": "Translation for simulate.status.error"
+  },
+  "simulate_status_noConnection": {
+    "message": "Ingen forbindelse valgt",
+    "description": "Translation for simulate.status.noConnection"
+  },
+  "simulate_status_noConnectionDescription": {
+    "message": "Opret eller vælg en WebSocket-forbindelse for at sende og modtage beskeder.",
+    "description": "Translation for simulate.status.noConnectionDescription"
+  },
+  "simulate_status_addConnection": {
+    "message": "Tilføj forbindelse",
+    "description": "Translation for simulate.status.addConnection"
+  },
+  "simulate_tabs_editor": {
+    "message": "Editor",
+    "description": "Translation for simulate.tabs.editor"
+  },
+  "simulate_tabs_favorites": {
+    "message": "Favoritter",
+    "description": "Translation for simulate.tabs.favorites"
+  },
+  "simulate_tabs_system": {
+    "message": "System",
+    "description": "Translation for simulate.tabs.system"
+  },
+  "simulate_tooltips_open": {
+    "message": "Åbn simuleringspanel",
+    "description": "Translation for simulate.tooltips.open"
+  },
+  "simulate_tooltips_minimize": {
+    "message": "Minimér panel",
+    "description": "Translation for simulate.tooltips.minimize"
+  },
+  "simulate_tooltips_pin": {
+    "message": "Fastgør panel",
+    "description": "Translation for simulate.tooltips.pin"
+  },
+  "simulate_tooltips_unpin": {
+    "message": "Frigør panel",
+    "description": "Translation for simulate.tooltips.unpin"
+  },
+  "favorites_title": {
+    "message": "Favoritter",
+    "description": "Translation for favorites.title"
+  },
+  "favorites_add": {
+    "message": "Tilføj til favoritter",
+    "description": "Translation for favorites.add"
+  },
+  "favorites_remove": {
+    "message": "Fjern",
+    "description": "Translation for favorites.remove"
+  },
+  "favorites_load": {
+    "message": "Indlæs",
+    "description": "Translation for favorites.load"
+  },
+  "favorites_edit": {
+    "message": "Redigér",
+    "description": "Translation for favorites.edit"
+  },
+  "favorites_duplicate": {
+    "message": "Duplikér",
+    "description": "Translation for favorites.duplicate"
+  },
+  "favorites_export": {
+    "message": "Eksportér",
+    "description": "Translation for favorites.export"
+  },
+  "favorites_import": {
+    "message": "Importér",
+    "description": "Translation for favorites.import"
+  },
+  "favorites_clear": {
+    "message": "Ryd alle",
+    "description": "Translation for favorites.clear"
+  },
+  "favorites_empty": {
+    "message": "Ingen gemte favoritter",
+    "description": "Translation for favorites.empty"
+  },
+  "favorites_emptyHint": {
+    "message": "Gem ofte brugte beskeder som favoritter for hurtig adgang",
+    "description": "Translation for favorites.emptyHint"
+  },
+  "favorites_name": {
+    "message": "Navn",
+    "description": "Translation for favorites.name"
+  },
+  "favorites_message": {
+    "message": "Besked",
+    "description": "Translation for favorites.message"
+  },
+  "favorites_actions": {
+    "message": "Handlinger",
+    "description": "Translation for favorites.actions"
+  },
+  "favorites_unnamedMessage": {
+    "message": "Unavngiven besked",
+    "description": "Translation for favorites.unnamedMessage"
+  },
+  "favorites_noResults": {
+    "message": "Ingen matchende favoritter fundet",
+    "description": "Translation for favorites.noResults"
+  },
+  "favorites_noResultsHint": {
+    "message": "Prøv at justere din søgning",
+    "description": "Translation for favorites.noResultsHint"
+  },
+  "favorites_placeholders_messageName": {
+    "message": "Indtast beskednavn",
+    "description": "Translation for favorites.placeholders.messageName"
+  },
+  "favorites_placeholders_search": {
+    "message": "Søg i favoritter...",
+    "description": "Translation for favorites.placeholders.search"
+  },
+  "favorites_tooltips_toggleExpand": {
+    "message": "Fold ud / sammen",
+    "description": "Translation for favorites.tooltips.toggleExpand"
+  },
+  "favorites_tooltips_simulateReceive": {
+    "message": "Simulér modtagelse",
+    "description": "Translation for favorites.tooltips.simulateReceive"
+  },
+  "favorites_tooltips_simulateSend": {
+    "message": "Simulér afsendelse",
+    "description": "Translation for favorites.tooltips.simulateSend"
+  },
+  "favorites_limit_usage": {
+    "message": "{{count}} gemte favoritter",
+    "description": "Translation for favorites.limit.usage"
+  },
+  "favorites_limit_exceeded_message": {
+    "message": "Maksimalt antal favoritter nået",
+    "description": "Translation for favorites.limit.exceeded.message"
+  },
+  "system_title": {
+    "message": "Systemhændelser",
+    "description": "Translation for system.title"
+  },
+  "system_description": {
+    "message": "Simulér WebSocket-systemhændelser og tilstande",
+    "description": "Translation for system.description"
+  },
+  "system_tabs_client": {
+    "message": "Klienthændelser",
+    "description": "Translation for system.tabs.client"
+  },
+  "system_tabs_server": {
+    "message": "Serverhændelser",
+    "description": "Translation for system.tabs.server"
+  },
+  "system_events_close_title": {
+    "message": "Lukningshændelser",
+    "description": "Translation for system.events.close.title"
+  },
+  "system_events_close_description": {
+    "message": "Simulér lukning af forbindelse",
+    "description": "Translation for system.events.close.description"
+  },
+  "system_events_close_code": {
+    "message": "Lukkekode",
+    "description": "Translation for system.events.close.code"
+  },
+  "system_events_close_reason": {
+    "message": "Årsag til lukning",
+    "description": "Translation for system.events.close.reason"
+  },
+  "system_events_close_reasonPlaceholder": {
+    "message": "Valgfri årsag til lukning",
+    "description": "Translation for system.events.close.reasonPlaceholder"
+  },
+  "system_events_close_simulate": {
+    "message": "Simulér klientlukning",
+    "description": "Translation for system.events.close.simulate"
+  },
+  "system_events_close_serverTitle": {
+    "message": "Serverlukningshændelser",
+    "description": "Translation for system.events.close.serverTitle"
+  },
+  "system_events_close_serverDescription": {
+    "message": "Simulér serverinitieret lukning",
+    "description": "Translation for system.events.close.serverDescription"
+  },
+  "system_events_close_serverCode": {
+    "message": "Serverlukkekode",
+    "description": "Translation for system.events.close.serverCode"
+  },
+  "system_events_close_serverReason": {
+    "message": "Serverårsag til lukning",
+    "description": "Translation for system.events.close.serverReason"
+  },
+  "system_events_close_serverReasonPlaceholder": {
+    "message": "Valgfri serverårsag",
+    "description": "Translation for system.events.close.serverReasonPlaceholder"
+  },
+  "system_events_close_serverSimulate": {
+    "message": "Simulér serverlukning",
+    "description": "Translation for system.events.close.serverSimulate"
+  },
+  "system_events_close_codePlaceholder": {
+    "message": "Indtast brugerdefineret lukkekode (1000-4999)",
+    "description": "Translation for system.events.close.codePlaceholder"
+  },
+  "system_events_close_serverCodePlaceholder": {
+    "message": "Indtast brugerdefineret serverlukkekode (1000-4999)",
+    "description": "Translation for system.events.close.serverCodePlaceholder"
+  },
+  "system_events_close_clientInitiated": {
+    "message": "Klientinitieret lukning",
+    "description": "Translation for system.events.close.clientInitiated"
+  },
+  "system_events_close_serverInitiated": {
+    "message": "Serverinitieret lukning",
+    "description": "Translation for system.events.close.serverInitiated"
+  },
+  "system_events_close_serverNormal": {
+    "message": "Normal servernedlukning",
+    "description": "Translation for system.events.close.serverNormal"
+  },
+  "system_events_close_policyViolation": {
+    "message": "Overtrædelse af serverpolitik",
+    "description": "Translation for system.events.close.policyViolation"
+  },
+  "system_events_close_heartbeatTimeout": {
+    "message": "Server heartbeat-timeout",
+    "description": "Translation for system.events.close.heartbeatTimeout"
+  },
+  "system_events_close_authFailure": {
+    "message": "Godkendelsesfejl",
+    "description": "Translation for system.events.close.authFailure"
+  },
+  "system_events_error_title": {
+    "message": "Fejlhændelser",
+    "description": "Translation for system.events.error.title"
+  },
+  "system_events_error_description": {
+    "message": "Simulér forskellige fejltilstande",
+    "description": "Translation for system.events.error.description"
+  },
+  "system_events_error_connectionFailed": {
+    "message": "Forbindelse mislykkedes",
+    "description": "Translation for system.events.error.connectionFailed"
+  },
+  "system_events_error_networkDisconnect": {
+    "message": "Netværksafbrydelse",
+    "description": "Translation for system.events.error.networkDisconnect"
+  },
+  "system_events_error_protocolError": {
+    "message": "Protokolfejl",
+    "description": "Translation for system.events.error.protocolError"
+  },
+  "system_events_error_timeoutError": {
+    "message": "Timeout-fejl",
+    "description": "Translation for system.events.error.timeoutError"
+  },
+  "system_events_error_messageFormatError": {
+    "message": "Beskedformatfejl",
+    "description": "Translation for system.events.error.messageFormatError"
+  },
+  "system_events_error_clientDisconnect": {
+    "message": "Klient afbrudt",
+    "description": "Translation for system.events.error.clientDisconnect"
+  },
+  "system_events_error_internalServerError": {
+    "message": "Intern serverfejl",
+    "description": "Translation for system.events.error.internalServerError"
+  },
+  "system_events_error_resourceExhausted": {
+    "message": "Ressourcer opbrugt",
+    "description": "Translation for system.events.error.resourceExhausted"
+  },
+  "system_events_error_serverTitle": {
+    "message": "Serverfejlhændelser",
+    "description": "Translation for system.events.error.serverTitle"
+  },
+  "system_events_error_serverDescription": {
+    "message": "Simulér fejl på serversiden",
+    "description": "Translation for system.events.error.serverDescription"
+  },
+  "system_events_error_customError": {
+    "message": "Brugerdefineret fejl",
+    "description": "Translation for system.events.error.customError"
+  },
+  "system_events_error_customServerError": {
+    "message": "Brugerdefineret serverfejl",
+    "description": "Translation for system.events.error.customServerError"
+  },
+  "system_events_error_unexpectedCondition": {
+    "message": "Uventet tilstand",
+    "description": "Translation for system.events.error.unexpectedCondition"
+  },
+  "system_events_error_serviceRestart": {
+    "message": "Genstart af tjeneste",
+    "description": "Translation for system.events.error.serviceRestart"
+  },
+  "system_closeCode_1000": {
+    "message": "1000 - Normal lukning",
+    "description": "Translation for system.closeCode.1000"
+  },
+  "system_closeCode_1001": {
+    "message": "1001 - Forlader siden",
+    "description": "Translation for system.closeCode.1001"
+  },
+  "system_closeCode_1002": {
+    "message": "1002 - Protokolfejl",
+    "description": "Translation for system.closeCode.1002"
+  },
+  "system_closeCode_1008": {
+    "message": "1008 - Politikovertrædelse",
+    "description": "Translation for system.closeCode.1008"
+  },
+  "system_closeCode_1009": {
+    "message": "1009 - Besked for stor",
+    "description": "Translation for system.closeCode.1009"
+  },
+  "system_closeCode_1011": {
+    "message": "1011 - Intern serverfejl",
+    "description": "Translation for system.closeCode.1011"
+  },
+  "system_closeCode_4001": {
+    "message": "4001 - Godkendelse mislykkedes",
+    "description": "Translation for system.closeCode.4001"
+  },
+  "system_closeCode_custom": {
+    "message": "Brugerdefineret kode...",
+    "description": "Translation for system.closeCode.custom"
+  },
+  "system_closeCodeInfo_serverSupport": {
+    "message": "Serveren understøtter lukkekoder 1000-1015 og 3000-4999",
+    "description": "Translation for system.closeCodeInfo.serverSupport"
+  },
+  "system_closeCodeInfo_normal": {
+    "message": "Normal lukning — forbindelsen blev afsluttet korrekt",
+    "description": "Translation for system.closeCodeInfo.normal"
+  },
+  "system_closeCodeInfo_protocol": {
+    "message": "Protokolreserverede koder — brug med forsigtighed",
+    "description": "Translation for system.closeCodeInfo.protocol"
+  },
+  "system_closeCodeInfo_application": {
+    "message": "Applikationsspecifikke koder — sikre at bruge",
+    "description": "Translation for system.closeCodeInfo.application"
+  },
+  "system_closeCodeInfo_invalid": {
+    "message": "Ugyldig lukkekode — skal være mellem 1000 og 4999",
+    "description": "Translation for system.closeCodeInfo.invalid"
+  },
+  "system_noConnection": {
+    "message": "Vælg en WebSocket-forbindelse for at simulere systemhændelser",
+    "description": "Translation for system.noConnection"
+  },
+  "system_noConnectionTitle": {
+    "message": "Ingen forbindelse valgt",
+    "description": "Translation for system.noConnectionTitle"
+  },
+  "system_tooltips_resetToPreset": {
+    "message": "Nulstil til forudindstillede koder",
+    "description": "Translation for system.tooltips.resetToPreset"
+  },
+  "language_selector_title": {
+    "message": "Sprog",
+    "description": "Translation for language.selector.title"
+  },
+  "language_selector_change": {
+    "message": "Skift sprog",
+    "description": "Translation for language.selector.change"
+  },
+  "language_names_da": {
+    "message": "Dansk",
+    "description": "Translation for language.names.da"
+  },
+  "language_names_en_us": {
+    "message": "English",
+    "description": "Translation for language.names.en-us"
+  },
+  "language_names_de": {
+    "message": "Deutsch",
+    "description": "Translation for language.names.de"
+  },
+  "language_names_fr": {
+    "message": "Français",
+    "description": "Translation for language.names.fr"
+  },
+  "jsonViewer_controls_wrap": {
+    "message": "Ombryd",
+    "description": "Translation for jsonViewer.controls.wrap"
+  },
+  "jsonViewer_controls_nestedParse": {
+    "message": "Indlejret JSON",
+    "description": "Translation for jsonViewer.controls.nestedParse"
+  },
+  "jsonViewer_controls_copy": {
+    "message": "Kopiér",
+    "description": "Translation for jsonViewer.controls.copy"
+  },
+  "jsonViewer_controls_copied": {
+    "message": "Kopieret!",
+    "description": "Translation for jsonViewer.controls.copied"
+  },
+  "jsonViewer_controls_favorite": {
+    "message": "Favorit",
+    "description": "Translation for jsonViewer.controls.favorite"
+  },
+  "jsonViewer_controls_treeView": {
+    "message": "Objekt",
+    "description": "Translation for jsonViewer.controls.treeView"
+  },
+  "jsonViewer_controls_rawView": {
+    "message": "Tekst",
+    "description": "Translation for jsonViewer.controls.rawView"
+  },
+  "jsonViewer_controls_expandAll": {
+    "message": "Fold alt ud",
+    "description": "Translation for jsonViewer.controls.expandAll"
+  },
+  "jsonViewer_controls_collapseAll": {
+    "message": "Fold sammen",
+    "description": "Translation for jsonViewer.controls.collapseAll"
+  },
+  "jsonViewer_status_edit": {
+    "message": "Redigér",
+    "description": "Translation for jsonViewer.status.edit"
+  },
+  "jsonViewer_status_json": {
+    "message": "JSON",
+    "description": "Translation for jsonViewer.status.json"
+  },
+  "jsonViewer_status_nested": {
+    "message": "Indlejret",
+    "description": "Translation for jsonViewer.status.nested"
+  },
+  "jsonViewer_status_object": {
+    "message": "Objekt",
+    "description": "Translation for jsonViewer.status.object"
+  },
+  "jsonViewer_tooltips_wrapText": {
+    "message": "Ombryd tekst",
+    "description": "Translation for jsonViewer.tooltips.wrapText"
+  },
+  "jsonViewer_tooltips_nestedParseJson": {
+    "message": "Fortolk JSON-strenge inde i felter som objekter",
+    "description": "Translation for jsonViewer.tooltips.nestedParseJson"
+  },
+  "jsonViewer_tooltips_noNestedData": {
+    "message": "Ingen indlejrede JSON-strenge fundet",
+    "description": "Translation for jsonViewer.tooltips.noNestedData"
+  },
+  "jsonViewer_tooltips_copy": {
+    "message": "Kopiér",
+    "description": "Translation for jsonViewer.tooltips.copy"
+  },
+  "jsonViewer_tooltips_copied": {
+    "message": "Kopieret!",
+    "description": "Translation for jsonViewer.tooltips.copied"
+  },
+  "jsonViewer_tooltips_addToFavorites": {
+    "message": "Tilføj til favoritter",
+    "description": "Translation for jsonViewer.tooltips.addToFavorites"
+  },
+  "jsonViewer_tooltips_simulate": {
+    "message": "Simulér denne besked",
+    "description": "Translation for jsonViewer.tooltips.simulate"
+  },
+  "jsonViewer_tooltips_simulateNestedParseJson": {
+    "message": "Fortolk indlejret JSON og udfyld",
+    "description": "Translation for jsonViewer.tooltips.simulateNestedParseJson"
+  },
+  "jsonViewer_tooltips_treeView": {
+    "message": "Vis som interaktivt JSON-objekttræ",
+    "description": "Translation for jsonViewer.tooltips.treeView"
+  },
+  "jsonViewer_tooltips_rawView": {
+    "message": "Vis som formateret JSON-tekst",
+    "description": "Translation for jsonViewer.tooltips.rawView"
+  },
+  "jsonViewer_tooltips_expandAll": {
+    "message": "Fold alle noder ud",
+    "description": "Translation for jsonViewer.tooltips.expandAll"
+  },
+  "jsonViewer_tooltips_collapseAll": {
+    "message": "Fold alle noder sammen",
+    "description": "Translation for jsonViewer.tooltips.collapseAll"
+  },
+  "jsonViewer_controls_simulateNestedParse": {
+    "message": "Indlejret JSON & udfyld",
+    "description": "Translation for jsonViewer.controls.simulateNestedParse"
+  },
+  "jsonViewer_tree_items": {
+    "message": "{{count}} elementer",
+    "description": "Translation for jsonViewer.tree.items"
+  },
+  "jsonViewer_tree_keys": {
+    "message": "{{count}} nøgler",
+    "description": "Translation for jsonViewer.tree.keys"
+  },
+  "jsonViewer_tree_copyValue": {
+    "message": "Kopiér værdi",
+    "description": "Translation for jsonViewer.tree.copyValue"
+  },
+  "jsonViewer_tree_copyPath": {
+    "message": "Kopiér sti",
+    "description": "Translation for jsonViewer.tree.copyPath"
+  },
+  "messageDetails_emptyState_selectConnection": {
+    "message": "Vælg en WebSocket-forbindelse for at se beskeder",
+    "description": "Translation for messageDetails.emptyState.selectConnection"
+  },
+  "messageDetails_emptyState_noMessages": {
+    "message": "Ingen beskeder at vise",
+    "description": "Translation for messageDetails.emptyState.noMessages"
+  },
+  "messageDetails_connection_disconnected": {
+    "message": "Afbrudt fra {{url}}",
+    "description": "Translation for messageDetails.connection.disconnected"
+  },
+  "messageDetails_connection_requestServed": {
+    "message": "Forespørgsel betjent af {{data}}",
+    "description": "Translation for messageDetails.connection.requestServed"
+  },
+  "messageDetails_connection_connectionError": {
+    "message": "Forbindelsesfejl",
+    "description": "Translation for messageDetails.connection.connectionError"
+  },
+  "messageDetails_tags_simulate": {
+    "message": "Simulér",
+    "description": "Translation for messageDetails.tags.simulate"
+  },
+  "messageDetails_tags_block": {
+    "message": "Blokér",
+    "description": "Translation for messageDetails.tags.block"
+  },
+  "messageDetails_controls_all": {
+    "message": "Alle",
+    "description": "Translation for messageDetails.controls.all"
+  },
+  "messageDetails_controls_send": {
+    "message": "Sendt",
+    "description": "Translation for messageDetails.controls.send"
+  },
+  "messageDetails_controls_receive": {
+    "message": "Modtaget",
+    "description": "Translation for messageDetails.controls.receive"
+  },
+  "messageDetails_controls_invert": {
+    "message": "Invertér",
+    "description": "Translation for messageDetails.controls.invert"
+  },
+  "messageDetails_controls_filterPlaceholder": {
+    "message": "Filtrér beskeder efter tekstindhold",
+    "description": "Translation for messageDetails.controls.filterPlaceholder"
+  },
+  "messageDetails_controls_clearMessages": {
+    "message": "Ryd alle beskeder",
+    "description": "Translation for messageDetails.controls.clearMessages"
+  },
+  "messageDetails_grouping_enable": {
+    "message": "Gruppér",
+    "description": "Translation for messageDetails.grouping.enable"
+  },
+  "messageDetails_grouping_field": {
+    "message": "Felt",
+    "description": "Translation for messageDetails.grouping.field"
+  },
+  "messageDetails_grouping_value": {
+    "message": "Værdi",
+    "description": "Translation for messageDetails.grouping.value"
+  },
+  "messageDetails_grouping_displayField": {
+    "message": "Vis",
+    "description": "Translation for messageDetails.grouping.displayField"
+  },
+  "messageDetails_grouping_tooltip": {
+    "message": "Gruppér beskeder efter et JSON-felt og valgfri nøjagtig værdi",
+    "description": "Translation for messageDetails.grouping.tooltip"
+  },
+  "messageDetails_grouping_emptyValueHint": {
+    "message": "Lad værdi være tom for at gruppere efter hver værdi",
+    "description": "Translation for messageDetails.grouping.emptyValueHint"
+  },
+  "messageDetails_grouping_other": {
+    "message": "Andre beskeder",
+    "description": "Translation for messageDetails.grouping.other"
+  },
+  "messageDetails_grouping_noField": {
+    "message": "Ingen {{field}}",
+    "description": "Translation for messageDetails.grouping.noField"
+  },
+  "messageDetails_grouping_sort": {
+    "message": "Sortér",
+    "description": "Translation for messageDetails.grouping.sort"
+  },
+  "messageDetails_grouping_sort_firstOutgoing": {
+    "message": "Først sendt",
+    "description": "Translation for messageDetails.grouping.sort.firstOutgoing"
+  },
+  "messageDetails_grouping_sort_firstMessage": {
+    "message": "Første besked",
+    "description": "Translation for messageDetails.grouping.sort.firstMessage"
+  },
+  "messageDetails_grouping_sort_latestMessage": {
+    "message": "Seneste besked",
+    "description": "Translation for messageDetails.grouping.sort.latestMessage"
+  },
+  "messageDetails_grouping_sort_groupValue": {
+    "message": "Gruppeværdi",
+    "description": "Translation for messageDetails.grouping.sort.groupValue"
+  },
+  "messageDetails_grouping_sort_messageCount": {
+    "message": "Antal beskeder",
+    "description": "Translation for messageDetails.grouping.sort.messageCount"
+  },
+  "messageDetails_table_data": {
+    "message": "Data",
+    "description": "Translation for messageDetails.table.data"
+  },
+  "messageDetails_table_length": {
+    "message": "Længde",
+    "description": "Translation for messageDetails.table.length"
+  },
+  "messageDetails_table_time": {
+    "message": "Tid",
+    "description": "Translation for messageDetails.table.time"
+  },
+  "messageDetails_actions_edit": {
+    "message": "Redigér",
+    "description": "Translation for messageDetails.actions.edit"
+  },
+  "messageDetails_actions_allow": {
+    "message": "Tillad",
+    "description": "Translation for messageDetails.actions.allow"
+  },
+  "messageDetails_actions_block": {
+    "message": "Blokér",
+    "description": "Translation for messageDetails.actions.block"
+  },
+  "messageDetails_tooltips_simulatedMessage": {
+    "message": "Simuleret besked",
+    "description": "Translation for messageDetails.tooltips.simulatedMessage"
+  },
+  "messageDetails_tooltips_messageBlocked": {
+    "message": "Besked blev blokeret",
+    "description": "Translation for messageDetails.tooltips.messageBlocked"
+  },
+  "common_ok": {
+    "message": "OK",
+    "description": "Translation for common.ok"
+  },
+  "common_cancel": {
+    "message": "Annuller",
+    "description": "Translation for common.cancel"
+  },
+  "common_save": {
+    "message": "Gem",
+    "description": "Translation for common.save"
+  },
+  "common_delete": {
+    "message": "Slet",
+    "description": "Translation for common.delete"
+  },
+  "common_edit": {
+    "message": "Redigér",
+    "description": "Translation for common.edit"
+  },
+  "common_close": {
+    "message": "Luk",
+    "description": "Translation for common.close"
+  },
+  "common_loading": {
+    "message": "Indlæser...",
+    "description": "Translation for common.loading"
+  },
+  "common_error": {
+    "message": "Fejl",
+    "description": "Translation for common.error"
+  },
+  "common_success": {
+    "message": "Succes",
+    "description": "Translation for common.success"
+  },
+  "common_warning": {
+    "message": "Advarsel",
+    "description": "Translation for common.warning"
+  },
+  "common_info": {
+    "message": "Info",
+    "description": "Translation for common.info"
+  },
+  "common_yes": {
+    "message": "Ja",
+    "description": "Translation for common.yes"
+  },
+  "common_no": {
+    "message": "Nej",
+    "description": "Translation for common.no"
+  },
+  "common_confirm": {
+    "message": "Bekræft",
+    "description": "Translation for common.confirm"
+  },
+  "common_back": {
+    "message": "Tilbage",
+    "description": "Translation for common.back"
+  },
+  "common_next": {
+    "message": "Næste",
+    "description": "Translation for common.next"
+  },
+  "common_previous": {
+    "message": "Forrige",
+    "description": "Translation for common.previous"
+  },
+  "common_refresh": {
+    "message": "Opdatér",
+    "description": "Translation for common.refresh"
+  },
+  "common_reset": {
+    "message": "Nulstil",
+    "description": "Translation for common.reset"
+  },
+  "common_search": {
+    "message": "Søg",
+    "description": "Translation for common.search"
+  },
+  "common_filter": {
+    "message": "Filtrér",
+    "description": "Translation for common.filter"
+  },
+  "common_sort": {
+    "message": "Sortér",
+    "description": "Translation for common.sort"
+  },
+  "common_copy": {
+    "message": "Kopiér",
+    "description": "Translation for common.copy"
+  },
+  "common_paste": {
+    "message": "Indsæt",
+    "description": "Translation for common.paste"
+  },
+  "common_rawData": {
+    "message": "Rå data",
+    "description": "Translation for common.rawData"
+  },
+  "common_binary": {
+    "message": "BINÆR",
+    "description": "Translation for common.binary"
+  },
+  "common_cut": {
+    "message": "Klip",
+    "description": "Translation for common.cut"
+  },
+  "common_selectAll": {
+    "message": "Markér alt",
+    "description": "Translation for common.selectAll"
+  },
+  "popup_title": {
+    "message": "WebSocket Værktøj",
+    "description": "Translation for popup.title"
+  },
+  "popup_enableExtension": {
+    "message": "Aktivér udvidelse",
+    "description": "Translation for popup.enableExtension"
+  },
+  "popup_status_enabled": {
+    "message": "Aktiveret",
+    "description": "Translation for popup.status.enabled"
+  },
+  "popup_status_disabled": {
+    "message": "Deaktiveret",
+    "description": "Translation for popup.status.disabled"
+  },
+  "popup_status_activeOnNewPages": {
+    "message": "Aktiv på nye sider",
+    "description": "Translation for popup.status.activeOnNewPages"
+  },
+  "popup_status_disabledOnNewPages": {
+    "message": "Deaktiveret på nye sider",
+    "description": "Translation for popup.status.disabledOnNewPages"
+  },
+  "popup_openDevTools": {
+    "message": "Åbn DevTools-panel",
+    "description": "Translation for popup.openDevTools"
+  },
+  "popup_devToolsHint": {
+    "message": "Tryk F12 → Find fanen \"WebSocket Værktøj\"",
+    "description": "Translation for popup.devToolsHint"
+  },
+  "popup_infoCard_title": {
+    "message": "WebSocket Værktøj",
+    "description": "Translation for popup.infoCard.title"
+  },
+  "popup_infoCard_description": {
+    "message": "Overvåg og fejlfind WebSocket-forbindelser",
+    "description": "Translation for popup.infoCard.description"
+  },
+  "popup_status": {
+    "message": "Status",
+    "description": "Translation for popup.status"
+  },
+  "popup_loading": {
+    "message": "Indlæser...",
+    "description": "Translation for popup.loading"
+  },
+  "popup_features_proxy_title": {
+    "message": "Proxy",
+    "description": "Translation for popup.features.proxy.title"
+  },
+  "popup_features_proxy_desc": {
+    "message": "Overvågning",
+    "description": "Translation for popup.features.proxy.desc"
+  },
+  "popup_features_simulate_title": {
+    "message": "Simulér",
+    "description": "Translation for popup.features.simulate.title"
+  },
+  "popup_features_simulate_desc": {
+    "message": "Beskeder",
+    "description": "Translation for popup.features.simulate.desc"
+  },
+  "popup_features_block_title": {
+    "message": "Blokér",
+    "description": "Translation for popup.features.block.title"
+  },
+  "popup_features_block_desc": {
+    "message": "Trafik",
+    "description": "Translation for popup.features.block.desc"
+  },
+  "system_closeEvent_notice": {
+    "message": "Kun 'Klientlukning' (med lukkekode 1000 eller 3000-4999) kalder faktisk ws.close() og lukker forbindelsen. Alle andre lukningshændelser (inkl. serverside) simuleres via ws.onclose uden at lukke den underliggende forbindelse.",
+    "description": "Translation for system.closeEvent.notice"
+  },
+  "panel_trafficPause_title": {
+    "message": "Høj trafik registreret",
+    "description": "Translation for panel.trafficPause.title"
+  },
+  "panel_trafficPause_description": {
+    "message": "Beskedovervågning sat på pause ({{rate}} besk./s). Klik Genoptag for at fortsætte.",
+    "description": "Translation for panel.trafficPause.description"
+  },
+  "panel_trafficPause_resume": {
+    "message": "Genoptag",
+    "description": "Translation for panel.trafficPause.resume"
+  },
+  "panel_circuitBreaker_title": {
+    "message": "Høj trafik registreret",
+    "description": "Translation for panel.circuitBreaker.title"
+  },
+  "panel_circuitBreaker_description": {
+    "message": "Overvågning stoppet pga. høj trafik ({{rate}} besk./s). Klik Overvåg for at genoptage.",
+    "description": "Translation for panel.circuitBreaker.description"
+  },
+  "jsonViewer_tooltips_search": {
+    "message": "Søg (Ctrl / Cmd + F)",
+    "description": "Translation for jsonViewer.tooltips.search"
+  },
+  "messageDetails_controls_horizontalLayout": {
+    "message": "Skift til venstre/højre-layout",
+    "description": "Translation for messageDetails.controls.horizontalLayout"
+  },
+  "messageDetails_controls_verticalLayout": {
+    "message": "Skift til top/bund-layout",
+    "description": "Translation for messageDetails.controls.verticalLayout"
+  },
+  "extensionName": {
+    "message": "WebSocket Værktøj",
+    "description": "Extension name"
+  },
+  "extensionDescription": {
+    "message": "Overvåg, inspicér som JSON-objekter, simulér og styr WebSocket-forbindelser i Chrome og Edge",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "WebSocket Værktøj",
+    "description": "Popup title"
+  }
+}

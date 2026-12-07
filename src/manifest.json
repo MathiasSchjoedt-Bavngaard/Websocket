@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "WebSocket Værktøj",
+  "version": "1.0.0",
+  "description": "__MSG_extensionDescription__",
+  "author": "WebSocket Værktøj Team",
+  "default_locale": "da",
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+
+  "host_permissions": ["http://*/*", "https://*/*"],
+
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+
+  "devtools_page": "src/devtools/devtools.html",
+
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/injected.js", "icons/**/*", "utils/i18n-key-mapping.json"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+
+  "action": {
+    "default_title": "WebSocket Værktøj - Overvåg og fejlfind WebSocket-forbindelser",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+
+  "minimum_chrome_version": "88",
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
