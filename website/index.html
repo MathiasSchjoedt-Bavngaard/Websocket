@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebSocket Værktøj — Dansk WebSocket-fejlfinding til Chrome &amp; Edge</title>
+  <meta name="description" content="Overvåg WebSocket-forbindelser, inspicér beskeder som JSON-objekter, gem og redigér beskeder før afsendelse, og styr trafikken i Chrome og Microsoft Edge." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features" class="hide-mobile" data-i18n="nav.features">Funktioner</a>
+        <a href="#install" class="hide-mobile" data-i18n="nav.install">Installation</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Sprog">
+          <button type="button" class="lang-btn active" data-lang="da">DA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="hero.eyebrow">Chrome &amp; Microsoft Edge · Manifest V3 · 100% lokal</span>
+          </div>
+          <h1>
+            <span data-i18n="hero.title1">Fuld kontrol over</span>
+            <span class="accent" data-i18n="hero.title2">WebSocket-trafik</span>
+            <span data-i18n="hero.title3">direkte i DevTools</span>
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Dansk udviklerværktøj til realtidsovervågning, interaktivt JSON-objekttræ, gem/redigér/gensend af beskeder og øjeblikkelig trafikblokering.
+          </p>
+
+          <div class="cta-row">
+            <a href="#install" class="btn btn-primary" data-i18n="hero.ctaChrome">Hent til Chrome &amp; Edge</a>
+            <a href="#features" class="btn btn-secondary" data-i18n="hero.ctaFeatures">Se funktioner</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>✓ <span data-i18n="hero.meta1">Ingen dataindsamling</span></span>
+            <span>✓ <span data-i18n="hero.meta2">Dansk, Engelsk, Tysk &amp; Fransk</span></span>
+            <span>✓ <span data-i18n="hero.meta3">Open source (MIT)</span></span>
+          </div>
+        </div>
+
+        <div class="demo-window" aria-label="Interaktiv forhåndsvisning">
+          <div class="demo-topbar">
+            <div class="demo-dots"><i></i><i></i><i></i></div>
+            <div class="demo-tab-title">WebSocket Værktøj</div>
+            <div class="demo-status" id="demo-status-label">Overvågning aktiv</div>
+          </div>
+
+          <div class="demo-tabs">
+            <button type="button" class="demo-tab-btn active" data-demo-tab="object" data-i18n="demo.tabObject">Objekttræ</button>
+            <button type="button" class="demo-tab-btn" data-demo-tab="edit" data-i18n="demo.tabEdit">Gem &amp; Redigér</button>
+            <button type="button" class="demo-tab-btn" data-demo-tab="block" data-i18n="demo.tabBlock">Trafikstyring</button>
+          </div>
+
+          <div class="demo-body" id="demo-body"></div>
+
+          <div class="demo-actions-bar">
+            <span id="demo-caption">Klik på noder for at folde JSON-objektet ud/sammen</span>
+            <span class="demo-pill" id="demo-pill">JSON · Indlejret</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="features.heading">Bygget til hurtig WebSocket-fejlfinding</h2>
+          <p data-i18n="features.subheading">Alt hvad du og dit team skal bruge til at inspicere, ændre og teste realtidsforbindelser uden at forlade browseren.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">{ }</div>
+            <h3 data-i18n="f1.title">Interaktivt JSON-objekttræ</h3>
+            <p data-i18n="f1.desc">Se WebSocket-beskeder som rigtige, foldbare JSON-objekter i stedet for rå tekst — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">★</div>
+            <h3 data-i18n="f2.title">Gem, redigér og gensend</h3>
+            <p data-i18n="f2.desc">Gem enhver afsendt eller modtaget besked med ét klik, redigér felterne i editoren og send den igen med det samme eller senere. Ingen grænse for antal favoritter.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⊘</div>
+            <h3 data-i18n="f3.title">Trafikstyring og blokering</h3>
+            <p data-i18n="f3.desc">Blokér udgående og/eller indgående beskeder i realtid fra enten DevTools eller udvidelsens popup for at teste netværksudfald og fejlhåndtering.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3 data-i18n="f4.title">Overvågning i baggrunden</h3>
+            <p data-i18n="f4.desc">Automatisk WebSocket-proxy fra første sideindlæsning — inkl. iframes — så du aldrig misser tidlige handshakes, selv før du trykker F12.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⚙</div>
+            <h3 data-i18n="f5.title">Systemhændelser &amp; Protobuf</h3>
+            <p data-i18n="f5.desc">Simulér klient- og serverlukninger (kode 1000–4999), fejlhændelser, filtrér/gruppér på JSON-felter og dekodér binære Protobuf-beskeder uden skema.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">EU</div>
+            <h3 data-i18n="f6.title">Dansk &amp; europæiske sprog</h3>
+            <p data-i18n="f6.desc">Bygget med dansk som standardsprog samt fuld understøttelse af engelsk, tysk og fransk med automatisk genkendelse af browsersprog.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="install.heading">Kom i gang på 30 sekunder</h2>
+          <p data-i18n="install.subheading">Virker i både Google Chrome og Microsoft Edge uden ekstra opsætning.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="s1.title">Installér udvidelsen</h3>
+            <p data-i18n="s1.desc">Tilføj WebSocket Værktøj fra Chrome Web Store eller Microsoft Edge Add-ons — eller indlæs <code>dist/</code> upakket i udviklertilstand.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="s2.title">Åbn DevTools (F12)</h3>
+            <p data-i18n="s2.desc">Vælg fanen <strong>WebSocket Værktøj</strong> for at se alle aktive og tidligere WebSocket-forbindelser på siden.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="s3.title">Inspicér, gem &amp; simulér</h3>
+            <p data-i18n="s3.desc">Klik på en besked for at udforske JSON-objekttræet, gem den som favorit, redigér indholdet og gensend den med ét klik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="privacy-box">
+          <div>
+            <h3 data-i18n="privacy.title">100% lokal — dine data forlader aldrig din browser</h3>
+            <p data-i18n="privacy.desc">WebSocket Værktøj har ingen eksterne servere, ingen sporing og ingen telemetri. Alle forbindelser, beskeder og gemte favoritter forbliver lokalt på din enhed.</p>
+          </div>
+          <a href="/privacy" class="btn btn-secondary" data-i18n="privacy.cta">Læs privatlivspolitik →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="#features" data-i18n="nav.features">Funktioner</a>
+        <a href="#install" data-i18n="nav.install">Installation</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
