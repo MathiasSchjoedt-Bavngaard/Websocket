@@ -108,6 +108,7 @@ a {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 2px;
+  gap: 2px;
 }
 
 .lang-btn {
@@ -116,15 +117,32 @@ a {
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
 .lang-btn.active {
   background: var(--crimson);
   color: #ffffff;
+}
+
+/* Multi-language content blocks */
+[data-lang-block] {
+  display: none;
+}
+
+html:not([data-active-lang]) [data-lang-block="da"],
+html[data-active-lang="da"] [data-lang-block="da"],
+html[data-active-lang="en"] [data-lang-block="en"],
+html[data-active-lang="de"] [data-lang-block="de"],
+html[data-active-lang="fr"] [data-lang-block="fr"] {
+  display: block;
 }
 
 /* Hero */
@@ -853,5 +871,19 @@ a {
   }
   .nav-links a.hide-mobile {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-badge {
+    display: none;
+  }
+  .nav-links {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .lang-btn {
+    padding: 4px 7px;
+    font-size: 11px;
   }
 }

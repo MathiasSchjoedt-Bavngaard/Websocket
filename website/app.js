@@ -1,9 +1,5 @@
 const copy = {
   da: {
-    "nav.features": "Funktioner",
-    "nav.install": "Installation",
-    "nav.security": "Sikkerhed",
-    "nav.privacy": "Privatliv",
     "hero.eyebrow": "Chrome & Microsoft Edge · Manifest V3 · 100% lokal",
     "hero.title1": "Fuld kontrol over",
     "hero.title2": "WebSocket-trafik",
@@ -45,10 +41,6 @@ const copy = {
     "privacy.cta": "Læs privatlivspolitik →",
   },
   en: {
-    "nav.features": "Features",
-    "nav.install": "Install",
-    "nav.security": "Security",
-    "nav.privacy": "Privacy",
     "hero.eyebrow": "Chrome & Microsoft Edge · Manifest V3 · 100% Local",
     "hero.title1": "Complete control over",
     "hero.title2": "WebSocket traffic",
@@ -89,6 +81,162 @@ const copy = {
     "security.cta": "Read Security Report →",
     "privacy.cta": "Read Privacy Policy →",
   },
+  de: {
+    "hero.eyebrow": "Chrome & Microsoft Edge · Manifest V3 · 100 % lokal",
+    "hero.title1": "Volle Kontrolle über",
+    "hero.title2": "WebSocket-Datenverkehr",
+    "hero.title3": "direkt in den DevTools",
+    "hero.subtitle": "Entwicklerwerkzeug für Echtzeit-Überwachung, interaktiven JSON-Objektbaum, Speichern/Bearbeiten/Erneut-Senden von Nachrichten und sofortige Traffic-Blockierung.",
+    "hero.ctaChrome": "Für Chrome & Edge holen",
+    "hero.ctaFeatures": "Funktionen entdecken",
+    "hero.meta1": "Keine Datenerfassung",
+    "hero.meta2": "Dänisch, Englisch, Deutsch & Französisch",
+    "hero.meta3": "Open Source (MIT)",
+    "demo.tabObject": "Objektbaum",
+    "demo.tabEdit": "Speichern & Bearbeiten",
+    "demo.tabBlock": "Traffic-Steuerung",
+    "features.heading": "Entwickelt für schnelles WebSocket-Debugging",
+    "features.subheading": "Alles, was Sie und Ihr Team brauchen, um Echtzeitverbindungen direkt im Browser zu prüfen, zu verändern und zu testen.",
+    "f1.title": "Interaktiver JSON-Objektbaum",
+    "f1.desc": "Zeigen Sie WebSocket-Nachrichten als aufklappbare JSON-Objekte statt als Rohtext an — inklusive automatischem Parsen verschachtelter JSON-Strings, SignalR und Socket.IO.",
+    "f2.title": "Speichern, Bearbeiten & Erneut senden",
+    "f2.desc": "Speichern Sie jede gesendete oder empfangene Nachricht mit einem Klick, bearbeiten Sie Felder im Editor und senden Sie sie sofort oder später erneut — ohne Favoritenlimit.",
+    "f3.title": "Traffic-Steuerung & Blockierung",
+    "f3.desc": "Blockieren Sie ausgehende und/oder eingehende Nachrichten in Echtzeit direkt in den DevTools oder im Popup, um Netzwerkausfälle und Fehlerbehandlung zu testen.",
+    "f4.title": "Überwachung im Hintergrund",
+    "f4.desc": "Automatischer WebSocket-Proxy ab document_start — inklusive Iframes — damit Sie keine frühen Handshakes verpassen, selbst bevor Sie F12 drücken.",
+    "f5.title": "Systemereignisse & Protobuf",
+    "f5.desc": "Simulieren Sie Client- und Server-Close-Codes (1000–4999) sowie Fehler, filtern und gruppieren Sie nach JSON-Feldern und dekodieren Sie binäre Protobuf-Frames ohne Schema.",
+    "f6.title": "Dänisch & europäische Sprachen",
+    "f6.desc": "Standardmäßig auf Dänisch mit voller Unterstützung für Englisch, Deutsch und Französisch sowie automatischer Erkennung der Browsersprache.",
+    "install.heading": "In 30 Sekunden startklar",
+    "install.subheading": "Funktioniert direkt in Google Chrome und Microsoft Edge ohne zusätzliche Einrichtung.",
+    "s1.title": "Erweiterung installieren",
+    "s1.desc": "Installieren Sie WebSocket Værktøj aus dem Chrome Web Store oder den Microsoft Edge Add-ons — oder laden Sie dist/ entpackt im Entwicklermodus.",
+    "s2.title": "DevTools öffnen (F12)",
+    "s2.desc": "Wechseln Sie zum Tab WebSocket Værktøj, um alle aktiven und bisherigen WebSocket-Verbindungen der Seite zu sehen.",
+    "s3.title": "Prüfen, speichern & simulieren",
+    "s3.desc": "Klicken Sie auf eine Nachricht, um den JSON-Objektbaum zu erkunden, sie als Favorit zu speichern, die Payload zu bearbeiten und mit einem Klick erneut zu senden.",
+    "privacy.title": "100 % lokal — Ihre Daten verlassen niemals Ihren Browser",
+    "privacy.desc": "WebSocket Værktøj nutzt keine externen Server, kein Tracking und keine Telemetrie. Standardmäßig deaktiviert mit expliziter Liste erlaubter Seiten und vollständig überprüfbarem Sicherheitsbericht.",
+    "security.cta": "Sicherheitsbericht lesen →",
+    "privacy.cta": "Datenschutzerklärung lesen →",
+  },
+  fr: {
+    "hero.eyebrow": "Chrome & Microsoft Edge · Manifest V3 · 100 % local",
+    "hero.title1": "Contrôle total du",
+    "hero.title2": "trafic WebSocket",
+    "hero.title3": "directement dans DevTools",
+    "hero.subtitle": "Outil de développement pour la surveillance en temps réel, l'arbre d'objets JSON interactif, l'enregistrement/édition/renvoi de messages et le blocage instantané du trafic.",
+    "hero.ctaChrome": "Obtenir pour Chrome & Edge",
+    "hero.ctaFeatures": "Voir les fonctionnalités",
+    "hero.meta1": "Aucune collecte de données",
+    "hero.meta2": "Danois, Anglais, Allemand & Français",
+    "hero.meta3": "Open source (MIT)",
+    "demo.tabObject": "Arbre d'objets",
+    "demo.tabEdit": "Enregistrer & Éditer",
+    "demo.tabBlock": "Contrôle du trafic",
+    "features.heading": "Conçu pour un débogage WebSocket rapide",
+    "features.subheading": "Tout ce dont vous et votre équipe avez besoin pour inspecter, modifier et tester des connexions temps réel sans quitter le navigateur.",
+    "f1.title": "Arbre d'objets JSON interactif",
+    "f1.desc": "Visualisez les messages WebSocket sous forme d'objets JSON dépliables au lieu de texte brut — avec analyse automatique des chaînes JSON imbriquées, SignalR et Socket.IO.",
+    "f2.title": "Enregistrer, éditer et renvoyer",
+    "f2.desc": "Enregistrez n'importe quel message envoyé ou reçu en un clic, modifiez ses champs dans l'éditeur et rejouez-le immédiatement ou plus tard sans limite de favoris.",
+    "f3.title": "Contrôle et blocage du trafic",
+    "f3.desc": "Bloquez les messages sortants et/ou entrants en temps réel depuis DevTools ou la popup de l'extension pour tester les coupures réseau et la résilience.",
+    "f4.title": "Surveillance en arrière-plan",
+    "f4.desc": "Proxy WebSocket automatique dès document_start — iframes incluses — pour ne jamais manquer les premiers handshakes avant d'appuyer sur F12.",
+    "f5.title": "Événements système & Protobuf",
+    "f5.desc": "Simulez les codes de fermeture client/serveur (1000–4999) et les erreurs, filtrez/groupez par champs JSON et décodez les trames Protobuf binaires sans schéma.",
+    "f6.title": "Danois et langues européennes",
+    "f6.desc": "Danois par défaut avec prise en charge complète de l'anglais, de l'allemand et du français, plus détection automatique de la langue du navigateur.",
+    "install.heading": "Opérationnel en 30 secondes",
+    "install.subheading": "Fonctionne immédiatement dans Google Chrome et Microsoft Edge sans configuration supplémentaire.",
+    "s1.title": "Installer l'extension",
+    "s1.desc": "Ajoutez WebSocket Værktøj depuis le Chrome Web Store ou Microsoft Edge Add-ons — ou chargez dist/ décompressé en mode développeur.",
+    "s2.title": "Ouvrir DevTools (F12)",
+    "s2.desc": "Sélectionnez l'onglet WebSocket Værktøj pour voir toutes les connexions WebSocket actives et passées de la page.",
+    "s3.title": "Inspecter, enregistrer & simuler",
+    "s3.desc": "Cliquez sur un message pour explorer son arbre JSON, l'ajouter aux favoris, modifier sa charge utile et la renvoyer en un clic.",
+    "privacy.title": "100 % local — vos données ne quittent jamais votre navigateur",
+    "privacy.desc": "WebSocket Værktøj n'utilise aucun serveur externe, aucun suivi et aucune télémétrie. Désactivé par défaut avec liste explicite des sites autorisés et rapport de sécurité vérifiable.",
+    "security.cta": "Lire le rapport de sécurité →",
+    "privacy.cta": "Lire la politique de confidentialité →",
+  },
+};
+
+const pageMeta = {
+  da: {
+    title: "WebSocket Værktøj — Dansk WebSocket-fejlfinding til Chrome & Edge",
+    description: "Overvåg WebSocket-forbindelser, inspicér beskeder som JSON-objekter, gem og redigér beskeder før afsendelse, og styr trafikken i Chrome og Microsoft Edge.",
+  },
+  en: {
+    title: "WebSocket Værktøj — WebSocket Debugging for Chrome & Edge",
+    description: "Monitor WebSocket connections, inspect messages as interactive JSON objects, save and edit payloads before resending, and control traffic in Chrome and Microsoft Edge.",
+  },
+  de: {
+    title: "WebSocket Værktøj — WebSocket-Debugging für Chrome & Edge",
+    description: "Überwachen Sie WebSocket-Verbindungen, prüfen Sie Nachrichten als interaktive JSON-Objekte, speichern und bearbeiten Sie Payloads und steuern Sie den Datenverkehr in Chrome und Microsoft Edge.",
+  },
+  fr: {
+    title: "WebSocket Værktøj — Débogage WebSocket pour Chrome & Edge",
+    description: "Surveillez les connexions WebSocket, inspectez les messages en tant qu'objets JSON interactifs, enregistrez et modifiez les charges utiles et contrôlez le trafic dans Chrome et Microsoft Edge.",
+  },
+};
+
+const demoCopy = {
+  da: {
+    status: "Overvågning aktiv",
+    objectPill: "Objekt · Indlejret JSON",
+    objectCaption: "Klik på payload for at folde det indlejrede JSON-objekt ud/sammen",
+    editPill: "★ Gemt · Klar til afsendelse",
+    editCaption: "Gem afsendte beskeder med ét klik, redigér JSON og gensend",
+    editComment: "// ★ Sendt · order.updated",
+    blockActivePill: "⊘ Blokér alt aktiv",
+    blockAllowedPill: "Trafik tilladt",
+    blockCaption: "Klik nedenfor for at teste trafikblokering",
+    allowBtn: "Tillad trafik igen",
+    blockBtn: "Blokér WebSocket-trafik",
+  },
+  en: {
+    status: "Monitoring active",
+    objectPill: "Object · Nested JSON",
+    objectCaption: "Click payload to expand/collapse the auto-parsed nested JSON object",
+    editPill: "★ Saved · Ready to send",
+    editCaption: "Save sent messages in one click, edit JSON fields, and replay",
+    editComment: "// ★ Sent · order.updated",
+    blockActivePill: "⊘ Block All active",
+    blockAllowedPill: "Traffic allowed",
+    blockCaption: "Click below to toggle simulated traffic blocking",
+    allowBtn: "Allow traffic again",
+    blockBtn: "Block WebSocket traffic",
+  },
+  de: {
+    status: "Überwachung aktiv",
+    objectPill: "Objekt · Verschachteltes JSON",
+    objectCaption: "Klicken Sie auf payload, um das verschachtelte JSON-Objekt auf-/zuzuklappen",
+    editPill: "★ Gespeichert · Sendebereit",
+    editCaption: "Gesendete Nachrichten mit einem Klick speichern, JSON bearbeiten und erneut senden",
+    editComment: "// ★ Gesendet · order.updated",
+    blockActivePill: "⊘ Alle blockieren aktiv",
+    blockAllowedPill: "Traffic erlaubt",
+    blockCaption: "Klicken Sie unten, um die simulierte Traffic-Blockierung umzuschalten",
+    allowBtn: "Traffic wieder erlauben",
+    blockBtn: "WebSocket-Traffic blockieren",
+  },
+  fr: {
+    status: "Surveillance active",
+    objectPill: "Objet · JSON imbriqué",
+    objectCaption: "Cliquez sur payload pour déplier/replier l'objet JSON imbriqué",
+    editPill: "★ Enregistré · Prêt à envoyer",
+    editCaption: "Enregistrez les messages envoyés en un clic, éditez le JSON et renvoyez-le",
+    editComment: "// ★ Envoyé · order.updated",
+    blockActivePill: "⊘ Tout bloquer actif",
+    blockAllowedPill: "Trafic autorisé",
+    blockCaption: "Cliquez ci-dessous pour tester le blocage simulé du trafic",
+    allowBtn: "Autoriser à nouveau le trafic",
+    blockBtn: "Bloquer le trafic WebSocket",
+  },
 };
 
 let currentLang = "da";
@@ -103,15 +251,13 @@ function renderDemo() {
   const statusLabel = document.getElementById("demo-status-label");
   if (!body) return;
 
-  statusLabel.textContent = currentLang === "da" ? "Overvågning aktiv" : "Monitoring active";
+  const d = demoCopy[currentLang] || demoCopy.da;
+  statusLabel.textContent = d.status;
 
   if (currentTab === "object") {
     pill.className = "demo-pill";
-    pill.textContent = currentLang === "da" ? "Objekt · Indlejret JSON" : "Object · Nested JSON";
-    caption.textContent =
-      currentLang === "da"
-        ? "Klik på payload for at folde det indlejrede JSON-objekt ud/sammen"
-        : "Click payload to expand/collapse the auto-parsed nested JSON object";
+    pill.textContent = d.objectPill;
+    caption.textContent = d.objectCaption;
 
     body.innerHTML = `
       <div class="tree-row"><span class="tree-meta">Object { 3 }</span></div>
@@ -120,7 +266,7 @@ function renderDemo() {
       <div class="tree-row clickable" id="toggle-payload" style="padding-left:20px">
         <span>${payloadExpanded ? "▾" : "▸"}</span>
         <span class="tree-key">payload</span>:
-        <span class="tree-meta">${payloadExpanded ? "Object {" : "Object { orderId: \"DK-402\", paid: true, total: 1495 }"}</span>
+        <span class="tree-meta">${payloadExpanded ? "Object {" : 'Object { orderId: "DK-402", paid: true, total: 1495 }'}</span>
       </div>
       ${
         payloadExpanded
@@ -140,14 +286,11 @@ function renderDemo() {
     });
   } else if (currentTab === "edit") {
     pill.className = "demo-pill";
-    pill.textContent = currentLang === "da" ? "★ Gemt · Klar til afsendelse" : "★ Saved · Ready to send";
-    caption.textContent =
-      currentLang === "da"
-        ? "Gem afsendte beskeder med ét klik, redigér JSON og gensend"
-        : "Save sent messages in one click, edit JSON fields, and replay";
+    pill.textContent = d.editPill;
+    caption.textContent = d.editCaption;
 
     body.innerHTML = `
-      <div class="tree-row"><span class="tree-meta">// ★ Sendt · order.updated</span></div>
+      <div class="tree-row"><span class="tree-meta">${d.editComment}</span></div>
       <div class="tree-row">{</div>
       <div class="tree-row" style="padding-left:18px"><span class="tree-key">"event"</span>: <span class="tree-str">"order.updated"</span>,</div>
       <div class="tree-row" style="padding-left:18px"><span class="tree-key">"payload"</span>: {</div>
@@ -158,17 +301,8 @@ function renderDemo() {
     `;
   } else {
     pill.className = blockingActive ? "demo-pill blocked" : "demo-pill";
-    pill.textContent = blockingActive
-      ? currentLang === "da"
-        ? "⊘ Blokér alt aktiv"
-        : "⊘ Block All active"
-      : currentLang === "da"
-      ? "Trafik tilladt"
-      : "Traffic allowed";
-    caption.textContent =
-      currentLang === "da"
-        ? "Klik nedenfor for at teste trafikblokering"
-        : "Click below to toggle simulated traffic blocking";
+    pill.textContent = blockingActive ? d.blockActivePill : d.blockAllowedPill;
+    caption.textContent = d.blockCaption;
 
     body.innerHTML = `
       <div class="tree-row"><span class="tree-meta">// wss://api.eksempel.dk/ws</span></div>
@@ -186,15 +320,7 @@ function renderDemo() {
       </div>
       <div style="margin-top:16px">
         <button type="button" id="toggle-block-demo" class="btn btn-primary" style="padding:8px 14px;font-size:12px">
-          ${
-            blockingActive
-              ? currentLang === "da"
-                ? "Tillad trafik igen"
-                : "Allow traffic again"
-              : currentLang === "da"
-              ? "Blokér WebSocket-trafik"
-              : "Block WebSocket traffic"
-          }
+          ${blockingActive ? d.allowBtn : d.blockBtn}
         </button>
       </div>
     `;
@@ -206,24 +332,6 @@ function renderDemo() {
   }
 }
 
-function applyLanguage(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  const dict = copy[lang] || copy.da;
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key]) el.textContent = dict[key];
-  });
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-  });
-  renderDemo();
-}
-
-document.querySelectorAll(".lang-btn").forEach((btn) => {
-  btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
-});
-
 document.querySelectorAll(".demo-tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     currentTab = btn.getAttribute("data-demo-tab");
@@ -234,4 +342,15 @@ document.querySelectorAll(".demo-tab-btn").forEach((btn) => {
   });
 });
 
-renderDemo();
+if (window.SiteI18n) {
+  window.SiteI18n.init({
+    copy,
+    meta: pageMeta,
+    onChange(lang) {
+      currentLang = lang;
+      renderDemo();
+    },
+  });
+} else {
+  renderDemo();
+}

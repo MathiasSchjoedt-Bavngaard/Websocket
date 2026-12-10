@@ -7,11 +7,6 @@
   <meta name="description" content="Komplet sikkerhedsvurdering, trusselsmodel, rettelser og verificerbar dokumentation for WebSocket Værktøj browserudvidelsen til Chrome og Microsoft Edge." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
-  <style>
-    [data-lang-block="en"] { display: none; }
-    html[data-active-lang="en"] [data-lang-block="da"] { display: none; }
-    html[data-active-lang="en"] [data-lang-block="en"] { display: block; }
-  </style>
 </head>
 <body>
   <header class="site-header">
@@ -23,12 +18,14 @@
       </a>
 
       <nav class="nav-links">
-        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
-        <a href="/security" style="color: var(--text-primary); font-weight: 600;" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
-        <div class="lang-toggle" role="group" aria-label="Sprog">
-          <button type="button" class="lang-btn active" data-lang="da">DA</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <a href="/security" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.security">Sikkerhed</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
         </div>
       </nav>
     </div>
@@ -410,34 +407,417 @@ grep -rnE "dangerouslySetInnerHTML|innerHTML|outerHTML|document\.write|\beval\(|
         </ul>
       </section>
     </div>
+
+    <!-- ==================== GERMAN REPORT ==================== -->
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Unabhängig überprüfbarer Sicherheitsbericht · Manifest V3 · Open Source</span>
+        </div>
+        <h1>Sicherheitsbericht &amp; Härtungsdokumentation</h1>
+        <p class="sec-hero-sub">
+          Vollständige, transparente Darstellung von Architektur, Bedrohungsmodell, gefundenen Schwachstellen, umgesetzten Korrekturen und automatisierten Tests in <strong>WebSocket Værktøj</strong>. Jede Angabe lässt sich direkt im Open-Source-Repository verifizieren.
+        </p>
+
+        <div class="sec-meta-bar">
+          <span><strong>Version:</strong> 1.0.1 (gehärtet)</span>
+          <span><strong>Commit:</strong> <code>afb6d3e</code></span>
+          <span><strong>Datum:</strong> Dezember 2026</span>
+          <span><strong>Umfang:</strong> <code>src/</code>, <code>manifest.json</code>, Produktionsabhängigkeiten</span>
+          <span><strong>Teststatus:</strong> 38 / 38 bestanden</span>
+        </div>
+
+        <div class="sec-kpi-grid">
+          <div class="sec-kpi">
+            <span class="sec-kpi-val">0</span>
+            <span class="sec-kpi-label">Externe Netzwerkaufrufe, Telemetrie oder Tracker im gesamten Quellcode</span>
+          </div>
+          <div class="sec-kpi">
+            <span class="sec-kpi-val">0</span>
+            <span class="sec-kpi-label">Schwachstellen in Produktionsabhängigkeiten (<code>npm audit --omit=dev</code>)</span>
+          </div>
+          <div class="sec-kpi">
+            <span class="sec-kpi-val accent">AUS</span>
+            <span class="sec-kpi-label">Standardzustand (Fail-Closed) mit expliziter Liste erlaubter Seiten</span>
+          </div>
+          <div class="sec-kpi">
+            <span class="sec-kpi-val">38/38</span>
+            <span class="sec-kpi-label">Automatisierte Tests bestanden — inkl. Sicherheits- &amp; Allowlist-Tests</span>
+          </div>
+          <div class="sec-kpi">
+            <span class="sec-kpi-val accent">0 XSS</span>
+            <span class="sec-kpi-label">Kein <code>innerHTML</code>, <code>eval</code> oder <code>new Function</code> + strikte MV3-CSP</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>1. Sicherheitsarchitektur &amp; Datenisolation</h2>
+        <p>
+          Da eine WebSocket-Debugging-Erweiterung an der Grenze zwischen nicht vertrauenswürdigen Webseiten und den Browser-DevTools arbeitet, sind unsere Kommunikations- und Speicherschichten nach den Prinzipien <strong>Fail-Closed</strong>, <strong>geringste Privilegien</strong> und <strong>kein externer Datenabfluss</strong> entworfen.
+        </p>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Private MessageChannel-Kommunikation</h3>
+            <p>
+              Auf einer erlaubten Seite erzeugt <code>content.js</code> ein kryptografisches 128-Bit-Einmaltoken via <code>crypto.getRandomValues</code>. <code>injected.js</code> liest und entfernt das Attribut sofort, erstellt einen privaten <code>MessageChannel</code> und überträgt <code>port2</code> genau einmal an den exakten <code>window.location.origin</code>. Alle WebSocket-Nachrichten und Steuerbefehle laufen anschließend ausschließlich über diesen privaten Port — niemals über <code>window.postMessage(..., "*")</code>.
+            </p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Standardmäßig AUS + Erlaubte Seiten</h3>
+            <p>
+              Bei einer Neuinstallation startet die Erweiterung mit <code>websocket-proxy-enabled: false</code> und einer leeren <code>websocket-allowed-sites: []</code>. <code>content.js</code> injiziert <code>injected.js</code> nur, wenn die Erweiterung explizit aktiviert ist <strong>und</strong> der aktuelle Host zu Ihrer Allowlist passt (z. B. <code>localhost:3000</code> oder <code>*.intern.de</code>). Auf allen anderen Websites wird <code>window.WebSocket</code> niemals verändert.
+            </p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Tab-Isolation &amp; sofortige RAM-Löschung</h3>
+            <p>
+              Der MV3-Service-Worker (<code>background.js</code>) begrenzt den Arbeitsspeicher auf maximal <code>10.000</code> Ereignisse, löscht Daten eines geschlossenen Tabs sofort über <code>chrome.tabs.onRemoved</code>, erzwingt serverseitige <code>tabId</code>-Filterung für <code>forwardToDevTools</code> und <code>get-existing-data</code> und weist privilegierte Steuerbefehle aus Content-Scripts (<code>sender.tab</code>) zurück.
+            </p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Keine Telemetrie &amp; bereinigter lokaler Verlauf</h3>
+            <p>
+              Der Quellcode enthält null externe <code>fetch</code>-, <code>XMLHttpRequest</code>- oder <code>sendBeacon</code>-Aufrufe. Der einzige <code>fetch</code>-Aufruf lädt die lokale Übersetzungstabelle über <code>chrome.runtime.getURL</code>. Bei manuellen Verbindungen entfernt <code>wsHistoryService.js</code> eingebettete Zugangsdaten (<code>user:pass@</code>) und sensible Query-Parameter (<code>token</code>, <code>api_key</code>, <code>auth</code>, <code>secret</code>, <code>jwt</code> usw.) vor dem Speichern in <code>localStorage</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>2. Vollständige Übersicht der Befunde &amp; Behebungen</h2>
+        <p>
+          In unserem Sicherheitsaudit identifizierten wir 8 konkrete Risiken in den Bereichen Seiteninjektion, kontextübergreifende Kommunikation, Speicherverwaltung und lokale Persistenz. Sämtliche Befunde wurden in Commit <code>afb6d3e</code> behoben und durch automatisierte Regressionstests abgesichert.
+        </p>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>ID &amp; Schweregrad</th>
+                <th>Befund (vor Härtung)</th>
+                <th>Umgesetzte Behebung</th>
+                <th>Status &amp; Nachweis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CRIT-01</strong><br/><span class="sec-badge sec-badge-crit">Kritisch</span></td>
+                <td>Unauthentifizierter <code>window.addEventListener("message")</code> in <code>injected.js</code> ohne Prüfung von <code>event.source</code> oder <code>event.origin</code>. Ein Cross-Origin-Iframe konnte Traffic blockieren oder Verbindungen öffnen.</td>
+                <td>Ersetzt durch privaten <code>MessageChannel</code> + Einmaltoken; im aktiven Modus wird kein <code>window</code>-Listener registriert. Der Fallback erzwingt strikt <code>event.source === window</code> und <code>event.origin === expectedOrigin</code>.</td>
+                <td><span class="sec-badge sec-badge-fixed">Behoben</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>CRIT-02</strong><br/><span class="sec-badge sec-badge-crit">Kritisch</span></td>
+                <td>Alle abgefangenen WebSocket-Payloads wurden über <code>window.postMessage(..., "*")</code> gesendet, sodass Drittanbieter-Skripte auf derselben Seite mitlesen konnten.</td>
+                <td>Alle Ereignisse und Batches laufen ausschließlich über den privaten <code>MessagePort</code>. Keine WebSocket-Payloads werden über <code>window.postMessage</code> gesendet.</td>
+                <td><span class="sec-badge sec-badge-fixed">Behoben</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>CRIT-03</strong><br/><span class="sec-badge sec-badge-crit">Kritisch</span></td>
+                <td>Globale Objekte <code>window.websocketProxyDebug</code> und <code>ws._proxyControl</code> gaben beliebigen Seitenskripten Zugriff auf aktive WebSocket-Instanzen und <code>originalSend</code>.</td>
+                <td>Beide Debug-Objekte wurden vollständig aus <code>injected.js</code> entfernt.</td>
+                <td><span class="sec-badge sec-badge-fixed">Behoben</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>HIGH-01</strong><br/><span class="sec-badge sec-badge-high">Hoch</span></td>
+                <td>Die Erweiterung war standardmäßig auf allen <code>http://*/*</code>- und <code>https://*/*</code>-Seiten aktiv — auch ohne geöffnete DevTools.</td>
+                <td>Standardzustand auf <strong>AUS</strong> (Fail-Closed) geändert mit expliziter Liste <strong>Erlaubte Seiten</strong> im Popup.</td>
+                <td><span class="sec-badge sec-badge-fixed">Behoben</span><br/><code>allowedSites.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>HIGH-02</strong><br/><span class="sec-badge sec-badge-high">Hoch</span></td>
+                <td>Unbegrenzte RAM-Speicherung in <code>background.js</code>, keine Bereinigung beim Schließen von Tabs und ein unbedingtes 15-Sekunden-Keep-Alive.</td>
+                <td>Sofortige Bereinigung via <code>chrome.tabs.onRemoved</code>, Ringpuffer-Limit von <code>10.000</code> Ereignissen hinzugefügt und unbedingtes 15s-Seiten-Ping entfernt.</td>
+                <td><span class="sec-badge sec-badge-fixed">Behoben</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>MED-01</strong><br/><span class="sec-badge sec-badge-med">Mittel</span></td>
+                <td><code>get-existing-data</code> und <code>forwardToDevTools</code> filterten nicht serverseitig nach <code>tabId</code>, und Content-Scripts wurden nicht von Steuerbefehlen ausgeschlossen.</td>
+                <td>Strikte serverseitige <code>tabId</code>-Filterung in <code>background.js</code> sowie Ablehnung privilegierter Befehle bei gesetztem <code>sender.tab</code>.</td>
+                <td><span class="sec-badge sec-badge-fixed">Behoben</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>MED-02</strong><br/><span class="sec-badge sec-badge-med">Mittel</span></td>
+                <td>Manuelle WebSocket-URLs (oft mit Tokens im Query-String) wurden ungefiltert in <code>localStorage</code> gespeichert.</td>
+                <td><code>sanitizeUrlForStorage()</code> entfernt <code>user:pass@</code> und sensible Query-Parameter vor der Speicherung.</td>
+                <td><span class="sec-badge sec-badge-fixed">Behoben</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>LOW-01</strong><br/><span class="sec-badge sec-badge-low">Niedrig</span></td>
+                <td>Vollständige URLs (inkl. Query-Strings) wurden bei SPA-Navigation über <code>console.log</code> protokolliert.</td>
+                <td>URL-Ausgabe über <code>console.log</code> aus <code>injected.js</code> entfernt.</td>
+                <td><span class="sec-badge sec-badge-fixed">Behoben</span><br/><code>injected.js</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>3. Selbst überprüfen (Reproduzierbares Audit)</h2>
+        <p>
+          Verlassen Sie sich nicht blind auf unsere Aussagen. Der gesamte Quellcode ist Open Source (MIT), und jedes Sicherheitsteam kann alle Prüfungen in unter 60 Sekunden selbst reproduzieren:
+        </p>
+        <pre class="sec-code"># 1. Repository klonen und vollständige Testsuite ausführen (inkl. Sicherheits- &amp; Allowlist-Tests)
+git clone https://github.com/MathiasSchjoedt-Bavngaard/Websocket.git
+cd Websocket
+npm ci
+npm test
+# Erwartetes Ergebnis: 38 tests, 38 pass, 0 fail
+
+# 2. Produktionsabhängigkeiten auf bekannte Schwachstellen prüfen
+npm audit --omit=dev
+# Erwartetes Ergebnis: found 0 vulnerabilities
+
+# 3. Gesamtes src/-Verzeichnis auf gefährliche Sinks und externe Netzwerkaufrufe scannen
+grep -rnE "dangerouslySetInnerHTML|innerHTML|outerHTML|document\.write|\beval\(|new Function|fetch\(|XMLHttpRequest|sendBeacon|https?://|wss?://" src/
+# Erwartetes Ergebnis: Nur SVG-XML-Namespaces und 1 lokaler chrome.runtime.getURL()-Fetch</pre>
+
+        <div class="sec-links-row">
+          <a class="sec-link-pill" href="https://github.com/MathiasSchjoedt-Bavngaard/Websocket/commit/afb6d3e" target="_blank" rel="noopener noreferrer">Härtungs-Commit ansehen (afb6d3e) ↗</a>
+          <a class="sec-link-pill" href="https://github.com/MathiasSchjoedt-Bavngaard/Websocket/blob/main/test/securityHardening.test.js" target="_blank" rel="noopener noreferrer">securityHardening.test.js ↗</a>
+          <a class="sec-link-pill" href="https://github.com/MathiasSchjoedt-Bavngaard/Websocket/blob/main/test/allowedSites.test.js" target="_blank" rel="noopener noreferrer">allowedSites.test.js ↗</a>
+          <a class="sec-link-pill" href="https://github.com/MathiasSchjoedt-Bavngaard/Websocket/blob/main/src/manifest.json" target="_blank" rel="noopener noreferrer">manifest.json ↗</a>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>4. Empfehlungen für sensible &amp; regulierte Umgebungen</h2>
+        <p>
+          Beim Einsatz auf Arbeitsplätzen mit vertraulichen oder geschäftskritischen Daten empfehlen wir folgende Betriebspraxis:
+        </p>
+        <ul class="sec-checklist">
+          <li><strong>1. Erweiterung im Leerlauf AUS lassen:</strong> Belassen Sie den Hauptschalter im Popup auf AUS (Standardzustand), wenn Sie nicht aktiv debuggen.</li>
+          <li><strong>2. Nur explizite Dev-/Staging-Hosts freigeben:</strong> Fügen Sie nur konkrete Ziele wie <code>localhost:3000</code> oder <code>staging.internal</code> zu den erlaubten Seiten hinzu — niemals sensible Produktionsportale.</li>
+          <li><strong>3. Browser-seitigen Websitezugriff einschränken (Defense in Depth):</strong> Öffnen Sie in Chrome/Edge <code>chrome://extensions</code> → <strong>Websitezugriff</strong> und wählen Sie <em>„Beim Klicken“</em> oder <em>„Auf bestimmten Websites“</em>, um die Begrenzung direkt in der Browser-Engine durchzusetzen.</li>
+          <li><strong>4. Keine Geheimnisse als Favoriten speichern:</strong> Gespeicherte Favoriten liegen lokal im <code>localStorage</code> des Browsers. Markieren Sie keine Payloads mit Produktions-Tokens oder personenbezogenen Daten als Favoriten.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ==================== FRENCH REPORT ==================== -->
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Rapport de sécurité vérifiable de manière indépendante · Manifest V3 · Open Source</span>
+        </div>
+        <h1>Rapport de sécurité &amp; Documentation de durcissement</h1>
+        <p class="sec-hero-sub">
+          Présentation complète et transparente de l'architecture, du modèle de menace, des vulnérabilités identifiées, des correctifs appliqués et des tests automatisés de <strong>WebSocket Værktøj</strong>. Chaque affirmation est vérifiable directement dans le dépôt open source.
+        </p>
+
+        <div class="sec-meta-bar">
+          <span><strong>Version :</strong> 1.0.1 (durcie)</span>
+          <span><strong>Commit :</strong> <code>afb6d3e</code></span>
+          <span><strong>Date :</strong> Décembre 2026</span>
+          <span><strong>Périmètre :</strong> <code>src/</code>, <code>manifest.json</code>, dépendances de production</span>
+          <span><strong>Tests :</strong> 38 / 38 réussis</span>
+        </div>
+
+        <div class="sec-kpi-grid">
+          <div class="sec-kpi">
+            <span class="sec-kpi-val">0</span>
+            <span class="sec-kpi-label">Appel réseau externe, télémétrie ou traceur dans tout le code source</span>
+          </div>
+          <div class="sec-kpi">
+            <span class="sec-kpi-val">0</span>
+            <span class="sec-kpi-label">Vulnérabilité dans les dépendances de production (<code>npm audit --omit=dev</code>)</span>
+          </div>
+          <div class="sec-kpi">
+            <span class="sec-kpi-val accent">OFF</span>
+            <span class="sec-kpi-label">État par défaut (fail-closed) avec liste explicite de sites autorisés</span>
+          </div>
+          <div class="sec-kpi">
+            <span class="sec-kpi-val">38/38</span>
+            <span class="sec-kpi-label">Tests automatisés réussis — incluant sécurité et liste d'autorisation</span>
+          </div>
+          <div class="sec-kpi">
+            <span class="sec-kpi-val accent">0 XSS</span>
+            <span class="sec-kpi-label">Aucun <code>innerHTML</code>, <code>eval</code> ni <code>new Function</code> + CSP MV3 stricte</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>1. Architecture de sécurité &amp; Isolation des données</h2>
+        <p>
+          Parce qu'une extension de débogage WebSocket opère à la frontière entre des pages web non fiables et les DevTools du navigateur, nos couches de communication et de stockage reposent sur les principes <strong>fail-closed</strong>, <strong>moindre privilège</strong> et <strong>zéro sortie de données externe</strong>.
+        </p>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Transport privé par MessageChannel</h3>
+            <p>
+              Sur un site autorisé, <code>content.js</code> génère un jeton cryptographique à usage unique de 128 bits via <code>crypto.getRandomValues</code>. <code>injected.js</code> lit et supprime immédiatement l'attribut, crée un <code>MessageChannel</code> privé et transfère <code>port2</code> une seule fois vers l'origine exacte <code>window.location.origin</code>. Tous les messages WebSocket et commandes de contrôle transitent ensuite exclusivement sur ce port privé — jamais via <code>window.postMessage(..., "*")</code>.
+            </p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Désactivée par défaut + Sites autorisés</h3>
+            <p>
+              Lors d'une nouvelle installation, l'extension démarre avec <code>websocket-proxy-enabled: false</code> et une liste vide <code>websocket-allowed-sites: []</code>. <code>content.js</code> n'injecte <code>injected.js</code> que si l'extension est explicitement activée <strong>et</strong> que l'hôte courant correspond à votre liste autorisée (par ex. <code>localhost:3000</code> ou <code>*.interne.fr</code>). Sur tous les autres sites, <code>window.WebSocket</code> n'est jamais modifié.
+            </p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Isolation par onglet &amp; Purge immédiate en RAM</h3>
+            <p>
+              Le service worker MV3 (<code>background.js</code>) limite le stockage en mémoire à <code>10 000</code> événements, purge immédiatement les données d'un onglet fermé via <code>chrome.tabs.onRemoved</code>, impose un filtrage serveur par <code>tabId</code> sur <code>forwardToDevTools</code> et <code>get-existing-data</code>, et rejette les commandes privilégiées provenant de content scripts (<code>sender.tab</code>).
+            </p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Zéro télémétrie &amp; Historique local nettoyé</h3>
+            <p>
+              Le code source ne contient aucun appel externe <code>fetch</code>, <code>XMLHttpRequest</code> ou <code>sendBeacon</code>. L'unique appel <code>fetch</code> charge la table de traduction locale via <code>chrome.runtime.getURL</code>. Pour les connexions manuelles, <code>wsHistoryService.js</code> supprime les identifiants intégrés (<code>user:pass@</code>) et les paramètres sensibles (<code>token</code>, <code>api_key</code>, <code>auth</code>, <code>secret</code>, <code>jwt</code>, etc.) avant l'enregistrement dans <code>localStorage</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>2. Matrice complète des constats &amp; correctifs</h2>
+        <p>
+          Lors de notre audit interne, nous avons identifié 8 risques concrets couvrant l'injection de page, la messagerie inter-contextes, la rétention mémoire et la persistance locale. Chaque point a été corrigé dans le commit <code>afb6d3e</code> et verrouillé par des tests de non-régression automatisés.
+        </p>
+        <div class="sec-table-wrap">
+          <table class="sec-table">
+            <thead>
+              <tr>
+                <th>ID &amp; Gravité</th>
+                <th>Constat (avant durcissement)</th>
+                <th>Correctif appliqué</th>
+                <th>Statut &amp; Preuve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CRIT-01</strong><br/><span class="sec-badge sec-badge-crit">Critique</span></td>
+                <td><code>window.addEventListener("message")</code> non authentifié dans <code>injected.js</code> sans vérification de <code>event.source</code> ni <code>event.origin</code>. Une iframe cross-origin pouvait bloquer le trafic ou ouvrir des sockets.</td>
+                <td>Remplacé par un <code>MessageChannel</code> privé + jeton à usage unique ; aucun écouteur <code>window</code> n'est enregistré en mode actif. Le repli impose strictement <code>event.source === window</code> et <code>event.origin === expectedOrigin</code>.</td>
+                <td><span class="sec-badge sec-badge-fixed">Corrigé</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>CRIT-02</strong><br/><span class="sec-badge sec-badge-crit">Critique</span></td>
+                <td>Toutes les charges utiles WebSocket interceptées étaient diffusées via <code>window.postMessage(..., "*")</code>, exposant le trafic aux scripts tiers présents sur la page.</td>
+                <td>Tous les événements et lots transitent exclusivement par le <code>MessagePort</code> privé. Aucune donnée WebSocket n'est publiée sur <code>window</code>.</td>
+                <td><span class="sec-badge sec-badge-fixed">Corrigé</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>CRIT-03</strong><br/><span class="sec-badge sec-badge-crit">Critique</span></td>
+                <td>Les objets globaux <code>window.websocketProxyDebug</code> et <code>ws._proxyControl</code> exposaient les instances WebSocket actives et <code>originalSend</code> à tout script de la page.</td>
+                <td>Suppression complète des deux objets globaux de débogage dans <code>injected.js</code>.</td>
+                <td><span class="sec-badge sec-badge-fixed">Corrigé</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>HIGH-01</strong><br/><span class="sec-badge sec-badge-high">Élevée</span></td>
+                <td>L'extension était activée par défaut sur toutes les pages <code>http://*/*</code> et <code>https://*/*</code>, même sans DevTools ouverts.</td>
+                <td>État par défaut passé à <strong>OFF</strong> (fail-closed) avec liste explicite de <strong>Sites autorisés</strong> gérée depuis la popup.</td>
+                <td><span class="sec-badge sec-badge-fixed">Corrigé</span><br/><code>allowedSites.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>HIGH-02</strong><br/><span class="sec-badge sec-badge-high">Élevée</span></td>
+                <td>Tableau mémoire sans borne dans <code>background.js</code>, aucune purge à la fermeture d'onglet et ping keep-alive inconditionnel toutes les 15 secondes.</td>
+                <td>Purge immédiate via <code>chrome.tabs.onRemoved</code>, plafond circulaire à <code>10 000</code> événements et suppression du ping inconditionnel de 15 s.</td>
+                <td><span class="sec-badge sec-badge-fixed">Corrigé</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>MED-01</strong><br/><span class="sec-badge sec-badge-med">Moyenne</span></td>
+                <td><code>get-existing-data</code> et <code>forwardToDevTools</code> ne filtraient pas par <code>tabId</code> côté serveur et les content scripts n'étaient pas bloqués sur les commandes de contrôle.</td>
+                <td>Filtrage serveur strict par <code>tabId</code> dans <code>background.js</code> et rejet des commandes privilégiées lorsque <code>sender.tab</code> est présent.</td>
+                <td><span class="sec-badge sec-badge-fixed">Corrigé</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>MED-02</strong><br/><span class="sec-badge sec-badge-med">Moyenne</span></td>
+                <td>Les URL WebSocket manuelles (contenant souvent des jetons en query string) étaient enregistrées telles quelles dans <code>localStorage</code>.</td>
+                <td><code>sanitizeUrlForStorage()</code> supprime <code>user:pass@</code> et les paramètres sensibles avant toute persistance.</td>
+                <td><span class="sec-badge sec-badge-fixed">Corrigé</span><br/><code>securityHardening.test.js</code></td>
+              </tr>
+              <tr>
+                <td><strong>LOW-01</strong><br/><span class="sec-badge sec-badge-low">Faible</span></td>
+                <td>Les URL complètes (paramètres inclus) étaient journalisées via <code>console.log</code> lors des navigations SPA.</td>
+                <td>Suppression de <code>console.log</code> sur les changements d'URL dans <code>injected.js</code>.</td>
+                <td><span class="sec-badge sec-badge-fixed">Corrigé</span><br/><code>injected.js</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>3. Vérifiez-le vous-même (Audit reproductible)</h2>
+        <p>
+          Ne nous croyez pas sur parole. L'intégralité du code est open source (MIT), et tout auditeur sécurité peut reproduire chaque vérification en moins de 60 secondes :
+        </p>
+        <pre class="sec-code"># 1. Cloner le dépôt et lancer toute la suite de tests (incluant sécurité &amp; allowlist)
+git clone https://github.com/MathiasSchjoedt-Bavngaard/Websocket.git
+cd Websocket
+npm ci
+npm test
+# Résultat attendu : 38 tests, 38 pass, 0 fail
+
+# 2. Vérifier l'absence de vulnérabilités dans les dépendances de production
+npm audit --omit=dev
+# Résultat attendu : found 0 vulnerabilities
+
+# 3. Analyser src/ pour détecter les sinks dangereux et les appels réseau externes
+grep -rnE "dangerouslySetInnerHTML|innerHTML|outerHTML|document\.write|\beval\(|new Function|fetch\(|XMLHttpRequest|sendBeacon|https?://|wss?://" src/
+# Résultat attendu : Uniquement des namespaces XML SVG et 1 fetch local chrome.runtime.getURL()</pre>
+
+        <div class="sec-links-row">
+          <a class="sec-link-pill" href="https://github.com/MathiasSchjoedt-Bavngaard/Websocket/commit/afb6d3e" target="_blank" rel="noopener noreferrer">Voir le commit de durcissement (afb6d3e) ↗</a>
+          <a class="sec-link-pill" href="https://github.com/MathiasSchjoedt-Bavngaard/Websocket/blob/main/test/securityHardening.test.js" target="_blank" rel="noopener noreferrer">securityHardening.test.js ↗</a>
+          <a class="sec-link-pill" href="https://github.com/MathiasSchjoedt-Bavngaard/Websocket/blob/main/test/allowedSites.test.js" target="_blank" rel="noopener noreferrer">allowedSites.test.js ↗</a>
+          <a class="sec-link-pill" href="https://github.com/MathiasSchjoedt-Bavngaard/Websocket/blob/main/src/manifest.json" target="_blank" rel="noopener noreferrer">manifest.json ↗</a>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>4. Recommandations pour environnements sensibles &amp; réglementés</h2>
+        <p>
+          Sur des postes accédant à des systèmes confidentiels ou critiques, nous recommandons les bonnes pratiques opérationnelles suivantes :
+        </p>
+        <ul class="sec-checklist">
+          <li><strong>1. Laisser l'extension sur OFF hors débogage :</strong> Gardez l'interrupteur principal désactivé (état par défaut) lorsque vous n'inspectez pas activement de trafic.</li>
+          <li><strong>2. N'autoriser que des hôtes dev/staging explicites :</strong> Ajoutez uniquement des cibles précises comme <code>localhost:3000</code> ou <code>staging.internal</code> dans Sites autorisés — jamais de portails de production sensibles.</li>
+          <li><strong>3. Verrouiller l'accès aux sites dans le navigateur (défense en profondeur) :</strong> Dans Chrome/Edge, ouvrez <code>chrome://extensions</code> → <strong>Accès aux sites</strong> et sélectionnez <em>« Au clic »</em> ou <em>« Sur certains sites »</em> pour appliquer la restriction au niveau du moteur du navigateur.</li>
+          <li><strong>4. Ne pas mettre de secrets en favoris :</strong> Les favoris sont enregistrés localement dans <code>localStorage</code>. Évitez d'enregistrer des messages contenant des jetons de production ou des données personnelles.</li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
       <div class="footer-links">
-        <a href="/" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
-        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
       </div>
     </div>
   </footer>
 
+  <script src="/i18n.js"></script>
   <script>
-    (function () {
-      const buttons = document.querySelectorAll(".lang-btn");
-      function setLang(lang) {
-        document.documentElement.setAttribute("data-active-lang", lang);
-        document.documentElement.lang = lang;
-        buttons.forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
-        document.querySelectorAll("[data-da][data-en]").forEach((el) => {
-          el.textContent = el.getAttribute("data-" + lang);
-        });
-      }
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => setLang(btn.dataset.lang));
-      });
-    })();
+    window.SiteI18n?.init({
+      meta: {
+        da: {
+          title: "Sikkerhedsrapport — WebSocket Værktøj",
+          description: "Komplet sikkerhedsvurdering, trusselsmodel, rettelser og verificerbar dokumentation for WebSocket Værktøj browserudvidelsen til Chrome og Microsoft Edge.",
+        },
+        en: {
+          title: "Security Audit & Hardening Report — WebSocket Værktøj",
+          description: "Complete security audit, threat model, implemented fixes, and verifiable documentation for the WebSocket Værktøj browser extension for Chrome and Microsoft Edge.",
+        },
+        de: {
+          title: "Sicherheitsbericht & Härtung — WebSocket Værktøj",
+          description: "Vollständiger Sicherheitsbericht, Bedrohungsmodell, umgesetzte Korrekturen und überprüfbare Dokumentation für WebSocket Værktøj für Chrome und Microsoft Edge.",
+        },
+        fr: {
+          title: "Rapport de sécurité & Durcissement — WebSocket Værktøj",
+          description: "Audit de sécurité complet, modèle de menace, correctifs appliqués et documentation vérifiable pour l'extension WebSocket Værktøj pour Chrome et Microsoft Edge.",
+        },
+      },
+    });
   </script>
 </body>
 </html>

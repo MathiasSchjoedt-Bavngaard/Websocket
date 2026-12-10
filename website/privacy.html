@@ -17,15 +17,23 @@
         <span class="brand-badge">DK · EU</span>
       </a>
       <nav class="nav-links">
-        <a href="/security">Sikkerhedsrapport</a>
-        <a href="/">← Tilbage til forsiden</a>
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <article class="prose">
-      <h1>Privatlivspolitik / Privacy Policy</h1>
+    <!-- ==================== DANISH ==================== -->
+    <article class="prose" data-lang-block="da">
+      <h1>Privatlivspolitik</h1>
       <p><strong>WebSocket Værktøj</strong> (<code>websocket.masb.dk</code>) er en browserudvidelse til Google Chrome og Microsoft Edge.</p>
 
       <h2>1. Ingen dataindsamling</h2>
@@ -33,18 +41,90 @@
       <ul>
         <li>Ingen analyseværktøjer, cookies eller tredjeparts-sporing.</li>
         <li>Al WebSocket-overvågning og JSON-fortolkning foregår udelukkende lokalt i din browser.</li>
-        <li>Indstillinger (sprogvalg, aktiveringsstatus og gemte favoritter) lagres kun lokalt via <code>chrome.storage.local</code> og <code>localStorage</code>.</li>
+        <li>Indstillinger (sprogvalg, aktiveringsstatus, tilladte sider og gemte favoritter) lagres kun lokalt via <code>chrome.storage.local</code> og <code>localStorage</code>.</li>
       </ul>
 
       <h2>2. Tilladelser i udvidelsen</h2>
       <ul>
         <li><code>activeTab</code>: Bruges til at styre overvågning, trafikblokering og vise DevTools-tip på den aktive fane.</li>
-        <li><code>storage</code>: Bruges til at gemme dine lokale indstillinger og sprogvalg.</li>
-        <li><code>http://*/*</code> og <code>https://*/*</code>: Nødvendige for at kunne opfange og overvåge WebSocket-forbindelser på de websider, du fejlfinder.</li>
+        <li><code>storage</code>: Bruges til at gemme dine lokale indstillinger, tilladte sider og sprogvalg.</li>
+        <li><code>http://*/*</code> og <code>https://*/*</code>: Nødvendige for at kunne opfange og overvåge WebSocket-forbindelser på de websider, du eksplicit tillader og fejlfinder.</li>
       </ul>
 
-      <h2>3. English Summary</h2>
-      <p><strong>WebSocket Værktøj</strong> operates 100% locally in your browser. It collects no personal data, sends no telemetry, and never transmits captured WebSocket traffic to any external server.</p>
+      <h2>3. Sikkerhed og gennemsigtighed</h2>
+      <p>Udvidelsen er slået fra som standard (fail-closed) og kører kun på værter, du selv tilføjer til din liste over tilladte sider. Læs hele vores verificerbare gennemgang på <a href="/security" style="color: #fda4af; text-decoration: underline;">sikkerhedsrapporten</a>.</p>
+    </article>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <article class="prose" data-lang-block="en">
+      <h1>Privacy Policy</h1>
+      <p><strong>WebSocket Værktøj</strong> (<code>websocket.masb.dk</code>) is a browser extension for Google Chrome and Microsoft Edge.</p>
+
+      <h2>1. Zero Data Collection</h2>
+      <p>WebSocket Værktøj does <strong>not</strong> collect, store, or transmit any personal data, usage analytics, or WebSocket messages to external servers.</p>
+      <ul>
+        <li>No analytics tools, tracking cookies, or third-party trackers.</li>
+        <li>All WebSocket monitoring and JSON parsing runs 100% locally inside your browser.</li>
+        <li>Preferences (language selection, enabled state, allowed sites, and saved favorites) are stored locally only via <code>chrome.storage.local</code> and <code>localStorage</code>.</li>
+      </ul>
+
+      <h2>2. Extension Permissions</h2>
+      <ul>
+        <li><code>activeTab</code>: Used to control monitoring, toggle traffic blocking, and display DevTools tips on the active tab.</li>
+        <li><code>storage</code>: Used to persist your local settings, allowed sites list, and language preference.</li>
+        <li><code>http://*/*</code> and <code>https://*/*</code>: Required so the extension can intercept and monitor WebSocket connections on the websites you explicitly allow and debug.</li>
+      </ul>
+
+      <h2>3. Security &amp; Transparency</h2>
+      <p>The extension is disabled by default (fail-closed) and only activates on hosts you explicitly add to your Allowed Sites list. Read our full verifiable walkthrough in the <a href="/security" style="color: #fda4af; text-decoration: underline;">Security Report</a>.</p>
+    </article>
+
+    <!-- ==================== GERMAN ==================== -->
+    <article class="prose" data-lang-block="de">
+      <h1>Datenschutzerklärung</h1>
+      <p><strong>WebSocket Værktøj</strong> (<code>websocket.masb.dk</code>) ist eine Browsererweiterung für Google Chrome und Microsoft Edge.</p>
+
+      <h2>1. Keine Datenerfassung</h2>
+      <p>WebSocket Værktøj erhebt, speichert oder überträgt <strong>keinerlei</strong> personenbezogene Daten, Nutzungsstatistiken oder WebSocket-Nachrichten an externe Server.</p>
+      <ul>
+        <li>Keine Analyse-Tools, Tracking-Cookies oder Drittanbieter-Tracker.</li>
+        <li>Die gesamte WebSocket-Überwachung und JSON-Analyse erfolgt zu 100 % lokal in Ihrem Browser.</li>
+        <li>Einstellungen (Sprachwahl, Aktivierungsstatus, erlaubte Seiten und gespeicherte Favoriten) werden ausschließlich lokal über <code>chrome.storage.local</code> und <code>localStorage</code> gespeichert.</li>
+      </ul>
+
+      <h2>2. Berechtigungen der Erweiterung</h2>
+      <ul>
+        <li><code>activeTab</code>: Wird verwendet, um Überwachung und Traffic-Blockierung zu steuern sowie DevTools-Hinweise im aktiven Tab anzuzeigen.</li>
+        <li><code>storage</code>: Wird verwendet, um Ihre lokalen Einstellungen, erlaubten Seiten und die Sprachwahl zu speichern.</li>
+        <li><code>http://*/*</code> und <code>https://*/*</code>: Erforderlich, um WebSocket-Verbindungen auf den von Ihnen ausdrücklich freigegebenen und zu debuggenden Websites abzufangen und zu überwachen.</li>
+      </ul>
+
+      <h2>3. Sicherheit &amp; Transparenz</h2>
+      <p>Die Erweiterung ist standardmäßig deaktiviert (Fail-Closed) und wird nur auf Hosts aktiv, die Sie selbst zu Ihrer Liste erlaubter Seiten hinzufügen. Den vollständigen, überprüfbaren Überblick finden Sie im <a href="/security" style="color: #fda4af; text-decoration: underline;">Sicherheitsbericht</a>.</p>
+    </article>
+
+    <!-- ==================== FRENCH ==================== -->
+    <article class="prose" data-lang-block="fr">
+      <h1>Politique de confidentialité</h1>
+      <p><strong>WebSocket Værktøj</strong> (<code>websocket.masb.dk</code>) est une extension de navigateur pour Google Chrome et Microsoft Edge.</p>
+
+      <h2>1. Aucune collecte de données</h2>
+      <p>WebSocket Værktøj ne collecte, ne stocke et ne transmet <strong>aucune</strong> donnée personnelle, statistique d'utilisation ni aucun message WebSocket vers des serveurs externes.</p>
+      <ul>
+        <li>Aucun outil d'analyse, cookie de suivi ou traceur tiers.</li>
+        <li>Toute la surveillance WebSocket et l'analyse JSON s'exécutent à 100 % localement dans votre navigateur.</li>
+        <li>Vos préférences (langue, état d'activation, sites autorisés et favoris enregistrés) sont stockées uniquement en local via <code>chrome.storage.local</code> et <code>localStorage</code>.</li>
+      </ul>
+
+      <h2>2. Autorisations de l'extension</h2>
+      <ul>
+        <li><code>activeTab</code> : Utilisée pour contrôler la surveillance, activer le blocage du trafic et afficher l'aide DevTools sur l'onglet actif.</li>
+        <li><code>storage</code> : Utilisée pour conserver vos paramètres locaux, votre liste de sites autorisés et votre choix de langue.</li>
+        <li><code>http://*/*</code> et <code>https://*/*</code> : Nécessaires pour intercepter et surveiller les connexions WebSocket sur les sites web que vous autorisez et déboguez explicitement.</li>
+      </ul>
+
+      <h2>3. Sécurité et transparence</h2>
+      <p>L'extension est désactivée par défaut (fail-closed) et ne s'active que sur les hôtes que vous ajoutez explicitement à votre liste de sites autorisés. Consultez l'analyse complète et vérifiable dans notre <a href="/security" style="color: #fda4af; text-decoration: underline;">rapport de sécurité</a>.</p>
     </article>
   </main>
 
@@ -52,10 +132,35 @@
     <div class="container footer-inner">
       <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
       <div class="footer-links">
-        <a href="/">Forside</a>
-        <a href="/security">Sikkerhedsrapport</a>
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
       </div>
     </div>
   </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n?.init({
+      meta: {
+        da: {
+          title: "Privatlivspolitik — WebSocket Værktøj",
+          description: "Privatlivspolitik for WebSocket Værktøj browserudvidelsen til Chrome og Microsoft Edge.",
+        },
+        en: {
+          title: "Privacy Policy — WebSocket Værktøj",
+          description: "Privacy Policy for the WebSocket Værktøj browser extension for Chrome and Microsoft Edge.",
+        },
+        de: {
+          title: "Datenschutzerklärung — WebSocket Værktøj",
+          description: "Datenschutzerklärung für die Browsererweiterung WebSocket Værktøj für Chrome und Microsoft Edge.",
+        },
+        fr: {
+          title: "Politique de confidentialité — WebSocket Værktøj",
+          description: "Politique de confidentialité de l'extension WebSocket Værktøj pour Chrome et Microsoft Edge.",
+        },
+      },
+    });
+  </script>
 </body>
 </html>
