@@ -2,6 +2,7 @@ const copy = {
   da: {
     "nav.features": "Funktioner",
     "nav.install": "Installation",
+    "nav.security": "Sikkerhed",
     "nav.privacy": "Privatliv",
     "hero.eyebrow": "Chrome & Microsoft Edge · Manifest V3 · 100% lokal",
     "hero.title1": "Fuld kontrol over",
@@ -39,12 +40,14 @@ const copy = {
     "s3.title": "Inspicér, gem & simulér",
     "s3.desc": "Klik på en besked for at udforske JSON-objekttræet, gem den som favorit, redigér indholdet og gensend den med ét klik.",
     "privacy.title": "100% lokal — dine data forlader aldrig din browser",
-    "privacy.desc": "WebSocket Værktøj har ingen eksterne servere, ingen sporing og ingen telemetri. Alle forbindelser, beskeder og gemte favoritter forbliver lokalt på din enhed.",
+    "privacy.desc": "WebSocket Værktøj har ingen eksterne servere, ingen sporing og ingen telemetri. Slået fra som standard med eksplicit liste over tilladte sider og fuldt verificerbar sikkerhedsrapport.",
+    "security.cta": "Se sikkerhedsrapport →",
     "privacy.cta": "Læs privatlivspolitik →",
   },
   en: {
     "nav.features": "Features",
     "nav.install": "Install",
+    "nav.security": "Security",
     "nav.privacy": "Privacy",
     "hero.eyebrow": "Chrome & Microsoft Edge · Manifest V3 · 100% Local",
     "hero.title1": "Complete control over",
@@ -82,7 +85,8 @@ const copy = {
     "s3.title": "Inspect, save & simulate",
     "s3.desc": "Click any message to explore its JSON object tree, star it for later, edit the payload, and replay it in one click.",
     "privacy.title": "100% local — your data never leaves your browser",
-    "privacy.desc": "WebSocket Værktøj has no external servers, no tracking, and no telemetry. All connections, messages, and saved favorites stay on your device.",
+    "privacy.desc": "WebSocket Værktøj has no external servers, no tracking, and no telemetry. Disabled by default with an explicit Allowed Sites list and a fully verifiable security audit.",
+    "security.cta": "Read Security Report →",
     "privacy.cta": "Read Privacy Policy →",
   },
 };
