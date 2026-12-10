@@ -21,7 +21,7 @@ body:
     id: versions
     attributes:
       label: Browser and extension versions
-      placeholder: "Chrome 140 / Edge 140, WebSocket Værktøj 1.0.0"
+      placeholder: "Chrome 140 / Edge 140, WebSocket Værktøj 2.0.0"
     validations:
       required: true
   - type: textarea
