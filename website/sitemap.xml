@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://websocket.masb.dk/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/security</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/security?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/security?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/security?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/security?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/security" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/privacy</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/privacy?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/privacy?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/privacy?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/privacy?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/privacy" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/allowed-sites-monitoring</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/allowed-sites-monitoring?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/allowed-sites-monitoring?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/allowed-sites-monitoring?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/allowed-sites-monitoring?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/allowed-sites-monitoring" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/chaos-fault-injection</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/chaos-fault-injection?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/chaos-fault-injection?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/chaos-fault-injection?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/chaos-fault-injection?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/chaos-fault-injection" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/duplicate-connection-metrics</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/duplicate-connection-metrics?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/duplicate-connection-metrics?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/duplicate-connection-metrics?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/duplicate-connection-metrics?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/duplicate-connection-metrics" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/favorites-quick-replay</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/favorites-quick-replay?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/favorites-quick-replay?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/favorites-quick-replay?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/favorites-quick-replay?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/favorites-quick-replay" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/floating-message-simulator</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/floating-message-simulator?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/floating-message-simulator?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/floating-message-simulator?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/floating-message-simulator?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/floating-message-simulator" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/heartbeat-folding-close-codes</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/heartbeat-folding-close-codes?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/heartbeat-folding-close-codes?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/heartbeat-folding-close-codes?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/heartbeat-folding-close-codes?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/heartbeat-folding-close-codes" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/json-message-grouping</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/json-message-grouping?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/json-message-grouping?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/json-message-grouping?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/json-message-grouping?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/json-message-grouping" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/json-object-tree</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/json-object-tree?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/json-object-tree?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/json-object-tree?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/json-object-tree?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/json-object-tree" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/json-state-diffing</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/json-state-diffing?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/json-state-diffing?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/json-state-diffing?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/json-state-diffing?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/json-state-diffing" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/live-breakpoints-rewrite-rules</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/live-breakpoints-rewrite-rules?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/live-breakpoints-rewrite-rules?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/live-breakpoints-rewrite-rules?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/live-breakpoints-rewrite-rules?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/live-breakpoints-rewrite-rules" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/manual-websocket-connect</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/manual-websocket-connect?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/manual-websocket-connect?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/manual-websocket-connect?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/manual-websocket-connect?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/manual-websocket-connect" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/message-filtering-search</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/message-filtering-search?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/message-filtering-search?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/message-filtering-search?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/message-filtering-search?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/message-filtering-search" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/multi-language-support</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/multi-language-support?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/multi-language-support?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/multi-language-support?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/multi-language-support?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/multi-language-support" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/protocol-aware-decoders</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/protocol-aware-decoders?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/protocol-aware-decoders?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/protocol-aware-decoders?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/protocol-aware-decoders?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/protocol-aware-decoders" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/realtime-monitoring-connections</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/realtime-monitoring-connections?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/realtime-monitoring-connections?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/realtime-monitoring-connections?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/realtime-monitoring-connections?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/realtime-monitoring-connections" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/record-sanitize-offline-replay</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/record-sanitize-offline-replay?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/record-sanitize-offline-replay?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/record-sanitize-offline-replay?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/record-sanitize-offline-replay?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/record-sanitize-offline-replay" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/request-response-correlation</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/request-response-correlation?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/request-response-correlation?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/request-response-correlation?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/request-response-correlation?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/request-response-correlation" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/schema-inference-drift-alerts</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/schema-inference-drift-alerts?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/schema-inference-drift-alerts?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/schema-inference-drift-alerts?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/schema-inference-drift-alerts?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/schema-inference-drift-alerts" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/schemaless-protobuf-decoding</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/schemaless-protobuf-decoding?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/schemaless-protobuf-decoding?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/schemaless-protobuf-decoding?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/schemaless-protobuf-decoding?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/schemaless-protobuf-decoding" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/system-events-simulation</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/system-events-simulation?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/system-events-simulation?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/system-events-simulation?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/system-events-simulation?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/system-events-simulation" />
+  </url>
+  <url>
+    <loc>https://websocket.masb.dk/features/traffic-control-blocking</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://websocket.masb.dk/features/traffic-control-blocking?lang=da" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://websocket.masb.dk/features/traffic-control-blocking?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://websocket.masb.dk/features/traffic-control-blocking?lang=de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://websocket.masb.dk/features/traffic-control-blocking?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://websocket.masb.dk/features/traffic-control-blocking" />
+  </url>
+</urlset>

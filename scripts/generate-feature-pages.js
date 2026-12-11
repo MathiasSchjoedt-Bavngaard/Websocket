@@ -5,6 +5,7 @@ import { PRE2_FEATURES_1 } from "./feature-pages-data-pre2-1.js";
 import { PRE2_FEATURES_2, V20_SECURITY_FEATURES } from "./feature-pages-data-pre2-2.js";
 import { ADVANCED_FEATURES_1 } from "./feature-pages-data-advanced-1.js";
 import { ADVANCED_FEATURES_2 } from "./feature-pages-data-advanced-2.js";
+import { generateSitemap } from "./generate-sitemap.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -346,3 +347,5 @@ for (const feat of ALL_FEATURES) {
 }
 
 console.log(`Generated website/features.html + ${ALL_FEATURES.length} 4-language (DA/EN/DE/FR) feature pages.`);
+const { count: sitemapCount } = generateSitemap();
+console.log(`Generated website/sitemap.xml with ${sitemapCount} URLs.`);
