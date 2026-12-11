@@ -8,6 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
 const OUTPUT_ROOT = path.join(ROOT_DIR, "screenshots");
+const WEBSITE_SCREENSHOTS_ROOT = path.join(ROOT_DIR, "website", "screenshots");
 
 const CHROME_CANDIDATES = [
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -3113,7 +3114,9 @@ function main() {
   try {
     for (const [key, L] of Object.entries(LOCALES)) {
       const langDir = path.join(OUTPUT_ROOT, L.folder);
+      const webLangDir = path.join(WEBSITE_SCREENSHOTS_ROOT, L.folder);
       fs.mkdirSync(langDir, { recursive: true });
+      fs.mkdirSync(webLangDir, { recursive: true });
 
       const jobs = [
         { name: "01-monitoring-json-tree.png", w: 1280, h: 800, html: buildSlide1(L) },
@@ -3134,6 +3137,7 @@ function main() {
           job.h,
           profileDir
         );
+        fs.copyFileSync(outPath, path.join(webLangDir, job.name));
         results.push({
           lang: key,
           file: path.relative(ROOT_DIR, outPath),

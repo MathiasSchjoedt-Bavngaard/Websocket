@@ -129,3 +129,33 @@ test("index.html data-i18n keys are translated in all 4 languages", async () => 
     assert.ok(sandbox.__demoCopy[lang], `Missing demoCopy for language "${lang}"`);
   }
 });
+
+test("features.html and all 21 feature pages reference existing localized screenshots for DK/EN/FR/GE", async () => {
+  const { access } = await import("node:fs/promises");
+  const featureFiles = (await readdir(new URL("../website/features/", import.meta.url)))
+    .filter((name) => name.endsWith(".html"))
+    .map((name) => `features/${name}`);
+
+  const folders = ["DK", "EN", "GE", "FR"];
+  const pages = ["features.html", ...featureFiles];
+  const checkedAssets = new Set();
+
+  for (const page of pages) {
+    const html = await readFile(new URL(`../website/${page}`, import.meta.url), "utf8");
+    for (const folder of folders) {
+      assert.ok(
+        html.includes(`/screenshots/${folder}/`),
+        `${page} should include localized screenshots from /screenshots/${folder}/`,
+      );
+    }
+    for (const match of html.matchAll(/src="(\/screenshots\/[^"]+)"/g)) {
+      const assetPath = match[1];
+      if (!checkedAssets.has(assetPath)) {
+        checkedAssets.add(assetPath);
+        await access(new URL(`../website${assetPath}`, import.meta.url));
+      }
+    }
+  }
+
+  assert.equal(checkedAssets.size, 24, "Expected all 24 localized screenshots (6 per language) to be referenced and exist");
+});

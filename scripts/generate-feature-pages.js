@@ -22,6 +22,85 @@ const ALL_FEATURES = [
 ];
 const LANGS = ["da", "en", "de", "fr"];
 
+const LANG_TO_SCREENSHOT_FOLDER = {
+  da: "DK",
+  en: "EN",
+  de: "GE",
+  fr: "FR",
+};
+
+const SCREENSHOT_SLIDES = {
+  monitoring: {
+    file: "01-monitoring-json-tree.png",
+    caption: {
+      da: "Realtidsovervågning, JSON-objekttræ, regex-filtrering, RTT & protokol-dekodere",
+      en: "Real-time monitoring, JSON object tree, regex filtering, RTT & protocol decoders",
+      de: "Echtzeit-Überwachung, JSON-Objektbaum, Regex-Filter, RTT & Protokoll-Decoder",
+      fr: "Surveillance temps réel, arbre JSON, filtrage regex, RTT & décodeurs protocoles",
+    },
+  },
+  simulate: {
+    file: "02-simulate-breakpoints-control.png",
+    caption: {
+      da: "Live breakpoints, flydende simulator, ubegrænsede favoritter, blokering & systemhændelser",
+      en: "Live breakpoints, floating simulator, unlimited favorites, blocking & system events",
+      de: "Live-Breakpoints, schwebender Simulator, Favoriten, Blockierung & Systemereignisse",
+      fr: "Points d'arrêt live, simulateur flottant, favoris illimités, blocage & événements système",
+    },
+  },
+  metrics: {
+    file: "03-diff-metrics-heartbeat.png",
+    caption: {
+      da: "JSON State Diffing, live metrikker med 60s sparkline, heartbeat-folding & close-codes",
+      en: "JSON State Diffing, live metrics with 60s sparkline, heartbeat folding & close codes",
+      de: "JSON State Diffing, Live-Metriken mit 60s-Sparkline, Heartbeat-Folding & Close-Codes",
+      fr: "Diff d'état JSON, métriques live avec sparkline 60s, repli heartbeat & codes de fermeture",
+    },
+  },
+  chaos: {
+    file: "04-chaos-schema-replay.png",
+    caption: {
+      da: "WebSocket Chaos-injektion, TypeScript/JSON Schema-inferens & renset offline afspilning",
+      en: "WebSocket Chaos injection, TypeScript/JSON Schema inference & sanitized offline replay",
+      de: "WebSocket-Chaos-Injektion, TypeScript/JSON-Schema-Inferenz & bereinigtes Offline-Replay",
+      fr: "Injection Chaos WebSocket, inférence schéma TypeScript/JSON & relecture hors ligne",
+    },
+  },
+  security: {
+    file: "05-security-allowed-sites.png",
+    caption: {
+      da: "Fail-Closed tilladte sider, privat MessageChannel, 100% lokal & 4 europæiske sprog",
+      en: "Fail-Closed Allowed Sites, private MessageChannel, 100% local & 4 European languages",
+      de: "Fail-Closed Erlaubte Seiten, privater MessageChannel, 100 % lokal & 4 Sprachen",
+      fr: "Sites autorisés Fail-Closed, MessageChannel privé, 100 % local & 4 langues européennes",
+    },
+  },
+};
+
+const FEATURE_SCREENSHOT_KEY = {
+  "realtime-monitoring-connections": "monitoring",
+  "json-object-tree": "monitoring",
+  "message-filtering-search": "monitoring",
+  "json-message-grouping": "monitoring",
+  "manual-websocket-connect": "monitoring",
+  "schemaless-protobuf-decoding": "monitoring",
+  "request-response-correlation": "monitoring",
+  "protocol-aware-decoders": "monitoring",
+  "favorites-quick-replay": "simulate",
+  "floating-message-simulator": "simulate",
+  "traffic-control-blocking": "simulate",
+  "system-events-simulation": "simulate",
+  "live-breakpoints-rewrite-rules": "simulate",
+  "json-state-diffing": "metrics",
+  "heartbeat-folding-close-codes": "metrics",
+  "duplicate-connection-metrics": "metrics",
+  "chaos-fault-injection": "chaos",
+  "record-sanitize-offline-replay": "chaos",
+  "schema-inference-drift-alerts": "chaos",
+  "multi-language-support": "security",
+  "allowed-sites-monitoring": "security",
+};
+
 const UI_TEXT = {
   da: {
     backAll: "← Tilbage til alle funktioner",
@@ -38,6 +117,10 @@ const UI_TEXT = {
     v20Sub: "Fail-closed tilladte sider, privat MessageChannel og fane-isolation designet til høj-sikkerhedsmiljøer.",
     advHeading: "Avancerede udviklerfunktioner (v2.1.0 – v2.9.0)",
     advSub: "Specialiserede fejlfindingsværktøjer med individuelle sikkerhedsbeviser og automatiserede regressionstests.",
+    openFullSize: "Åbn i fuld størrelse (1280×800) ↗",
+    galleryHeading: "Skærmbilleder af WebSocket Værktøj",
+    gallerySub: "Se alle funktionerne i aktion — lokaliseret på dansk, engelsk, tysk og fransk.",
+    promoAlt: "WebSocket Værktøj — Komplet WebSocket-fejlfinding i DevTools",
   },
   en: {
     backAll: "← Back to all features",
@@ -54,6 +137,10 @@ const UI_TEXT = {
     v20Sub: "Default-OFF fail-closed site allowlist, private MessageChannel transport, and per-tab isolation built for high-security workstations.",
     advHeading: "Advanced Developer Functions (v2.1.0 – v2.9.0)",
     advSub: "Specialized debugging capabilities with dedicated threat models, safety proofs, and automated regression tests.",
+    openFullSize: "Open full size (1280×800) ↗",
+    galleryHeading: "WebSocket Værktøj Screenshots",
+    gallerySub: "Explore the complete DevTools workflow — localized in Danish, English, German, and French.",
+    promoAlt: "WebSocket Værktøj — Complete WebSocket debugging in DevTools",
   },
   de: {
     backAll: "← Zurück zu allen Funktionen",
@@ -70,6 +157,10 @@ const UI_TEXT = {
     v20Sub: "Standardmäßig deaktivierte Fail-Closed-Allowlist, privater MessageChannel und Tab-Isolation für Hochsicherheitsumgebungen.",
     advHeading: "Erweiterte Entwicklerfunktionen (v2.1.0 – v2.9.0)",
     advSub: "Spezialisierte Debugging-Funktionen mit eigenem Bedrohungsmodell, Sicherheitsnachweisen und automatisierten Tests.",
+    openFullSize: "In voller Größe öffnen (1280×800) ↗",
+    galleryHeading: "WebSocket Værktøj Screenshots",
+    gallerySub: "Entdecken Sie alle Funktionen in Aktion — lokalisiert auf Dänisch, Englisch, Deutsch und Französisch.",
+    promoAlt: "WebSocket Værktøj — Vollständiges WebSocket-Debugging in den DevTools",
   },
   fr: {
     backAll: "← Retour à toutes les fonctionnalités",
@@ -86,6 +177,10 @@ const UI_TEXT = {
     v20Sub: "Liste blanche fail-closed désactivée par défaut, MessageChannel privé et isolation par onglet pour postes sensibles.",
     advHeading: "Fonctions développeur avancées (v2.1.0 – v2.9.0)",
     advSub: "Outils de débogage avancés accompagnés de preuves de sécurité et de tests de régression automatisés.",
+    openFullSize: "Ouvrir en taille réelle (1280×800) ↗",
+    galleryHeading: "Captures d'écran de WebSocket Værktøj",
+    gallerySub: "Découvrez toutes les fonctionnalités en action — localisées en danois, anglais, allemand et français.",
+    promoAlt: "WebSocket Værktøj — Débogage WebSocket complet dans DevTools",
   },
 };
 
@@ -144,6 +239,11 @@ function renderFeaturePage(feat) {
   const blocks = LANGS.map((lang) => {
     const f = feat.langs[lang];
     const ui = UI_TEXT[lang];
+    const folder = LANG_TO_SCREENSHOT_FOLDER[lang];
+    const slideKey = FEATURE_SCREENSHOT_KEY[feat.slug] || "monitoring";
+    const slide = SCREENSHOT_SLIDES[slideKey];
+    const imgSrc = `/screenshots/${folder}/${slide.file}`;
+    const imgAlt = escapeHtmlAttr(`${f.title} — ${slide.caption[lang]}`);
     return `    <div data-lang-block="${lang}">
       <section class="sec-hero">
         <div class="feat-breadcrumb"><a href="/features">${ui.backAll}</a></div>
@@ -153,6 +253,18 @@ function renderFeaturePage(feat) {
         </div>
         <h1>${f.title}</h1>
         <p class="sec-hero-sub">${f.subtitle}</p>
+      </section>
+
+      <section class="feat-screenshot-section">
+        <figure class="feat-screenshot-card">
+          <a class="feat-screenshot-link" href="${imgSrc}" target="_blank" rel="noopener noreferrer">
+            <img class="feat-screenshot-img" src="${imgSrc}" alt="${imgAlt}" width="1280" height="800" loading="lazy" />
+          </a>
+          <figcaption class="feat-screenshot-bar">
+            <span>${slide.caption[lang]}</span>
+            <a href="${imgSrc}" target="_blank" rel="noopener noreferrer">${ui.openFullSize}</a>
+          </figcaption>
+        </figure>
       </section>
 
       <section class="sec-section">
@@ -266,6 +378,18 @@ function renderFeaturesIndex() {
 
   const blocks = LANGS.map((lang) => {
     const ui = UI_TEXT[lang];
+    const folder = LANG_TO_SCREENSHOT_FOLDER[lang];
+    const promoSrc = `/screenshots/${folder}/promo-tile-1400x560.png`;
+    const galleryItems = Object.values(SCREENSHOT_SLIDES)
+      .map((slide) => {
+        const src = `/screenshots/${folder}/${slide.file}`;
+        const cap = slide.caption[lang];
+        return `          <a class="feat-gallery-item" href="${src}" target="_blank" rel="noopener noreferrer">
+            <img src="${src}" alt="${escapeHtmlAttr(cap)}" width="1280" height="800" loading="lazy" />
+            <span class="feat-gallery-caption">${cap}</span>
+          </a>`;
+      })
+      .join("\n");
     return `    <div data-lang-block="${lang}">
       <section class="sec-hero">
         <div class="eyebrow">
@@ -274,6 +398,19 @@ function renderFeaturesIndex() {
         </div>
         <h1>${ui.indexTitle}</h1>
         <p class="sec-hero-sub">${ui.indexSub}</p>
+      </section>
+
+      <section class="feat-gallery-section">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">${ui.galleryHeading}</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">${ui.gallerySub}</p>
+        <div class="feat-gallery-promo">
+          <a href="${promoSrc}" target="_blank" rel="noopener noreferrer">
+            <img src="${promoSrc}" alt="${escapeHtmlAttr(ui.promoAlt)}" width="1400" height="560" loading="lazy" />
+          </a>
+        </div>
+        <div class="feat-gallery-grid">
+${galleryItems}
+        </div>
       </section>
 
       <section style="margin-bottom: 48px;">
