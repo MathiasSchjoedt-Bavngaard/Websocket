@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import { MantineProvider } from "@mantine/core";
 import "@mantine/core/styles.css";
@@ -16,6 +16,9 @@ import BreakpointBar from "../components/BreakpointBar.jsx";
 import InterceptRulesModal from "../components/InterceptRulesModal.jsx";
 import ChaosPanel from "../components/ChaosPanel.jsx";
 import { DEFAULT_CHAOS_CONFIG } from "../utils/chaosProfiles.js";
+import MetricsBar from "../components/MetricsBar.jsx";
+import LeakWarningBanner from "../components/LeakWarningBanner.jsx";
+import { computeLiveMetrics } from "../utils/metricsTracker.js";
 
 // Performance configuration
 const MAX_MESSAGES_PER_CONNECTION = 5000; // Max messages retained per connection
@@ -40,6 +43,12 @@ const WebSocketPanel = () => {
   const [pausedQueue, setPausedQueue] = useState([]);
   const [chaosConfig, setChaosConfig] = useState(DEFAULT_CHAOS_CONFIG);
   const [isChaosModalOpen, setIsChaosModalOpen] = useState(false);
+  const [metricsTick, setMetricsTick] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setMetricsTick(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   // Separate connection management and message management
   const [connectionsMap, setConnectionsMap] = useState(new Map()); // Basic info for all connections (including active and inactive)
@@ -751,6 +760,11 @@ const WebSocketPanel = () => {
     }
   };
 
+  const liveMetrics = useMemo(
+    () => computeLiveMetrics(websocketEvents, connectionsMap, metricsTick),
+    [websocketEvents, connectionsMap, metricsTick]
+  );
+
   const selectedConnection = getSelectedConnectionData();
 
   // Show loading while i18n initializes
@@ -874,6 +888,12 @@ const WebSocketPanel = () => {
             </button>
           </div>
         )}
+        <MetricsBar metrics={liveMetrics} />
+        <LeakWarningBanner
+          duplicateConnections={liveMetrics.duplicateConnections}
+          duplicateSubscriptions={liveMetrics.duplicateSubscriptions}
+          onSelectConnection={handleSelectConnection}
+        />
         {/* Circuit Breaker Warning Banner */}
         {circuitBreakerTriggered && (
           <div className="traffic-pause-banner">

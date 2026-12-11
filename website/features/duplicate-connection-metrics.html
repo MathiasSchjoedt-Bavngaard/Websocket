@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duplikat-detektor &amp; Live Metrikker — WebSocket Værktøj</title>
+  <meta name="description" content="Overvåg live beskeder/sek, KB/sek og top-events med O(1) ringbuffer, og opdag automatisk duplikerede WebSocket-forbindelser og dobbelt-abonnementer." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
+        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Sprog">
+          <button type="button" class="lang-btn active" data-lang="da">DA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #07 · Introduceret i v2.7.0 · O(1) RAM &amp; Token-renset</span>
+        </div>
+        <h1>Duplikat-detektor &amp; Live Metrikker</h1>
+        <p class="sec-hero-sub">
+          Måler realtids-gennemløb (<code>msg/s</code>, <code>KB/s</code>, samlet datamængde, 60s sparkline og top-hændelser) og advarer øjeblikkeligt ved lækkede duplikat-forbindelser (f.eks. React <code>useEffect</code>-fejl) og dobbelte abonnementer.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Live metrikbjælke med SVG-sparkline</h3>
+            <p>Viser udgående/indgående <code>msg/s</code>, <code>KB/s</code>, aktive sockets, en ren inline SVG-graf over de seneste 60 sekunder og en foldbar oversigt over de mest båndbreddekrævende event-typer.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Automatisk lækage-advarsel</h3>
+            <p>Advarer straks, når 2 eller flere aktive sockets peger mod samme endpoint (<code>origin + pathname</code>), eller når identiske <code>subscribe</code>/<code>join</code>/<code>watch</code>-beskeder sendes gentagne gange inden for 5 sekunder.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Token-lækage i URL-gruppering &amp; advarsler:</strong> WebSocket-URL'er indeholder ofte <code>?token=eyJ...</code> eller <code>api_key</code> i query-strengen, som kunne blive vist i advarselsbannere.</li>
+          <li><strong>Hukommelseslækage ved høj trafik:</strong> Ubegrænsede arrays over historiske metrikker eller lagring af fulde payloads til duplikat-sammenligning kunne fylde RAM under trafikspidser.</li>
+          <li><strong>UI-frys (render storm):</strong> React-genrendering ved hver enkelt besked ved 500+ msg/s kunne låse DevTools.</li>
+          <li><strong>Prototype Pollution:</strong> Gruppering af event-typer som <code>__proto__</code> eller <code>constructor</code> i almindelige JS-objekter.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>
+          Implementeret i <code>src/utils/metricsTracker.js</code> med fulde tests i <code>test/metricsTracker.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% stripping af query-tokens &amp; credentials</h3>
+            <p><code>normalizeWsUrlForGrouping()</code> fjerner automatisk alle query-parametre og <code>user:pass@</code> og beholder kun <code>protocol//host/pathname</code>. Hemmelige URL-tokens vises aldrig i advarsler.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Fast 60-sekunders ringbuffer &amp; 32-bit hashes</h3>
+            <p>Trafikhistorikken bruger nøjagtig 60 faste buckets, event-typer har loft på <code>200</code> (overskud samles i <code>__other__</code>), og duplikat-abonnementer gemmer kun en 32-bit FNV-1a-hash (aldrig rå payloads) med loft på <code>200</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 100% DevTools-lokal &amp; nul eksterne graf-biblioteker</h3>
+            <p>Ingen ændringer i <code>injected.js</code>, <code>content.js</code> eller <code>background.js</code>. Sparklinen er ren inline SVG på ét 1-sekunds tick, som ryddes op ved unmount.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. ES <code>Map</code> overalt &amp; nul disklagring</h3>
+            <p>Al aggregering sker i ES <code>Map</code> (immun mod prototype pollution), nul data skrives til disk, og nul data sendes ud af browseren.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Feature #07 · Introduced in v2.7.0 · O(1) Memory &amp; Token-Redacted</span>
+        </div>
+        <h1>Duplicate Connection Detector &amp; Live Metrics</h1>
+        <p class="sec-hero-sub">
+          Tracks real-time throughput (<code>msg/s</code>, <code>KB/s</code>, total bytes, 60s sparkline, and top event types) while immediately flagging leaked duplicate sockets (e.g. React <code>useEffect</code> bugs) and redundant subscriptions.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Live Throughput Strip &amp; Inline SVG Sparkline</h3>
+            <p>Displays outgoing/incoming <code>msg/s</code>, <code>KB/s</code>, active sockets, a zero-dependency 60-second SVG sparkline, and an expandable breakdown of top event types by count and byte volume.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Instant Leak Detection</h3>
+            <p>Flags whenever 2+ active sockets connect to the same endpoint (<code>origin + pathname</code>), or when identical <code>subscribe</code>/<code>join</code>/<code>watch</code> frames fire repeatedly within 5 seconds.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Token Leakage in URL Grouping / Banners:</strong> WebSocket URLs often contain <code>?token=eyJ...</code> or API keys in query strings that could leak into warning UIs.</li>
+          <li><strong>Memory Exhaustion Under Floods:</strong> Growing arrays of metric samples or storing raw outbound payloads for duplicate comparison could bloat RAM.</li>
+          <li><strong>UI Render Storm:</strong> Re-rendering React on every frame during a 500+ msg/s burst could freeze DevTools.</li>
+          <li><strong>Prototype Pollution:</strong> Aggregating untrusted event names like <code>__proto__</code> or <code>constructor</code> into plain JS objects.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>
+          Built in <code>src/utils/metricsTracker.js</code> with automated verification in <code>test/metricsTracker.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Automatic Query-Token &amp; Credential Stripping</h3>
+            <p><code>normalizeWsUrlForGrouping()</code> strips all query parameters and embedded credentials, retaining only <code>protocol//host/pathname</code> so tokens never appear in leak banners.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Fixed 60-Bucket Ring Buffer &amp; 32-Bit Hashes</h3>
+            <p>Throughput uses a fixed 60-second ring buffer, event types cap at <code>200</code> (overflow rolls into <code>__other__</code>), and duplicate subscriptions store only 32-bit FNV-1a hashes (never raw payloads) capped at <code>200</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 100% DevTools-Only &amp; Zero Chart Dependencies</h3>
+            <p>Zero changes to <code>injected.js</code>, <code>content.js</code>, or <code>background.js</code>. Sparkline is pure inline SVG refreshed on a single 1s interval cleaned up on unmount.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. ES <code>Map</code> Aggregation &amp; Zero Disk Storage</h3>
+            <p>Uses ES <code>Map</code> exclusively (immune to prototype pollution). Zero metrics ever touch disk or leave the browser.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
+        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/lang-toggle.js"></script>
+</body>
+</html>
