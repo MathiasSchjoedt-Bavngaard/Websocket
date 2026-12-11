@@ -20,6 +20,7 @@ import MetricsBar from "../components/MetricsBar.jsx";
 import LeakWarningBanner from "../components/LeakWarningBanner.jsx";
 import { computeLiveMetrics } from "../utils/metricsTracker.js";
 import ExportImportModal from "../components/ExportImportModal.jsx";
+import SchemaPanel from "../components/SchemaPanel.jsx";
 
 // Performance configuration
 const MAX_MESSAGES_PER_CONNECTION = 5000; // Max messages retained per connection
@@ -46,6 +47,7 @@ const WebSocketPanel = () => {
   const [isChaosModalOpen, setIsChaosModalOpen] = useState(false);
   const [metricsTick, setMetricsTick] = useState(() => Date.now());
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [isSchemaModalOpen, setIsSchemaModalOpen] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => setMetricsTick(Date.now()), 1000);
@@ -850,6 +852,23 @@ const WebSocketPanel = () => {
             >
               ⬇ Export / Replay
             </button>
+            <button
+              type="button"
+              onClick={() => setIsSchemaModalOpen(true)}
+              style={{
+                padding: "3px 10px",
+                marginRight: "8px",
+                borderRadius: "6px",
+                fontSize: "11.5px",
+                fontWeight: 600,
+                cursor: "pointer",
+                background: "rgba(30, 41, 59, 0.75)",
+                border: "1px solid rgba(148, 163, 184, 0.3)",
+                color: "#cbd5e1",
+              }}
+            >
+              {"{ } Schema"}
+            </button>
             <LanguageSelector />
             <div
               className="extension-icon-panel"
@@ -1008,6 +1027,11 @@ const WebSocketPanel = () => {
           onClose={() => setIsExportModalOpen(false)}
           connection={selectedConnection}
           onSimulateMessage={handleSimulateMessage}
+        />
+        <SchemaPanel
+          opened={isSchemaModalOpen}
+          onClose={() => setIsSchemaModalOpen(false)}
+          messages={selectedConnection?.messages || []}
         />
     </MantineProvider>
   );

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skema-inferens &amp; Drift-advarsler — WebSocket Værktøj</title>
+  <meta name="description" content="Generér TypeScript-interfaces og JSON Schema (Draft 2020-12) fra live WebSocket-beskeder med 1 klik og opdag skema-drift i realtid — uden nogensinde at lække rå data." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
+        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Sprog">
+          <button type="button" class="lang-btn active" data-lang="da">DA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #09 · Introduceret i v2.9.0 · Kun typer, nul rå værdier</span>
+        </div>
+        <h1>TypeScript / JSON Schema-inferens &amp; Drift-advarsler</h1>
+        <p class="sec-hero-sub">
+          Udled automatisk <strong>TypeScript-interfaces</strong> og <strong>JSON Schema (Draft 2020-12)</strong> direkte fra indfangede WebSocket-beskeder (grupperet pr. event-type), kopiér med ét klik, og lås en baseline for at opdage live skema-drift ved backend-ændringer.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Inkrementel TypeScript &amp; JSON Schema</h3>
+            <p>Fletter flere eksempler af samme event-type til præcise typer med valgfrie felter (<code>extra?: boolean</code>) og nullable unions (<code>string | null</code>) — plus en hurtig <strong>Copy TS</strong>-knap direkte på hver besked.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Live Schema Drift-advarsler</h3>
+            <p>Klik <strong>Lock Baseline</strong> på en event-type, og få øjeblikkelig besked ved breaking changes (manglende påkrævede felter, typeændring som <code>number → null</code>) eller nye ukendte felter.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Kodeinjektion i genereret TypeScript:</strong> Hvis ondsindede JSON-nøgler som <code>"a; alert(1)//"</code> eller event-navne blev indsat rå i TypeScript-syntaks, kunne det injicere uønsket kode i udviklerens editor.</li>
+          <li><strong>Lækage af hemmeligheder/PII i kopierede skemaer:</strong> Hvis skema-generatoren medtog rå eksempel-værdier (f.eks. tokens eller e-mails), kunne kopiering til git lække fortrolige data.</li>
+          <li><strong>CPU/RAM DoS på kæmpe arrays og dybe objekter:</strong> At scanne arrays med 50.000 elementer eller dybe træer på tværs af hundredvis af events kunne låse DevTools.</li>
+          <li><strong>Prototype Pollution:</strong> Lagring af egenskaber i almindelige JS-objekter indekseret efter <code>__proto__</code> eller <code>constructor</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>
+          Implementeret i <code>src/utils/schemaInference.js</code> og <code>src/utils/schemaDrift.js</code> med regressionstests i <code>test/schemaInference.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% sikret mod TypeScript-kodeinjektion</h3>
+            <p>Interface-navne renses til ren ASCII PascalCase (<code>/^[A-Za-z_][A-Za-z0-9_]*$/</code>), og enhver egenskabsnøgle med specialtegn pakkes sikkert i <code>JSON.stringify(key)</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Nul rå dataværdier i output (kun struktur)</h3>
+            <p>Skemaerne indeholder udelukkende primitive typer (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>) — <strong>aldrig</strong> faktiske brugerværdier, så kopi til kildekode eller PR'er kan aldrig lække PII eller tokens.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strenge lofter &amp; array-sampling</h3>
+            <p>Håndhæver <code>MAX_SCHEMA_BUCKETS = 100</code>, <code>MAX_SCHEMA_DEPTH = 12</code>, <code>MAX_PROPERTIES_PER_OBJECT = 200</code>, <code>MAX_UNION_VARIANTS = 8</code> og sampler maks. de første <code>20</code> elementer i et array.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. ES <code>Map</code>-AST'er &amp; 100% DevTools-lokal</h3>
+            <p>Alle objekter i AST'en gemmes i ES <code>Map</code> (og springer <code>__proto__</code>/<code>constructor</code>/<code>prototype</code> over). Ingen ændringer i sidekontekst, nul netværkskald og nul disklagring.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Feature #09 · Introduced in v2.9.0 · Types Only, Zero Raw Values</span>
+        </div>
+        <h1>TypeScript / JSON Schema Inference &amp; Drift Alerts</h1>
+        <p class="sec-hero-sub">
+          Automatically infer <strong>TypeScript interfaces</strong> and <strong>JSON Schemas (Draft 2020-12)</strong> from captured WebSocket frames grouped by event type, copy in one click, and lock baselines to catch live schema drift.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Incremental TypeScript &amp; JSON Schema</h3>
+            <p>Merges multiple samples per event type into accurate optional fields (<code>extra?: boolean</code>) and nullable unions (<code>string | null</code>) — plus a 1-click <strong>Copy TS</strong> button right on every message.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Live Schema Drift Detection</h3>
+            <p>Click <strong>Lock Baseline</strong> on any event type to flag breaking changes (missing required fields, type mismatches like <code>number → null</code>) or newly added fields in real time.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Code Injection in Generated TypeScript:</strong> Interpolating raw untrusted JSON keys like <code>"a; alert(1)//"</code> directly into TS syntax could inject arbitrary code when pasted into source files.</li>
+          <li><strong>Secret / PII Leakage into Source Code:</strong> Emitting raw sample values (tokens, emails) inside generated schemas could leak sensitive data into pull requests.</li>
+          <li><strong>CPU / Memory DoS on Huge Arrays &amp; Deep Trees:</strong> Scanning 50,000-element arrays or deep payloads across hundreds of event types could freeze DevTools.</li>
+          <li><strong>Prototype Pollution:</strong> Storing inferred properties in plain JS objects keyed by <code>__proto__</code> or <code>constructor</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>
+          Implemented in <code>src/utils/schemaInference.js</code> and <code>src/utils/schemaDrift.js</code> with automated verification in <code>test/schemaInference.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Immune to TypeScript Code Injection</h3>
+            <p>Interface names are sanitized strictly to ASCII PascalCase (<code>/^[A-Za-z_][A-Za-z0-9_]*$/</code>), and any non-identifier property key is safely quoted via <code>JSON.stringify(key)</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Zero Raw Values in Output (Structural Types Only)</h3>
+            <p>Generated TypeScript and JSON Schemas contain strictly primitive types (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>) — <strong>never</strong> actual payload values, preventing PII or token leakage into codebases.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Hard Structural Caps &amp; 20-Item Array Sampling</h3>
+            <p>Enforces <code>MAX_SCHEMA_BUCKETS = 100</code>, <code>MAX_SCHEMA_DEPTH = 12</code>, <code>MAX_PROPERTIES_PER_OBJECT = 200</code>, <code>MAX_UNION_VARIANTS = 8</code>, and samples at most the first <code>20</code> items of any array.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. ES <code>Map</code> ASTs &amp; 100% DevTools-Only</h3>
+            <p>All AST property maps use ES <code>Map</code> and skip <code>__proto__</code>/<code>constructor</code>/<code>prototype</code>. Zero page-context code, zero network calls, and zero disk storage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
+        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/lang-toggle.js"></script>
+</body>
+</html>

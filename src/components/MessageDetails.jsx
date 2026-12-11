@@ -29,6 +29,8 @@ import { findPreviousComparableMessage } from "../utils/jsonDiff.js";
 import { analyzeHeartbeats, isHeartbeatMessage } from "../utils/heartbeatDetector.js";
 import ConnectionHealthBar from "./ConnectionHealthBar.jsx";
 import { decodeMessage } from "../utils/decoders/index.js";
+import { emitTypeScript, inferTypeAst } from "../utils/schemaInference.js";
+import { parseMessageToObject } from "../utils/jsonObjectUtils.js";
 
 // SVG icon components
 const Icons = {
@@ -120,6 +122,7 @@ const MessageDetails = ({
   const [diffBaseMessageId, setDiffBaseMessageId] = useState(null);
   const [foldHeartbeats, setFoldHeartbeats] = useState(true);
   const [decoderMode, setDecoderMode] = useState("auto");
+  const [copiedTsKey, setCopiedTsKey] = useState(null);
   const groupingCacheRef = useRef(createMessageGroupingCache());
 
   // Automatically clear pinned diff base if the message is cleared or evicted
@@ -992,6 +995,35 @@ const MessageDetails = ({
                                 </button>
                               </div>
                               <div style={{ display: "flex", gap: "6px" }}>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const parsed = parseMessageToObject(selectedMessage.data);
+                                    if (!parsed.isValidJson) return;
+                                    const obj = parsed.nestedParsedData ?? parsed.parsedData;
+                                    const label =
+                                      obj && typeof obj === "object" && !Array.isArray(obj)
+                                        ? obj.type || obj.event || obj.action || "WsMessage"
+                                        : "WsMessage";
+                                    const tsText = emitTypeScript(inferTypeAst(obj), String(label));
+                                    try {
+                                      navigator.clipboard?.writeText(tsText);
+                                      setCopiedTsKey(messageKey);
+                                      setTimeout(() => setCopiedTsKey(null), 1500);
+                                    } catch {}
+                                  }}
+                                  style={{
+                                    padding: "3px 8px",
+                                    borderRadius: "6px",
+                                    border: "1px solid rgba(56, 189, 248, 0.4)",
+                                    background: "rgba(30, 41, 59, 0.6)",
+                                    color: "#7dd3fc",
+                                    cursor: "pointer",
+                                  }}
+                                  title="Copy inferred TypeScript interface (types only, zero raw values)"
+                                >
+                                  {copiedTsKey === messageKey ? "✓ TS Copied" : "Copy TS"}
+                                </button>
                                 <button
                                   type="button"
                                   onClick={() =>
