@@ -38,7 +38,24 @@ test("all website pages include the 4-language top toggle and i18n.js", async ()
     .filter((name) => name.endsWith(".html"))
     .map((name) => `features/${name}`);
 
-  assert.equal(featureFiles.length, 15, "Expected all 15 feature pages to exist");
+  assert.equal(featureFiles.length, 21, "Expected all 21 feature pages (11 pre-v2.0 + 1 v2.0 + 9 v2.1-v2.9) to exist");
+
+  const expectedPre2Pages = [
+    "features/realtime-monitoring-connections.html",
+    "features/json-object-tree.html",
+    "features/message-filtering-search.html",
+    "features/json-message-grouping.html",
+    "features/favorites-quick-replay.html",
+    "features/floating-message-simulator.html",
+    "features/manual-websocket-connect.html",
+    "features/traffic-control-blocking.html",
+    "features/system-events-simulation.html",
+    "features/schemaless-protobuf-decoding.html",
+    "features/multi-language-support.html",
+  ];
+  for (const pre2Page of expectedPre2Pages) {
+    assert.ok(featureFiles.includes(pre2Page), `Expected pre-v2.0.0 feature page ${pre2Page}`);
+  }
 
   const pages = ["index.html", "features.html", "privacy.html", "security.html", ...featureFiles];
 

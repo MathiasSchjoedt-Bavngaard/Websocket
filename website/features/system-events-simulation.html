@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulering af Systemhændelser (Lukkekoder &amp; Fejl) — WebSocket Værktøj</title>
+  <meta name="description" content="Simulér klient- og serverinitierede lukninger med RFC 6455-koder (1000–4999) og tilpasset årsag samt fejlhændelser (ECONNREFUSED, ETIMEDOUT m.fl.) uden at genstarte backend." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Før v2.0.0 · Funktion #09 · Lukkekoder 1000–4999 · Fejlsimulering</span>
+        </div>
+        <h1>Simulering af Systemhændelser (Lukkekoder & Fejl)</h1>
+        <p class="sec-hero-sub">Test din frontend-applikations genforbindelses- og fejlhåndtering ved at simulere præcise <code>client-close</code>, <code>server-close</code> (kode 1000–4999) og <code>client-error</code>-hændelser direkte fra DevTools.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Klient- & Serverlukning (RFC 6455)</h3>
+            <p><code>SystemEventsTab.jsx</code> lader dig vælge standardkoder (<code>1000</code>, <code>1001</code>, <code>1002</code>, <code>1008</code>, <code>1009</code>, <code>1011</code>) eller valgfri applikationskode (<code>3000–4999</code>) med brugerdefineret årsagstekst.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Fejlscenarier med ét klik</h3>
+            <p>Simulér <code>ECONNREFUSED</code>, <code>ENETUNREACH</code>, <code>EPROTO</code>, <code>ETIMEDOUT</code> og <code>EUNEXPECTED</code> lokalt uden at slukke din server.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Forfalskede lukkehændelser fra fremmede iframes:</strong> Hvis en webside kunne sende <code>simulate-system-event</code> via <code>window.postMessage</code>, kunne en angriber lukke applikationens WebSocket-forbindelser.</li>
+          <li><strong>Hængende <code>closing</code>-tilstand:</strong> Hvis en peer aldrig besvarer et lukkehåndtryk, kunne forbindelsen blive låst med åbne timere.</li>
+          <li><strong>Ufanget fejl i sidens <code>onclose</code>/<code>onerror</code>:</strong> En fejl i applikationens egen handler kunne afbryde øvrige event-lyttere.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Systemhændelser er beskyttet på tværs af kanal, livscyklus og callback-isolation (testet i <code>test/closeConnection.test.js</code> og <code>test/securityHardening.test.js</code>):</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Kun via privat <code>MessageChannel</code></h3>
+            <p><code>simulate-system-event</code> modtages udelukkende over den token-autentificerede <code>MessagePort</code> — utilgængeligt for sidens egne scripts.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Blokeret fra content scripts i <code>background.js</code></h3>
+            <p>Kommandoen afvises øjeblikkeligt hvis <code>sender.tab</code> er sat, og må kun udløses fra DevTools.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Isoleret callback-fejlhåndtering</h3>
+            <p>Exceptions i sidens <code>onclose</code>/<code>onerror</code> fanges af <code>reportUserCallbackError()</code> uden at bryde andre lyttere.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 5-sekunders timeout-failsafe</h3>
+            <p>Hvis serveren ikke svarer på lukkehåndtrykket, rydder en 5s failsafe-timer sikkert forbindelsen op uden lækkede ressourcer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Pre-v2.0.0 · Feature #09 · Close Codes 1000–4999 · Error Injection</span>
+        </div>
+        <h1>System Events Simulation (Close Codes & Errors)</h1>
+        <p class="sec-hero-sub">Verify your app's reconnect backoff and error banners by triggering exact <code>client-close</code>, <code>server-close</code> (codes 1000–4999), and <code>client-error</code> events straight from DevTools.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Client & Server Close Handshakes (RFC 6455)</h3>
+            <p><code>SystemEventsTab.jsx</code> supports preset codes (<code>1000</code>, <code>1001</code>, <code>1002</code>, <code>1008</code>, <code>1009</code>, <code>1011</code>) or custom application codes (<code>3000–4999</code>) with custom reason strings.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>One-Click Error Scenarios</h3>
+            <p>Trigger <code>ECONNREFUSED</code>, <code>ENETUNREACH</code>, <code>EPROTO</code>, <code>ETIMEDOUT</code>, and <code>EUNEXPECTED</code> locally without touching backend servers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Spoofed Disconnects from Web Pages:</strong> If <code>simulate-system-event</code> were reachable via <code>window.postMessage</code>, an embedded iframe could terminate a page's sockets.</li>
+          <li><strong>Stuck <code>closing</code> Connections:</strong> An unresponsive peer during a client close could leak timers or stall cleanup.</li>
+          <li><strong>Uncaught Page Listener Exceptions:</strong> A throwing <code>onclose</code> or <code>onerror</code> callback could break subsequent listeners.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>System event dispatch is locked down and verified in <code>test/closeConnection.test.js</code> and <code>test/securityHardening.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Private <code>MessageChannel</code> Exclusively</h3>
+            <p><code>simulate-system-event</code> is accepted solely over the 128-bit token-authenticated <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Rejected from Content Scripts</h3>
+            <p><code>background.js</code> rejects <code>simulate-system-event</code> whenever <code>sender.tab</code> is present.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Isolated Callback Error Dispatch</h3>
+            <p>Errors thrown by page handlers are safely isolated via <code>reportUserCallbackError()</code> so other listeners still run.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Bounded 5-Second Close Failsafe</h3>
+            <p>If the remote peer ignores a close handshake, a 5s fallback timer transitions the socket to closed cleanly with zero leaked timers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Vor v2.0.0 · Funktion #09 · Schließcodes 1000–4999 · Fehlersimulation</span>
+        </div>
+        <h1>Systemereignis-Simulation (Schließcodes & Fehler)</h1>
+        <p class="sec-hero-sub">Prüfen Sie Reconnect- und Fehlerlogik durch gezielte <code>client-close</code>-, <code>server-close</code>- (1000–4999) und <code>client-error</code>-Ereignisse direkt aus DevTools.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Client- & Server-Schließungen (RFC 6455)</h3>
+            <p><code>SystemEventsTab.jsx</code> bietet Standardcodes (<code>1000</code>–<code>1011</code>) sowie eigene Anwendungscodes (<code>3000–4999</code>) mit individuellem Grund.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>1-Klick-Fehlerszenarien</h3>
+            <p>Simulieren Sie <code>ECONNREFUSED</code>, <code>ENETUNREACH</code>, <code>EPROTO</code>, <code>ETIMEDOUT</code> und <code>EUNEXPECTED</code> lokal ohne Server-Neustart.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Gefälschte Verbindungsabbrüche:</strong> Über ein ungesichertes <code>postMessage</code> könnten fremde Iframes aktive Sockets beenden.</li>
+          <li><strong>Hängender <code>closing</code>-Zustand:</strong> Ein nicht antwortender Peer könnte Timer blockieren.</li>
+          <li><strong>Fehler in Seiten-Callbacks:</strong> Exceptions in <code>onclose</code>/<code>onerror</code> könnten andere Listener unterbrechen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Die Systemereignis-Steuerung ist in <code>test/closeConnection.test.js</code> und <code>test/securityHardening.test.js</code> abgesichert:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Nur über privaten <code>MessageChannel</code></h3>
+            <p><code>simulate-system-event</code> läuft ausschließlich über den token-geschützten <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Für Content Scripts gesperrt</h3>
+            <p><code>background.js</code> lehnt den Befehl bei gesetztem <code>sender.tab</code> strikt ab.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Isolierte Callback-Fehlerbehandlung</h3>
+            <p>Exceptions werden über <code>reportUserCallbackError()</code> abgefangen, ohne andere Listener zu stören.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 5-Sekunden-Fallback bei Client-Close</h3>
+            <p>Ein begrenzter 5s-Timer schließt blockierte Verbindungen sauber ab.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Avant v2.0.0 · Fonction #09 · Codes 1000–4999 · Injection d'erreurs</span>
+        </div>
+        <h1>Simulation d'Événements Système (Codes de Fermeture & Erreurs)</h1>
+        <p class="sec-hero-sub">Testez la reconnexion et la gestion d'erreurs de votre application en simulant <code>client-close</code>, <code>server-close</code> (1000–4999) et <code>client-error</code> depuis DevTools.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Fermetures Client & Serveur (RFC 6455)</h3>
+            <p><code>SystemEventsTab.jsx</code> propose les codes standards (<code>1000</code>–<code>1011</code>) et personnalisés (<code>3000–4999</code>) avec motif libre.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Scénarios d'erreur en 1 clic</h3>
+            <p>Déclenchez <code>ECONNREFUSED</code>, <code>ENETUNREACH</code>, <code>EPROTO</code>, <code>ETIMEDOUT</code> et <code>EUNEXPECTED</code> localement.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Fermetures falsifiées :</strong> Une iframe externe ne doit jamais pouvoir appeler <code>simulate-system-event</code>.</li>
+          <li><strong>Sockets bloqués en état <code>closing</code> :</strong> Un pair silencieux pourrait laisser des minuteurs ouverts.</li>
+          <li><strong>Exceptions dans les callbacks :</strong> Une erreur dans <code>onclose</code>/<code>onerror</code> ne doit pas interrompre les autres écouteurs.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>La simulation d'événements système est validée par <code>test/closeConnection.test.js</code> et <code>test/securityHardening.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Canal <code>MessageChannel</code> privé uniquement</h3>
+            <p><code>simulate-system-event</code> transite uniquement sur le <code>MessagePort</code> authentifié par jeton 128 bits.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Refusé aux Content Scripts</h3>
+            <p><code>background.js</code> rejette la commande dès que <code>sender.tab</code> est présent.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Isolation des erreurs de callbacks</h3>
+            <p>Les exceptions sont isolées via <code>reportUserCallbackError()</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Garde-fou de 5 secondes</h3>
+            <p>Un minuteur borné de 5 s nettoie proprement la connexion si le pair ne répond pas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Simulering af Systemhændelser (Lukkekoder & Fejl) — WebSocket Værktøj",
+            "description": "Simulér klient- og serverinitierede lukninger med RFC 6455-koder (1000–4999) og tilpasset årsag samt fejlhændelser (ECONNREFUSED, ETIMEDOUT m.fl.) uden at genstarte backend."
+      },
+      "en": {
+            "title": "System Events Simulation (Close Codes & Errors) — WebSocket Værktøj",
+            "description": "Simulate client/server closes with RFC 6455 codes (1000–4999) and custom reasons, plus error events (ECONNREFUSED, ETIMEDOUT, etc.) without restarting your backend."
+      },
+      "de": {
+            "title": "Systemereignis-Simulation (Schließcodes & Fehler) — WebSocket Værktøj",
+            "description": "Simulieren Sie Client-/Server-Schließungen mit RFC-6455-Codes (1000–4999) und Fehlerereignisse (ECONNREFUSED, ETIMEDOUT usw.) ohne Backend-Neustart."
+      },
+      "fr": {
+            "title": "Simulation d'Événements Système (Codes de Fermeture & Erreurs) — WebSocket Værktøj",
+            "description": "Simulez fermetures client/serveur avec codes RFC 6455 (1000–4999) et événements d'erreur (ECONNREFUSED, ETIMEDOUT, etc.) sans redémarrer le backend."
+      }
+},
+    });
+  </script>
+</body>
+</html>

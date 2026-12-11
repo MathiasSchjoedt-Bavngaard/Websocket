@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flydende Beskedsimulator (Klient ↔ Server) — WebSocket Værktøj</title>
+  <meta name="description" content="Træk-og-tilpas flydende vindue med CodeMirror JSON-editor til at sende live udgående beskeder eller injicere lokale Server → Klient-beskeder." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Før v2.0.0 · Funktion #06 · Bidirektionel simulator · Privat kanal</span>
+        </div>
+        <h1>Flydende Beskedsimulator (Klient ↔ Server)</h1>
+        <p class="sec-hero-sub">Redigér og afsend brugerdefinerede WebSocket-beskeder i et flydende, skalerbart vindue direkte over beskedlisten — både som rigtige <code>Klient → Server</code>-rammer og lokale <code>Server → Klient</code>-simuleringer.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Flydende vindue & CodeMirror-editor</h3>
+            <p><code>FloatingSimulate.jsx</code> og <code>SimulateEditorTab.jsx</code> giver et flytbart og skalerbart vindue med JSON-syntaksfremhævning, formatering og direkte indlæsning fra enhver valgt besked.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Bidirektionel simulering</h3>
+            <p>Test backend-svar med <code>Klient → Server</code> (rigtig <code>ws.send()</code>) eller test frontend-fejl og push-notifikationer med lokal <code>Server → Klient</code> <code>MessageEvent</code>-injektion uden at røre serveren.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Forfalsket <code>simulate-message</code> fra websider:</strong> Hvis sidekonteksten lyttede på åben <code>window.postMessage</code>, kunne en fremmed iframe injicere falske WebSocket-svar eller sende beskeder på brugerens vegne.</li>
+          <li><strong>Lækage på tværs af faner:</strong> En simuleringskommando må kun ramme den aktivt inspicerede fane.</li>
+          <li><strong>Fejl i sidens egen <code>onmessage</code>-handler:</strong> En uventet simuleret payload kunne kaste en fejl i applikationen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Simuleringspipelinen er hærdet i hele kæden og testet i <code>test/securityHardening.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Kun over privat <code>MessageChannel</code></h3>
+            <p><code>simulate-message</code> accepteres aldrig fra <code>window.postMessage</code> — kun fra den 128-bit token-autentificerede <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Blokeret for content scripts i <code>background.js</code></h3>
+            <p><code>simulate-message</code> ligger i <code>privilegedTypes</code> og afvises straks, hvis <code>sender.tab</code> er sat.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Streng <code>tabId</code>-målretning</h3>
+            <p>Kommandoen sendes kun til den valgte fane og det specifikke <code>connectionId</code>, og lokal <code>Server → Klient</code>-simulering sender nul netværkstrafik ud af browseren.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Isoleret fejlhåndtering &amp; nul globale hooks</h3>
+            <p><code>window.websocketProxyDebug</code> og <code>ws._proxyControl</code> er fjernet, og callback-fejl indkapsles sikkert.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Pre-v2.0.0 · Feature #06 · Bidirectional Simulator · Private Channel</span>
+        </div>
+        <h1>Floating Message Simulator (Client ↔ Server)</h1>
+        <p class="sec-hero-sub">Draft, edit, and dispatch custom WebSocket payloads from a floating resizable editor — either as real <code>Client → Server</code> frames or local <code>Server → Client</code> simulations.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Draggable Floating Window & CodeMirror Editor</h3>
+            <p><code>FloatingSimulate.jsx</code> and <code>SimulateEditorTab.jsx</code> provide a smooth draggable/resizable editor with JSON syntax highlighting and 1-click loading from any captured message.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Bidirectional Testing</h3>
+            <p>Send real <code>Client → Server</code> frames via the active socket, or inject local <code>Server → Client</code> <code>MessageEvent</code>s to test frontend edge cases without backend deployments.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Spoofed <code>simulate-message</code> from Web Pages:</strong> If the page proxy listened on unauthenticated <code>window.postMessage</code>, a cross-origin iframe could forge server pushes or send client messages.</li>
+          <li><strong>Cross-Tab Injection:</strong> Simulation commands must never leak to other browser tabs.</li>
+          <li><strong>App Handler Exceptions:</strong> Malformed simulated frames could throw inside the target app's <code>onmessage</code> handler.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Every layer of message simulation is hardened and verified by <code>test/securityHardening.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Private <code>MessageChannel</code> Exclusively</h3>
+            <p><code>simulate-message</code> is accepted solely over the 128-bit token-authenticated <code>MessagePort</code> — completely unreachable by page scripts or iframes.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Rejected from Content Scripts</h3>
+            <p><code>background.js</code> includes <code>simulate-message</code> in <code>privilegedTypes</code> and rejects any call with <code>sender.tab</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strict <code>tabId</code> + <code>connectionId</code> Targeting</h3>
+            <p>Commands target one specific socket in the inspected tab, and <code>Server → Client</code> simulation generates zero network traffic.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Zero Global Page Debug Hooks</h3>
+            <p><code>window.websocketProxyDebug</code> and <code>ws._proxyControl</code> have been completely removed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Vor v2.0.0 · Funktion #06 · Bidirektionaler Simulator</span>
+        </div>
+        <h1>Schwebender Nachrichten-Simulator (Client ↔ Server)</h1>
+        <p class="sec-hero-sub">Bearbeiten und versenden Sie benutzerdefinierte WebSocket-Nachrichten im schwebenden CodeMirror-Editor — als echte <code>Client → Server</code>-Frames oder lokale <code>Server → Client</code>-Simulation.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Schwebendes Fenster & CodeMirror-Editor</h3>
+            <p><code>FloatingSimulate.jsx</code> und <code>SimulateEditorTab.jsx</code> bieten ein frei positionierbares Fenster mit JSON-Highlighting und direkter Übernahme aus der Nachrichtenliste.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Bidirektionale Tests</h3>
+            <p>Senden Sie echte Nachrichten an den Server oder injizieren Sie lokale <code>Server → Client</code>-Ereignisse zum Testen von Frontend-Zuständen ohne Backend-Änderung.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Gefälschte <code>simulate-message</code>-Aufrufe:</strong> Über ein offenes <code>window.postMessage</code> könnten fremde Iframes Server-Antworten fälschen.</li>
+          <li><strong>Tab-übergreifende Injektion:</strong> Simulationen dürfen niemals andere Tabs betreffen.</li>
+          <li><strong>Ausnahmen in Seiten-Handlern:</strong> Unerwartete Test-Payloads könnten Fehler im <code>onmessage</code>-Handler auslösen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Die gesamte Simulationskette ist gehärtet und in <code>test/securityHardening.test.js</code> geprüft:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Nur über privaten <code>MessageChannel</code></h3>
+            <p><code>simulate-message</code> läuft ausschließlich über den token-geschützten <code>MessagePort</code> — unerreichbar für Seitenskripte.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Für Content Scripts blockiert</h3>
+            <p><code>background.js</code> lehnt <code>simulate-message</code> strikt ab, sobald <code>sender.tab</code> gesetzt ist.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Exakte <code>tabId</code>- &amp; <code>connectionId</code>-Zuordnung</h3>
+            <p>Befehle treffen exakt einen Socket im inspizierten Tab; lokale Empfangssimulation erzeugt null Netzwerkverkehr.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Keine globalen Debug-Hooks</h3>
+            <p><code>window.websocketProxyDebug</code> und <code>ws._proxyControl</code> sind vollständig entfernt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Avant v2.0.0 · Fonction #06 · Simulateur bidirectionnel</span>
+        </div>
+        <h1>Simulateur de Messages Flottant (Client ↔ Serveur)</h1>
+        <p class="sec-hero-sub">Éditez et envoyez des trames WebSocket personnalisées depuis une fenêtre flottante — soit en réel <code>Client → Serveur</code>, soit en simulation locale <code>Serveur → Client</code>.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Fenêtre flottante & Éditeur CodeMirror</h3>
+            <p><code>FloatingSimulate.jsx</code> et <code>SimulateEditorTab.jsx</code> offrent une fenêtre déplaçable avec coloration JSON et chargement en 1 clic depuis n'importe quel message.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Tests bidirectionnels</h3>
+            <p>Envoyez de vraies trames au serveur ou injectez localement des <code>MessageEvent</code> <code>Serveur → Client</code> pour tester votre interface sans modifier le backend.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Falsification de <code>simulate-message</code> :</strong> Un écouteur <code>window.postMessage</code> ouvert permettrait à une iframe externe de forger des messages.</li>
+          <li><strong>Injection inter-onglets :</strong> Les commandes ne doivent jamais atteindre un autre onglet.</li>
+          <li><strong>Exceptions dans le gestionnaire de la page :</strong> Une trame simulée inattendue pourrait lever une erreur dans <code>onmessage</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>La chaîne de simulation est durcie de bout en bout et vérifiée par <code>test/securityHardening.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Canal <code>MessageChannel</code> privé uniquement</h3>
+            <p><code>simulate-message</code> n'est accepté que sur le <code>MessagePort</code> authentifié par jeton 128 bits.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Refusé aux Content Scripts</h3>
+            <p><code>background.js</code> classe <code>simulate-message</code> dans <code>privilegedTypes</code> et rejette tout appel avec <code>sender.tab</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Ciblage strict <code>tabId</code> + <code>connectionId</code></h3>
+            <p>Cible un unique socket dans l'onglet inspecté ; la simulation <code>Serveur → Client</code> ne génère aucun trafic réseau.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Zéro hook global sur <code>window</code></h3>
+            <p><code>window.websocketProxyDebug</code> et <code>ws._proxyControl</code> ont été totalement supprimés.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Flydende Beskedsimulator (Klient ↔ Server) — WebSocket Værktøj",
+            "description": "Træk-og-tilpas flydende vindue med CodeMirror JSON-editor til at sende live udgående beskeder eller injicere lokale Server → Klient-beskeder."
+      },
+      "en": {
+            "title": "Floating Message Simulator (Client ↔ Server) — WebSocket Værktøj",
+            "description": "Draggable, resizable floating CodeMirror JSON editor to send real outgoing frames or inject local simulated Server → Client messages without touching the backend."
+      },
+      "de": {
+            "title": "Schwebender Nachrichten-Simulator (Client ↔ Server) — WebSocket Værktøj",
+            "description": "Verschiebbares, skalierbares CodeMirror-Fenster zum Senden echter ausgehender Frames oder zur lokalen Server → Client-Simulation."
+      },
+      "fr": {
+            "title": "Simulateur de Messages Flottant (Client ↔ Serveur) — WebSocket Værktøj",
+            "description": "Fenêtre flottante redimensionnable avec éditeur JSON CodeMirror pour envoyer de vraies trames sortantes ou simuler localement des messages Serveur → Client."
+      }
+},
+    });
+  </script>
+</body>
+</html>

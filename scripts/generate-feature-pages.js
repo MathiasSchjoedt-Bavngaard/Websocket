@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CORE_FEATURES } from "./feature-pages-data-core.js";
+import { PRE2_FEATURES_1 } from "./feature-pages-data-pre2-1.js";
+import { PRE2_FEATURES_2, V20_SECURITY_FEATURES } from "./feature-pages-data-pre2-2.js";
 import { ADVANCED_FEATURES_1 } from "./feature-pages-data-advanced-1.js";
 import { ADVANCED_FEATURES_2 } from "./feature-pages-data-advanced-2.js";
 
@@ -11,7 +12,13 @@ const websiteDir = path.join(rootDir, "website");
 const featuresDir = path.join(websiteDir, "features");
 fs.mkdirSync(featuresDir, { recursive: true });
 
-const ALL_FEATURES = [...CORE_FEATURES, ...ADVANCED_FEATURES_1, ...ADVANCED_FEATURES_2];
+const ALL_FEATURES = [
+  ...PRE2_FEATURES_1,
+  ...PRE2_FEATURES_2,
+  ...V20_SECURITY_FEATURES,
+  ...ADVANCED_FEATURES_1,
+  ...ADVANCED_FEATURES_2,
+];
 const LANGS = ["da", "en", "de", "fr"];
 
 const UI_TEXT = {
@@ -21,12 +28,14 @@ const UI_TEXT = {
     risksHeading: "Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)",
     safeHeading: "Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)",
     readMore: "Læs funktion & sikkerhedsbevis →",
-    indexEyebrow: "Alle 15 sikkerhedsgodkendte funktioner · 100% lokal · DA / EN / DE / FR",
+    indexEyebrow: `Alle ${ALL_FEATURES.length} sikkerhedsgodkendte funktioner · 100% lokal · DA / EN / DE / FR`,
     indexTitle: "Funktioner & Sikkerhedsdokumentation",
-    indexSub: "Hver eneste funktion i <strong>WebSocket Værktøj</strong> har sin egen side med fuld teknisk forklaring, gennemsigtig risikovurdering og alle grundene til, at funktionen er helt sikker i både udviklings- og høj-sikkerhedsmiljøer.",
-    coreHeading: "Kernefunktioner (v1.0 – v2.0)",
-    coreSub: "Grundlæggende værktøjer til overvågning, JSON-inspektion, simulering, trafikblokering og fail-closed tilladte sider.",
-    advHeading: "Avancerede udviklerfunktioner (v2.1 – v2.9)",
+    indexSub: "Hver eneste funktion i <strong>WebSocket Værktøj</strong> — fra de 11 oprindelige funktioner før v2.0.0 til v2.0.0-sikkerhedsarkitekturen og de 9 avancerede udviklerværktøjer — har sin egen side med fuld teknisk forklaring, gennemsigtig risikovurdering og alle grundene til, at funktionen er helt sikker.",
+    pre2Heading: "Oprindelige funktioner (før v2.0.0 · v1.0.0)",
+    pre2Sub: "Alle 11 grundfunktioner fra før v2.0.0 med hver sin side: realtidsovervågning, JSON-træ, regex-filtrering, JSON-gruppering, favoritter, flydende simulator, manuelle forbindelser, blokering, systemhændelser, skemaløs Protobuf og 4 sprog.",
+    v20Heading: "Sikkerhedsarkitektur (v2.0.0)",
+    v20Sub: "Fail-closed tilladte sider, privat MessageChannel og fane-isolation designet til høj-sikkerhedsmiljøer.",
+    advHeading: "Avancerede udviklerfunktioner (v2.1.0 – v2.9.0)",
     advSub: "Specialiserede fejlfindingsværktøjer med individuelle sikkerhedsbeviser og automatiserede regressionstests.",
   },
   en: {
@@ -35,12 +44,14 @@ const UI_TEXT = {
     risksHeading: "Potential Security Risks (Why It Must Be Analyzed)",
     safeHeading: "Why This Feature Is NOT a Security Risk (Every Safeguard)",
     readMore: "Read feature & safety proof →",
-    indexEyebrow: "All 15 Security-Audited Features · 100% Local · DA / EN / DE / FR",
+    indexEyebrow: `All ${ALL_FEATURES.length} Security-Audited Features · 100% Local · DA / EN / DE / FR`,
     indexTitle: "Features & Security Documentation",
-    indexSub: "Every single feature in <strong>WebSocket Værktøj</strong> has its own dedicated page with a technical walkthrough, honest risk analysis, and every reason why the implementation is safe for both everyday development and high-security environments.",
-    coreHeading: "Core Functions (v1.0 – v2.0)",
-    coreSub: "Essential tools for fail-closed monitoring, JSON object trees, simulation, real-time traffic blocking, and local multi-language support.",
-    advHeading: "Advanced Developer Functions (v2.1 – v2.9)",
+    indexSub: "Every single feature in <strong>WebSocket Værktøj</strong> — from all 11 original pre-v2.0.0 functions to the v2.0.0 security architecture and the 9 advanced developer tools — has its own dedicated page with a technical walkthrough, honest risk analysis, and every reason why it is safe.",
+    pre2Heading: "Original Functions (Before v2.0.0 · v1.0.0)",
+    pre2Sub: "All 11 foundational pre-2.0.0 capabilities, each with its own page: live monitoring, JSON object tree, regex filtering, JSON grouping, unlimited favorites, floating simulator, manual connect, traffic blocking, system events, schemaless Protobuf, and 4-language i18n.",
+    v20Heading: "Security Architecture (v2.0.0)",
+    v20Sub: "Default-OFF fail-closed site allowlist, private MessageChannel transport, and per-tab isolation built for high-security workstations.",
+    advHeading: "Advanced Developer Functions (v2.1.0 – v2.9.0)",
     advSub: "Specialized debugging capabilities with dedicated threat models, safety proofs, and automated regression tests.",
   },
   de: {
@@ -49,12 +60,14 @@ const UI_TEXT = {
     risksHeading: "Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)",
     safeHeading: "Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)",
     readMore: "Funktion & Sicherheitsnachweis lesen →",
-    indexEyebrow: "Alle 15 sicherheitsgeprüften Funktionen · 100% lokal · DA / EN / DE / FR",
+    indexEyebrow: `Alle ${ALL_FEATURES.length} sicherheitsgeprüften Funktionen · 100% lokal · DA / EN / DE / FR`,
     indexTitle: "Funktionen & Sicherheitsdokumentation",
-    indexSub: "Jede einzelne Funktion von <strong>WebSocket Værktøj</strong> verfügt über eine eigene Seite mit technischer Erklärung, ehrlicher Risikoanalyse und allen Gründen, warum sie sowohl im Alltag als auch in Hochsicherheitsumgebungen sicher ist.",
-    coreHeading: "Kernfunktionen (v1.0 – v2.0)",
-    coreSub: "Grundlegende Werkzeuge für Fail-Closed-Überwachung, JSON-Objektbäume, Simulation, Live-Blockierung und lokale Mehrsprachigkeit.",
-    advHeading: "Erweiterte Entwicklerfunktionen (v2.1 – v2.9)",
+    indexSub: "Jede einzelne Funktion von <strong>WebSocket Værktøj</strong> — von allen 11 ursprünglichen Funktionen vor v2.0.0 über die v2.0.0-Sicherheitsarchitektur bis zu den 9 erweiterten Entwicklerwerkzeugen — hat eine eigene Seite mit technischer Erklärung, ehrlicher Risikoanalyse und allen Sicherheitsgarantien.",
+    pre2Heading: "Ursprüngliche Funktionen (vor v2.0.0 · v1.0.0)",
+    pre2Sub: "Alle 11 Basisfunktionen vor v2.0.0 auf jeweils einer eigenen Seite: Echtzeit-Überwachung, JSON-Baum, Regex-Filter, JSON-Gruppierung, Favoriten, schwebender Simulator, manuelle Verbindung, Blockierung, Systemereignisse, schemaloses Protobuf und Mehrsprachigkeit.",
+    v20Heading: "Sicherheitsarchitektur (v2.0.0)",
+    v20Sub: "Standardmäßig deaktivierte Fail-Closed-Allowlist, privater MessageChannel und Tab-Isolation für Hochsicherheitsumgebungen.",
+    advHeading: "Erweiterte Entwicklerfunktionen (v2.1.0 – v2.9.0)",
     advSub: "Spezialisierte Debugging-Funktionen mit eigenem Bedrohungsmodell, Sicherheitsnachweisen und automatisierten Tests.",
   },
   fr: {
@@ -63,12 +76,14 @@ const UI_TEXT = {
     risksHeading: "Risques de sécurité potentiels (Pourquoi l'analyser)",
     safeHeading: "Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)",
     readMore: "Lire la fonction & la preuve de sécurité →",
-    indexEyebrow: "Les 15 fonctionnalités auditées · 100% local · DA / EN / DE / FR",
+    indexEyebrow: `Les ${ALL_FEATURES.length} fonctionnalités auditées · 100% local · DA / EN / DE / FR`,
     indexTitle: "Fonctionnalités & Documentation de Sécurité",
-    indexSub: "Chaque fonctionnalité de <strong>WebSocket Værktøj</strong> dispose de sa propre page avec explication technique, analyse honnête des risques et toutes les raisons pour lesquelles l'implémentation est sûre même en environnement sensible.",
-    coreHeading: "Fonctions cœur (v1.0 – v2.0)",
-    coreSub: "Outils essentiels pour la surveillance fail-closed, l'arbre JSON, la simulation, le blocage temps réel et le multilingue local.",
-    advHeading: "Fonctions développeur avancées (v2.1 – v2.9)",
+    indexSub: "Chaque fonctionnalité de <strong>WebSocket Værktøj</strong> — des 11 fonctions d'origine d'avant v2.0.0 à l'architecture sécurité v2.0.0 et aux 9 outils avancés — dispose de sa propre page avec explication technique, analyse honnête des risques et toutes nos garanties de sécurité.",
+    pre2Heading: "Fonctions d'origine (avant v2.0.0 · v1.0.0)",
+    pre2Sub: "Les 11 fonctionnalités fondatrices d'avant v2.0.0, chacune sur sa propre page : surveillance temps réel, arbre JSON, filtrage regex, groupement JSON, favoris illimités, simulateur flottant, connexion manuelle, blocage, événements système, Protobuf sans schéma et 4 langues.",
+    v20Heading: "Architecture Sécurité (v2.0.0)",
+    v20Sub: "Liste blanche fail-closed désactivée par défaut, MessageChannel privé et isolation par onglet pour postes sensibles.",
+    advHeading: "Fonctions développeur avancées (v2.1.0 – v2.9.0)",
     advSub: "Outils de débogage avancés accompagnés de preuves de sécurité et de tests de régression automatisés.",
   },
 };
@@ -224,26 +239,28 @@ function renderCard(feat, lang) {
 }
 
 function renderFeaturesIndex() {
+  const count = ALL_FEATURES.length;
   const metaObj = {
     da: {
       title: "Funktioner & Sikkerhed — WebSocket Værktøj",
-      description: "Udforsk alle 15 funktioner i WebSocket Værktøj med komplet sikkerhedsanalyse på dansk, engelsk, tysk og fransk.",
+      description: `Udforsk alle ${count} funktioner i WebSocket Værktøj — inkl. alle 11 funktioner fra før v2.0.0 — med komplet sikkerhedsanalyse på dansk, engelsk, tysk og fransk.`,
     },
     en: {
       title: "Features & Security — WebSocket Værktøj",
-      description: "Explore all 15 features in WebSocket Værktøj with complete security risk & safety proofs in Danish, English, German, and French.",
+      description: `Explore all ${count} features in WebSocket Værktøj — including all 11 pre-v2.0.0 functions — with complete security risk & safety proofs in Danish, English, German, and French.`,
     },
     de: {
       title: "Funktionen & Sicherheit — WebSocket Værktøj",
-      description: "Entdecken Sie alle 15 Funktionen von WebSocket Værktøj mit vollständigen Sicherheitsnachweisen auf Dänisch, Englisch, Deutsch und Französisch.",
+      description: `Entdecken Sie alle ${count} Funktionen von WebSocket Værktøj — inkl. aller 11 Funktionen vor v2.0.0 — mit vollständigen Sicherheitsnachweisen auf DA, EN, DE und FR.`,
     },
     fr: {
       title: "Fonctionnalités & Sécurité — WebSocket Værktøj",
-      description: "Découvrez les 15 fonctionnalités de WebSocket Værktøj avec preuves de sécurité complètes en danois, anglais, allemand et français.",
+      description: `Découvrez les ${count} fonctionnalités de WebSocket Værktøj — dont les 11 fonctions d'avant v2.0.0 — avec preuves de sécurité complètes en DA, EN, DE et FR.`,
     },
   };
 
-  const coreList = ALL_FEATURES.filter((f) => f.group === "core");
+  const pre2List = ALL_FEATURES.filter((f) => f.group === "pre2");
+  const v20List = ALL_FEATURES.filter((f) => f.group === "v20");
   const advList = ALL_FEATURES.filter((f) => f.group === "advanced");
 
   const blocks = LANGS.map((lang) => {
@@ -259,10 +276,18 @@ function renderFeaturesIndex() {
       </section>
 
       <section style="margin-bottom: 48px;">
-        <h2 style="font-size: 22px; margin-bottom: 6px;">${ui.coreHeading}</h2>
-        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">${ui.coreSub}</p>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">${ui.pre2Heading}</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">${ui.pre2Sub}</p>
         <div class="feat-grid">
-${coreList.map((f) => renderCard(f, lang)).join("\n")}
+${pre2List.map((f) => renderCard(f, lang)).join("\n")}
+        </div>
+      </section>
+
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">${ui.v20Heading}</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">${ui.v20Sub}</p>
+        <div class="feat-grid">
+${v20List.map((f) => renderCard(f, lang)).join("\n")}
         </div>
       </section>
 
@@ -306,7 +331,15 @@ ${renderFooter()}
 `;
 }
 
-// Generate features.html and all 15 dedicated feature pages
+// Clean out stale feature pages not in ALL_FEATURES
+const validFiles = new Set(ALL_FEATURES.map((f) => `${f.slug}.html`));
+for (const entry of fs.readdirSync(featuresDir)) {
+  if (entry.endsWith(".html") && !validFiles.has(entry)) {
+    fs.unlinkSync(path.join(featuresDir, entry));
+  }
+}
+
+// Generate features.html and all dedicated feature pages
 fs.writeFileSync(path.join(websiteDir, "features.html"), renderFeaturesIndex(), "utf8");
 for (const feat of ALL_FEATURES) {
   fs.writeFileSync(path.join(featuresDir, `${feat.slug}.html`), renderFeaturePage(feat), "utf8");

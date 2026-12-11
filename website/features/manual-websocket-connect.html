@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manuelle WebSocket-forbindelser &amp; Renset Historik — WebSocket Værktøj</title>
+  <meta name="description" content="Opret testforbindelser direkte fra DevTools med streng ws:// og wss:// validering og lokal historik over de 3 seneste værter — renset for tokens og adgangskoder." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Før v2.0.0 · Funktion #07 · Manuel forbindelse · Renset URL-historik</span>
+        </div>
+        <h1>Manuelle WebSocket-forbindelser & Renset Historik</h1>
+        <p class="sec-hero-sub">Forbind direkte til enhver <code>ws://</code> eller <code>wss://</code> testserver fra DevTools uden at skrive klientkode, komplet med hurtig genforbindelse fra din rensede 3-post-historik.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Direkte ws:// & wss:// testforbindelse</h3>
+            <p><code>ManualConnectModal.jsx</code> validerer protokollen (kun <code>ws:</code>/<code>wss:</code>), opretter forbindelsen gennem den aktive sidekontekst og viser den straks i forbindelseslisten.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Kompakt & renset 3-post-historik</h3>
+            <p><code>wsHistoryService.js</code> gemmer maksimalt 3 nylige forbindelser (<code>maxRecords = 3</code>) med brugstæller og 1-klik sletning — og fjerner følsomme parametre før lagring.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Lækage af tokens i URL-historik:</strong> Hvis en manuel URL som <code>wss://api.eksempel.dk/ws?token=abc&amp;api_key=xyz</code> eller <code>wss://user:pass@host</code> blev gemt uændret i <code>localStorage</code>, ville hemmeligheder ende på disken.</li>
+          <li><strong>Forfalsket <code>create-manual-websocket</code> fra websider:</strong> En fremmed iframe må ikke kunne tvinge udvidelsen til at åbne vilkårlige sockets (SSRF / port-scanning).</li>
+          <li><strong>Ugyldige URL-skemaer:</strong> Skemaer som <code>javascript:</code> eller <code>file://</code> må aldrig accepteres.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Både URL-lagring og forbindelsesoprettelse er hærdet i <code>src/utils/wsHistoryService.js</code>, <code>ManualConnectModal.jsx</code> og <code>background.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Automatisk fjernelse af tokens &amp; adgangskoder</h3>
+            <p><code>sanitizeUrlForStorage()</code> sletter <code>user:pass@</code> og 20+ følsomme query-parametre (<code>token</code>, <code>access_token</code>, <code>api_key</code>, <code>jwt</code>, <code>secret</code>, <code>password</code>, <code>sid</code> m.fl.) før lagring.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Kun via privat <code>MessageChannel</code> &amp; blokeret for content scripts</h3>
+            <p><code>create-manual-websocket</code> ligger i <code>background.js</code>'s <code>privilegedTypes</code> og leveres kun over den 128-bit autentificerede <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Streng <code>ws:</code> / <code>wss:</code> protokolvalidering</h3>
+            <p><code>isValidWsUrl()</code> parser URL'en med native <code>new URL()</code> og afviser alt andet end <code>ws:</code> og <code>wss:</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Maksimalt 3 poster &amp; 1-klik sletning</h3>
+            <p>Historikken er hårdt begrænset til 3 poster (kun lokalt i browseren, nul cloud-sync) og kan ryddes øjeblikkeligt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Pre-v2.0.0 · Feature #07 · Manual Connect · Sanitized URL History</span>
+        </div>
+        <h1>Manual WebSocket Connections & Sanitized History</h1>
+        <p class="sec-hero-sub">Connect directly to any <code>ws://</code> or <code>wss://</code> endpoint straight from DevTools without writing client code, backed by a compact 3-item history stripped of secrets.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Direct ws:// & wss:// Test Connections</h3>
+            <p><code>ManualConnectModal.jsx</code> validates the URL protocol (strictly <code>ws:</code>/<code>wss:</code>), opens the connection inside the active tab context, and displays it immediately in the inspector.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Compact 3-Record Sanitized History</h3>
+            <p><code>wsHistoryService.js</code> remembers at most 3 recent hosts (<code>maxRecords = 3</code>) with usage count and 1-click deletion, stripping credentials before writing to storage.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Credential Leakage in URL History:</strong> Persisting manual URLs such as <code>wss://host/ws?token=abc</code> or <code>wss://user:pass@host</code> verbatim to <code>localStorage</code> could leave secrets on disk.</li>
+          <li><strong>Spoofed <code>create-manual-websocket</code> from Web Pages:</strong> A malicious iframe must never be able to open arbitrary sockets for local port probing.</li>
+          <li><strong>Unsafe URL Schemes:</strong> Non-WebSocket schemes (<code>javascript:</code>, <code>file:</code>) must be strictly rejected.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>URL sanitization and socket creation are locked down across <code>wsHistoryService.js</code>, <code>ManualConnectModal.jsx</code>, and <code>background.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Automatic Token &amp; Password Stripping</h3>
+            <p><code>sanitizeUrlForStorage()</code> strips <code>user:pass@</code> and 20+ sensitive query keys (<code>token</code>, <code>access_token</code>, <code>api_key</code>, <code>jwt</code>, <code>secret</code>, <code>password</code>, <code>sid</code>, etc.) before saving.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Private <code>MessageChannel</code> &amp; Content-Script Rejection</h3>
+            <p><code>create-manual-websocket</code> is in <code>privilegedTypes</code> in <code>background.js</code> and travels exclusively over the 128-bit authenticated <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strict <code>ws:</code> / <code>wss:</code> Validation</h3>
+            <p><code>isValidWsUrl()</code> parses with native <code>new URL()</code> and rejects every non-WebSocket protocol.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Hard 3-Item Cap &amp; Local-Only Storage</h3>
+            <p>Never exceeds 3 local entries, supports instant deletion, and performs zero cloud sync.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Vor v2.0.0 · Funktion #07 · Manuelle Verbindung · Bereinigte Historie</span>
+        </div>
+        <h1>Manuelle WebSocket-Verbindungen & Bereinigte Historie</h1>
+        <p class="sec-hero-sub">Verbinden Sie sich direkt aus DevTools mit jedem <code>ws://</code>- oder <code>wss://</code>-Endpunkt — mit strikter Protokollprüfung und automatisch bereinigter 3-Einträge-Historie.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Direkte ws://- & wss://-Testverbindungen</h3>
+            <p><code>ManualConnectModal.jsx</code> prüft das Protokoll (nur <code>ws:</code>/<code>wss:</code>) und öffnet die Verbindung direkt im aktiven Tab-Kontext.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Kompakte 3-Einträge-Historie</h3>
+            <p><code>wsHistoryService.js</code> speichert maximal 3 Hosts (<code>maxRecords = 3</code>) mit 1-Klick-Löschung und entfernt zuvor alle sensiblen Parameter.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Token-Leck in der URL-Historie:</strong> Unbereinigte URLs mit <code>?token=...</code> oder <code>user:pass@</code> im <code>localStorage</code> könnten Zugangsdaten offenlegen.</li>
+          <li><strong>Gefälschte Verbindungsbefehle:</strong> Fremde Iframes dürfen niemals <code>create-manual-websocket</code> auslösen.</li>
+          <li><strong>Unsichere URL-Schemata:</strong> Schemata wie <code>javascript:</code> oder <code>file:</code> müssen abgewiesen werden.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>URL-Bereinigung und Verbindungsaufbau sind in <code>wsHistoryService.js</code> und <code>background.js</code> abgesichert:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Automatische Entfernung von Tokens &amp; Passwörtern</h3>
+            <p><code>sanitizeUrlForStorage()</code> entfernt <code>user:pass@</code> und sensible Query-Parameter (<code>token</code>, <code>api_key</code>, <code>jwt</code>, <code>secret</code>, <code>password</code> usw.) vor dem Speichern.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Privater <code>MessageChannel</code> &amp; Content-Script-Sperre</h3>
+            <p><code>create-manual-websocket</code> ist für Content Scripts gesperrt und läuft nur über den token-geschützten <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strikte <code>ws:</code>/<code>wss:</code>-Prüfung</h3>
+            <p><code>isValidWsUrl()</code> erlaubt ausschließlich gültige WebSocket-URLs.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Maximal 3 Einträge &amp; kein Cloud-Sync</h3>
+            <p>Harte Obergrenze von 3 lokalen Einträgen, jederzeit sofort löschbar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Avant v2.0.0 · Fonction #07 · Connexion manuelle · Historique nettoyé</span>
+        </div>
+        <h1>Connexions WebSocket Manuelles & Historique Nettoyé</h1>
+        <p class="sec-hero-sub">Connectez-vous directement à tout serveur <code>ws://</code> ou <code>wss://</code> depuis DevTools sans écrire de code client, avec un historique local de 3 entrées nettoyé de tout secret.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Connexion directe ws:// & wss://</h3>
+            <p><code>ManualConnectModal.jsx</code> valide le protocole (uniquement <code>ws:</code>/<code>wss:</code>) et ouvre le socket dans l'onglet actif.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Historique compact à 3 entrées</h3>
+            <p><code>wsHistoryService.js</code> conserve au maximum 3 hôtes récents (<code>maxRecords = 3</code>) avec suppression en 1 clic après nettoyage des paramètres sensibles.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Fuite de jetons dans l'historique :</strong> Enregistrer <code>?token=...</code> ou <code>user:pass@</code> tel quel dans <code>localStorage</code> laisserait des secrets sur le disque.</li>
+          <li><strong>Commandes falsifiées par une page :</strong> Une iframe ne doit jamais pouvoir déclencher <code>create-manual-websocket</code>.</li>
+          <li><strong>Schémas URL dangereux :</strong> Les schémas autres que WebSocket doivent être rejetés.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Le nettoyage d'URL et l'ouverture de sockets sont durcis dans <code>wsHistoryService.js</code> et <code>background.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Suppression automatique des identifiants et jetons</h3>
+            <p><code>sanitizeUrlForStorage()</code> efface <code>user:pass@</code> et plus de 20 paramètres sensibles (<code>token</code>, <code>api_key</code>, <code>jwt</code>, <code>secret</code>, <code>password</code>, etc.) avant écriture.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. <code>MessageChannel</code> privé &amp; refus des Content Scripts</h3>
+            <p><code>create-manual-websocket</code> est dans <code>privilegedTypes</code> et transite uniquement par le <code>MessagePort</code> authentifié.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Validation stricte <code>ws:</code> / <code>wss:</code></h3>
+            <p><code>isValidWsUrl()</code> rejette tout autre protocole via <code>new URL()</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Plafond à 3 entrées &amp; stockage local pur</h3>
+            <p>Limité à 3 entrées locales, effaçables en 1 clic, zéro synchronisation cloud.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Manuelle WebSocket-forbindelser & Renset Historik — WebSocket Værktøj",
+            "description": "Opret testforbindelser direkte fra DevTools med streng ws:// og wss:// validering og lokal historik over de 3 seneste værter — renset for tokens og adgangskoder."
+      },
+      "en": {
+            "title": "Manual WebSocket Connections & Sanitized History — WebSocket Værktøj",
+            "description": "Open test sockets directly from DevTools with strict ws:// and wss:// validation and a 3-item recent history automatically stripped of credentials and tokens."
+      },
+      "de": {
+            "title": "Manuelle WebSocket-Verbindungen & Bereinigte Historie — WebSocket Værktøj",
+            "description": "Öffnen Sie Test-Sockets direkt aus DevTools mit strikter ws://- & wss://-Prüfung und 3-Einträge-Historie ohne Zugangsdaten oder Tokens."
+      },
+      "fr": {
+            "title": "Connexions WebSocket Manuelles & Historique Nettoyé — WebSocket Værktøj",
+            "description": "Ouvrez des sockets de test depuis DevTools avec validation stricte ws:// / wss:// et historique limité à 3 hôtes automatiquement purgé des jetons et mots de passe."
+      }
+},
+    });
+  </script>
+</body>
+</html>

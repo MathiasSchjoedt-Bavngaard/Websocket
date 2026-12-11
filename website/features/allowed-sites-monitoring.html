@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tilladte Sider &amp; Fail-Closed Overvågning — WebSocket Værktøj</title>
+  <title>Tilladte Sider &amp; Fail-Closed Sikkerhedshærdning — WebSocket Værktøj</title>
   <meta name="description" content="Slået FRA som standard på alle websider. Injicerer udelukkende WebSocket-proxyen på domæner og porte, du selv tilføjer i popup-listen." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
@@ -38,9 +38,9 @@
         <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Kernefunktion #4 · Fail-Closed · Eksplicit Allowlist</span>
+          <span>v2.0.0 Sikkerhedsarkitektur · Fail-Closed · Eksplicit Allowlist</span>
         </div>
-        <h1>Tilladte Sider & Fail-Closed Overvågning</h1>
+        <h1>Tilladte Sider & Fail-Closed Sikkerhedshærdning</h1>
         <p class="sec-hero-sub">Fuld overvågning fra <code>document_start</code> (inkl. iframes) — men <strong>kun</strong> når du aktivt har slået udvidelsen TIL og tilføjet sidens domæne til <strong>Tilladte sider</strong>.</p>
       </section>
 
@@ -52,8 +52,8 @@
             <p>Tilføj den aktive fane med ét klik i popup'en eller indtast specifikke værter (<code>localhost:3000</code>, <code>api.eksempel.dk</code>, <code>*.dev.intern</code>).</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Circuit breaker & øjeblikkelig RAM-sletning</h3>
-            <p>Indbygget circuit breaker stopper overvågning ved >800 msg/s for at beskytte browseren, og lukkede faner slettes øjeblikkeligt fra RAM via <code>chrome.tabs.onRemoved</code>.</p>
+            <h3>Privat MessageChannel & øjeblikkelig RAM-sletning</h3>
+            <p>Al kommunikation mellem side og udvidelse kører over en token-autentificeret <code>MessagePort</code>, og lukkede faner slettes øjeblikkeligt fra RAM via <code>chrome.tabs.onRemoved</code>.</p>
           </div>
         </div>
       </section>
@@ -95,9 +95,9 @@
         <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Core Feature #4 · Fail-Closed · Explicit Allowlist</span>
+          <span>v2.0.0 Security Architecture · Fail-Closed · Explicit Allowlist</span>
         </div>
-        <h1>Allowed Sites & Fail-Closed Monitoring</h1>
+        <h1>Allowed Sites & Fail-Closed Security Hardening</h1>
         <p class="sec-hero-sub">Captures WebSockets from <code>document_start</code> (including iframes) — but <strong>only</strong> when explicitly toggled ON and the page host matches your <strong>Allowed Sites</strong> list.</p>
       </section>
 
@@ -109,8 +109,8 @@
             <p>Allow or remove the current tab in one click from the popup, or add exact hosts/ports/wildcards (<code>localhost:3000</code>, <code>api.example.com</code>, <code>*.dev.internal</code>).</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Circuit Breaker & Immediate RAM Purge</h3>
-            <p>Built-in circuit breaker pauses capture above 800 msg/s to protect page responsiveness, and closing any tab immediately wipes its events from RAM via <code>chrome.tabs.onRemoved</code>.</p>
+            <h3>Private MessageChannel & Instant RAM Purge</h3>
+            <p>Page-to-extension transport uses a token-authenticated <code>MessagePort</code>, and closing any tab immediately wipes its events from RAM via <code>chrome.tabs.onRemoved</code>.</p>
           </div>
         </div>
       </section>
@@ -152,9 +152,9 @@
         <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Kernfunktion #4 · Fail-Closed · Explizite Allowlist</span>
+          <span>v2.0.0 Sicherheitsarchitektur · Fail-Closed · Explizite Allowlist</span>
         </div>
-        <h1>Erlaubte Seiten & Fail-Closed-Überwachung</h1>
+        <h1>Erlaubte Seiten & Fail-Closed-Sicherheitshärtung</h1>
         <p class="sec-hero-sub">Erfasst WebSockets ab <code>document_start</code> (inkl. Iframes) — jedoch <strong>nur</strong>, wenn die Erweiterung aktiv eingeschaltet ist und der Host in <strong>Erlaubte Seiten</strong> steht.</p>
       </section>
 
@@ -166,8 +166,8 @@
             <p>Erlauben oder entfernen Sie den aktuellen Tab mit einem Klick im Popup oder fügen Sie Muster wie <code>localhost:3000</code> oder <code>*.dev.intern</code> hinzu.</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Circuit Breaker & sofortige RAM-Löschung</h3>
-            <p>Der integrierte Circuit Breaker stoppt bei >800 Msg/s, und <code>chrome.tabs.onRemoved</code> löscht geschlossene Tabs sofort aus dem Arbeitsspeicher.</p>
+            <h3>Privater MessageChannel & sofortige RAM-Löschung</h3>
+            <p>Der Transport läuft über einen token-geschützten <code>MessagePort</code>, und <code>chrome.tabs.onRemoved</code> löscht geschlossene Tabs sofort aus dem Arbeitsspeicher.</p>
           </div>
         </div>
       </section>
@@ -209,9 +209,9 @@
         <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Fonction cœur #4 · Fail-Closed · Liste blanche explicite</span>
+          <span>Architecture Sécurité v2.0.0 · Fail-Closed · Liste blanche explicite</span>
         </div>
-        <h1>Sites Autorisés & Surveillance Fail-Closed</h1>
+        <h1>Sites Autorisés & Durcissement Fail-Closed</h1>
         <p class="sec-hero-sub">Capture les WebSockets dès <code>document_start</code> (iframes incluses) — mais <strong>uniquement</strong> lorsque l'extension est activée et que l'hôte figure dans vos <strong>Sites autorisés</strong>.</p>
       </section>
 
@@ -223,8 +223,8 @@
             <p>Autorisez ou retirez l'onglet actif en un clic depuis la popup, ou ajoutez des hôtes précis (<code>localhost:3000</code>, <code>*.dev.interne</code>).</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Disjoncteur & purge RAM immédiate</h3>
-            <p>Un disjoncteur coupe la capture au-delà de 800 msg/s et <code>chrome.tabs.onRemoved</code> efface immédiatement les données des onglets fermés.</p>
+            <h3>MessageChannel privé & purge RAM immédiate</h3>
+            <p>Le transport repose sur un <code>MessagePort</code> authentifié et <code>chrome.tabs.onRemoved</code> efface immédiatement les données des onglets fermés.</p>
           </div>
         </div>
       </section>
@@ -279,19 +279,19 @@
     window.SiteI18n.init({
       meta: {
       "da": {
-            "title": "Tilladte Sider & Fail-Closed Overvågning — WebSocket Værktøj",
+            "title": "Tilladte Sider & Fail-Closed Sikkerhedshærdning — WebSocket Værktøj",
             "description": "Slået FRA som standard på alle websider. Injicerer udelukkende WebSocket-proxyen på domæner og porte, du selv tilføjer i popup-listen."
       },
       "en": {
-            "title": "Allowed Sites & Fail-Closed Monitoring — WebSocket Værktøj",
+            "title": "Allowed Sites & Fail-Closed Security Hardening — WebSocket Værktøj",
             "description": "OFF by default on every website. Injects the WebSocket proxy exclusively on hosts, ports, or wildcards you explicitly add to Allowed Sites."
       },
       "de": {
-            "title": "Erlaubte Seiten & Fail-Closed-Überwachung — WebSocket Værktøj",
+            "title": "Erlaubte Seiten & Fail-Closed-Sicherheitshärtung — WebSocket Værktøj",
             "description": "Standardmäßig auf allen Websites AUS. Injiziert den WebSocket-Proxy ausschließlich auf explizit freigegebenen Hosts, Ports oder Wildcards."
       },
       "fr": {
-            "title": "Sites Autorisés & Surveillance Fail-Closed — WebSocket Værktøj",
+            "title": "Sites Autorisés & Durcissement Fail-Closed — WebSocket Værktøj",
             "description": "DÉSACTIVÉ par défaut sur tous les sites. N'injecte le proxy WebSocket que sur les hôtes, ports ou sous-domaines explicitement autorisés."
       }
 },

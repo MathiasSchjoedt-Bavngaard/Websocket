@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Beskedfiltrering, Regex-søgning &amp; Split-layout — WebSocket Værktøj</title>
+  <meta name="description" content="Filtrér på retning (Indgående/Udgående), søg med fritekst eller /regex/flags, inverter resultater, sortér tidsstempler og skift mellem lodret/vandret split." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Før v2.0.0 · Funktion #03 · Regex & Invertering · Skrivebeskyttet</span>
+        </div>
+        <h1>Live Beskedfiltrering, Regex-søgning & Split-layout</h1>
+        <p class="sec-hero-sub">Find præcis den WebSocket-ramme du leder efter i støjende strømme med retningsfilter, tekst- og <code>/regex/flags</code>-søgning, inverteret match, sortering og justerbare split-paneler.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Retning, Tekst, Regex & Invertering</h3>
+            <p><code>filterUtils.js</code> understøtter øjeblikkelig filtrering på <code>all / outgoing / incoming</code>, case-insensitiv tekstsøgning, ægte <code>/mønster/flag</code>-regex, invertering (skjul match) og O(n)-deduplikering.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Tidsstempelsortering & Lodret/Vandret Layout</h3>
+            <p>Sortér beskeder stigende eller faldende, og skift mellem lodret og vandret split med <code>react-resizable-panels</code> — kun dit layout-valg gemmes lokalt (<code>websocket-message-layout</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Ugyldigt regex-mønster der crasher UI:</strong> Hvis en bruger taster et ukomplet regex (f.eks. <code>/[abc/</code>), kunne en ubeskyttet <code>new RegExp()</code> få hele panelet til at kaste en fejl.</li>
+          <li><strong>XSS ved visning af søgeord eller matchede rammer:</strong> Ufiltreret HTML-fremhævning kunne eksekvere script-tags fra beskedindhold.</li>
+          <li><strong> utilsigtet ændring af trafik:</strong> En fejl i filtrering må aldrig ændre eller blokere sidens rigtige WebSocket-beskeder.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p><code>src/utils/filterUtils.js</code> og <code>MessageDetails.jsx</code> kører rent skrivebeskyttet i DevTools-panelet:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Fejlsikker <code>parseRegexFromFilter()</code></h3>
+            <p>Alle regex-udtryk parses i en <code>try/catch</code>-blok og falder automatisk og sikkert tilbage til ren tekstsøgning ved ugyldig syntaks.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 100% skrivebeskyttet &amp; nul side-påvirkning</h3>
+            <p>Filtrering ændrer kun visningen i DevTools-RAM og sender aldrig kommandoer til websiden eller serveren.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. O(n)-deduplikering &amp; XSS-sikker React-visning</h3>
+            <p>Beskeder filtreres uden DOM-injektion (nul <code>innerHTML</code>) og deduplikeres effektivt med <code>Set</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Kun UI-præference i <code>localStorage</code></h3>
+            <p>Kun strengen <code>"vertical"</code> eller <code>"horizontal"</code> gemmes — aldrig søgeord eller beskedindhold.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Pre-v2.0.0 · Feature #03 · Regex & Invert · Read-Only</span>
+        </div>
+        <h1>Live Message Filtering, Regex Search & Split Layouts</h1>
+        <p class="sec-hero-sub">Cut through noisy WebSocket streams instantly with direction filters, plain-text and <code>/regex/flags</code> search, match inversion, asc/desc timestamp sorting, and resizable split layouts.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Direction, Text, Regex & Invert Filter</h3>
+            <p><code>filterUtils.js</code> supports instant <code>all / outgoing / incoming</code> filtering, case-insensitive substring matching, native <code>/pattern/flags</code> regex, match inversion, and O(n) deduplication.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Timestamp Sorting & Resizable Split Views</h3>
+            <p>Flip between newest-first and oldest-first sorting and switch vertical or horizontal split views via <code>react-resizable-panels</code> (only the layout preference persists locally).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Malformed Regex Crashing DevTools:</strong> Typing an incomplete regex like <code>/[abc/</code> into an unguarded <code>new RegExp()</code> could throw and break rendering.</li>
+          <li><strong>XSS in Search Highlighting:</strong> Rendering matched message excerpts with raw HTML strings could execute payloads from server frames.</li>
+          <li><strong>Side Effects on Live Traffic:</strong> Filtering logic must never drop or mutate real WebSocket traffic on the page.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p><code>src/utils/filterUtils.js</code> and <code>MessageDetails.jsx</code> operate strictly read-only inside DevTools:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Crash-Safe <code>parseRegexFromFilter()</code></h3>
+            <p>Regex compilation is wrapped in <code>try/catch</code> and gracefully falls back to plain substring matching on invalid patterns.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 100% Read-Only UI Projection</h3>
+            <p>Filtering runs purely on DevTools React state and never injects scripts, mutates frames, or contacts external services.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. O(n) Deduplication &amp; Escaped React Rendering</h3>
+            <p>Uses a linear <code>Set</code> pass and escaped React text nodes with zero <code>dangerouslySetInnerHTML</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Zero Sensitive Persistence</h3>
+            <p>Only the layout mode (<code>"vertical"</code> or <code>"horizontal"</code>) is stored in <code>localStorage</code> — never filter queries or message payloads.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Vor v2.0.0 · Funktion #03 · Regex & Invertierung · Nur-Lesen</span>
+        </div>
+        <h1>Live-Nachrichtenfilter, Regex-Suche & Split-Layout</h1>
+        <p class="sec-hero-sub">Finden Sie relevante Frames in Sekunden durch Richtungsfilter, Text- und <code>/regex/flags</code>-Suche, Treffer-Invertierung, Sortierung und flexible Split-Ansichten.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Richtung, Text, Regex & Invertierung</h3>
+            <p><code>filterUtils.js</code> kombiniert Richtungsfilter, Groß-/Kleinschreibungs-unabhängige Suche, echtes <code>/muster/flags</code>-Regex, Invertierung und O(n)-Deduplizierung.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Sortierung & Anpassbares Split-Layout</h3>
+            <p>Wechseln Sie zwischen auf-/absteigender Zeitstempel-Sortierung sowie vertikalem und horizontalem Split per <code>react-resizable-panels</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Absturz durch ungültiges Regex:</strong> Unvollständige Ausdrücke wie <code>/[abc/</code> könnten ein ungeschütztes <code>new RegExp()</code> zum Absturz bringen.</li>
+          <li><strong>XSS bei Treffer-Hervorhebung:</strong> Unsicheres HTML-Rendering von Suchtreffern könnte Skript-Tags ausführen.</li>
+          <li><strong>Eingriff in Live-Traffic:</strong> Filterlogik darf echte WebSocket-Frames niemals verändern oder verwerfen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p><code>src/utils/filterUtils.js</code> und <code>MessageDetails.jsx</code> arbeiten rein lesend im DevTools-Speicher:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Abgesichertes <code>parseRegexFromFilter()</code></h3>
+            <p>Fehlerhafte Regex-Muster werden per <code>try/catch</code> abgefangen und fallen nahtlos auf Textsuche zurück.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 100% Nur-Lesen ohne Seiten-Eingriff</h3>
+            <p>Wirkt ausschließlich auf die lokale DevTools-Ansicht — null Einfluss auf aktive Sockets.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. O(n)-Deduplizierung &amp; sicheres React-Rendering</h3>
+            <p>Nutzt ein lineares <code>Set</code> und strikt maskierte React-Textknoten ohne <code>innerHTML</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Keine sensiblen Daten im Speicher</h3>
+            <p>Nur <code>"vertical"</code>/<code>"horizontal"</code> wird gespeichert — niemals Suchbegriffe oder Payloads.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Avant v2.0.0 · Fonction #03 · Regex & Inversion · Lecture seule</span>
+        </div>
+        <h1>Filtrage en Direct, Recherche Regex & Disposition Divisée</h1>
+        <p class="sec-hero-sub">Isolez instantanément les trames utiles dans les flux denses grâce aux filtres de direction, la recherche texte et <code>/regex/flags</code>, l'inversion, le tri et les panneaux redimensionnables.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Direction, Texte, Regex & Inversion</h3>
+            <p><code>filterUtils.js</code> gère le filtrage <code>all / outgoing / incoming</code>, la recherche insensible à la casse, les expressions <code>/motif/flags</code>, l'inversion et la déduplication O(n).</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Tri chronologique & Panneaux redimensionnables</h3>
+            <p>Inversez l'ordre chronologique et basculez entre affichage vertical et horizontal avec <code>react-resizable-panels</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Crash sur regex invalide :</strong> Une expression incomplète comme <code>/[abc/</code> dans un <code>new RegExp()</code> non protégé ferait planter l'interface.</li>
+          <li><strong>XSS lors de l'affichage :</strong> Un rendu HTML brut des résultats pourrait exécuter du code issu d'un message.</li>
+          <li><strong>Impact sur le trafic réel :</strong> Le filtrage ne doit jamais altérer les trames échangées par la page.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p><code>src/utils/filterUtils.js</code> et <code>MessageDetails.jsx</code> fonctionnent strictement en lecture seule dans DevTools :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. <code>parseRegexFromFilter()</code> tolérant aux erreurs</h3>
+            <p>Compilé dans un bloc <code>try/catch</code> avec repli automatique sur la recherche textuelle.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 100% lecture seule</h3>
+            <p>N'agit que sur l'état React de DevTools — zéro modification de la page ou du socket.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Déduplication O(n) &amp; rendu React échappé</h3>
+            <p>Passe linéaire par <code>Set</code> et nœuds texte React sans <code>dangerouslySetInnerHTML</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Aucune donnée sensible persistée</h3>
+            <p>Seule la préférence <code>"vertical"</code> ou <code>"horizontal"</code> est sauvegardée localement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Live Beskedfiltrering, Regex-søgning & Split-layout — WebSocket Værktøj",
+            "description": "Filtrér på retning (Indgående/Udgående), søg med fritekst eller /regex/flags, inverter resultater, sortér tidsstempler og skift mellem lodret/vandret split."
+      },
+      "en": {
+            "title": "Live Message Filtering, Regex Search & Split Layouts — WebSocket Værktøj",
+            "description": "Filter by direction (Incoming/Outgoing), search with plain text or /regex/flags, invert matches, toggle timestamp order, and switch vertical/horizontal split panes."
+      },
+      "de": {
+            "title": "Live-Nachrichtenfilter, Regex-Suche & Split-Layout — WebSocket Værktøj",
+            "description": "Filtern nach Richtung (Ein-/Ausgehend), Suche per Text oder /regex/flags, Invertierung, Zeitstempel-Sortierung und vertikales/horizontales Split-Layout."
+      },
+      "fr": {
+            "title": "Filtrage en Direct, Recherche Regex & Disposition Divisée — WebSocket Værktøj",
+            "description": "Filtrez par direction (Entrant/Sortant), recherchez en texte ou /regex/flags, inversez les résultats, triez par horodatage et choisissez un split vertical ou horizontal."
+      }
+},
+    });
+  </script>
+</body>
+</html>

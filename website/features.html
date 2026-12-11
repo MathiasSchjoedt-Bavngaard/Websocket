@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Funktioner &amp; Sikkerhed — WebSocket Værktøj</title>
-  <meta name="description" content="Udforsk alle 15 funktioner i WebSocket Værktøj med komplet sikkerhedsanalyse på dansk, engelsk, tysk og fransk." />
+  <meta name="description" content="Udforsk alle 21 funktioner i WebSocket Værktøj — inkl. alle 11 funktioner fra før v2.0.0 — med komplet sikkerhedsanalyse på dansk, engelsk, tysk og fransk." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -37,42 +37,97 @@
       <section class="sec-hero">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Alle 15 sikkerhedsgodkendte funktioner · 100% lokal · DA / EN / DE / FR</span>
+          <span>Alle 21 sikkerhedsgodkendte funktioner · 100% lokal · DA / EN / DE / FR</span>
         </div>
         <h1>Funktioner & Sikkerhedsdokumentation</h1>
-        <p class="sec-hero-sub">Hver eneste funktion i <strong>WebSocket Værktøj</strong> har sin egen side med fuld teknisk forklaring, gennemsigtig risikovurdering og alle grundene til, at funktionen er helt sikker i både udviklings- og høj-sikkerhedsmiljøer.</p>
+        <p class="sec-hero-sub">Hver eneste funktion i <strong>WebSocket Værktøj</strong> — fra de 11 oprindelige funktioner før v2.0.0 til v2.0.0-sikkerhedsarkitekturen og de 9 avancerede udviklerværktøjer — har sin egen side med fuld teknisk forklaring, gennemsigtig risikovurdering og alle grundene til, at funktionen er helt sikker.</p>
       </section>
 
       <section style="margin-bottom: 48px;">
-        <h2 style="font-size: 22px; margin-bottom: 6px;">Kernefunktioner (v1.0 – v2.0)</h2>
-        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Grundlæggende værktøjer til overvågning, JSON-inspektion, simulering, trafikblokering og fail-closed tilladte sider.</p>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Oprindelige funktioner (før v2.0.0 · v1.0.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Alle 11 grundfunktioner fra før v2.0.0 med hver sin side: realtidsovervågning, JSON-træ, regex-filtrering, JSON-gruppering, favoritter, flydende simulator, manuelle forbindelser, blokering, systemhændelser, skemaløs Protobuf og 4 sprog.</p>
         <div class="feat-grid">
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #1</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #01</span>
+                <span class="feat-safe-pill">✓ Fane-isoleret · RAM-begrænset</span>
+              </div>
+              <h3 style="margin-top: 12px;">Realtidsovervågning & Forbindelsesoversigt</h3>
+              <p style="margin-top: 8px;">Opfanger WebSocket-forbindelser fra document_start (inkl. iframes) med aktiv/inaktiv liste, trafikindikator, ignorer-knap og circuit breaker.</p>
+            </div>
+            <a class="feat-card-link" href="/features/realtime-monitoring-connections">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #02</span>
                 <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
               </div>
-              <h3 style="margin-top: 12px;">Interaktivt JSON-objekttræ</h3>
-              <p style="margin-top: 8px;">Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO.</p>
+              <h3 style="margin-top: 12px;">Interaktivt JSON-objekttræ & CodeMirror-visning</h3>
+              <p style="margin-top: 8px;">Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO samt rå CodeMirror-visning.</p>
             </div>
             <a class="feat-card-link" href="/features/json-object-tree">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #2</span>
-                <span class="feat-safe-pill">✓ Renset historik & privat kanal</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #03</span>
+                <span class="feat-safe-pill">✓ 100% skrivebeskyttet DevTools</span>
               </div>
-              <h3 style="margin-top: 12px;">Gem, redigér & gensend (Favoritter & Simulator)</h3>
-              <p style="margin-top: 8px;">Gem enhver besked som favorit med ét klik, redigér felterne i editoren, simulér indgående/udgående beskeder og opret manuelle WebSocket-forbindelser.</p>
+              <h3 style="margin-top: 12px;">Live Beskedfiltrering, Regex-søgning & Split-layout</h3>
+              <p style="margin-top: 8px;">Filtrér på retning (Indgående/Udgående), søg med fritekst eller /regex/flags, inverter resultater, sortér tidsstempler og skift mellem lodret/vandret split.</p>
             </div>
-            <a class="feat-card-link" href="/features/save-edit-resend">Læs funktion & sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/message-filtering-search">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #3</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #04</span>
+                <span class="feat-safe-pill">✓ WeakMap-cache & nul eval</span>
+              </div>
+              <h3 style="margin-top: 12px;">Gruppering & Sortering på JSON-felter</h3>
+              <p style="margin-top: 8px;">Gruppér sammenhørende WebSocket-beskeder efter et valgfrit JSON-felt (f.eks. requestID), filtrér på feltværdi, vælg visningsfelt og fold grupper sammen.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-message-grouping">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #05</span>
+                <span class="feat-safe-pill">✓ Brugerstyret & nul cloud-sync</span>
+              </div>
+              <h3 style="margin-top: 12px;">Ubegrænsede Favoritter & 1-Klik Genafspilning</h3>
+              <p style="margin-top: 8px;">Stjernemarkér enhver besked direkte fra listen, søg i favoritter, omdøb og redigér indholdet inline, og genafspil udgående eller simuleret indgående med ét klik.</p>
+            </div>
+            <a class="feat-card-link" href="/features/favorites-quick-replay">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #06</span>
+                <span class="feat-safe-pill">✓ Privat MessageChannel · Kun DevTools</span>
+              </div>
+              <h3 style="margin-top: 12px;">Flydende Beskedsimulator (Klient ↔ Server)</h3>
+              <p style="margin-top: 8px;">Træk-og-tilpas flydende vindue med CodeMirror JSON-editor til at sende live udgående beskeder eller injicere lokale Server → Klient-beskeder.</p>
+            </div>
+            <a class="feat-card-link" href="/features/floating-message-simulator">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #07</span>
+                <span class="feat-safe-pill">✓ Automatisk token-rensning</span>
+              </div>
+              <h3 style="margin-top: 12px;">Manuelle WebSocket-forbindelser & Renset Historik</h3>
+              <p style="margin-top: 8px;">Opret testforbindelser direkte fra DevTools med streng ws:// og wss:// validering og lokal historik over de 3 seneste værter — renset for tokens og adgangskoder.</p>
+            </div>
+            <a class="feat-card-link" href="/features/manual-websocket-connect">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #08</span>
                 <span class="feat-safe-pill">✓ Fane-isoleret & auto-nulstillet</span>
               </div>
               <h3 style="margin-top: 12px;">Trafikstyring & Blokering i Realtid</h3>
@@ -83,29 +138,29 @@
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v2.0.0 · Core #4</span>
-                <span class="feat-safe-pill">✓ Fail-Closed · FRA som standard</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #09</span>
+                <span class="feat-safe-pill">✓ Privat kanal & 5s failsafe</span>
               </div>
-              <h3 style="margin-top: 12px;">Tilladte Sider & Fail-Closed Overvågning</h3>
-              <p style="margin-top: 8px;">Slået FRA som standard på alle websider. Injicerer udelukkende WebSocket-proxyen på domæner og porte, du selv tilføjer i popup-listen.</p>
+              <h3 style="margin-top: 12px;">Simulering af Systemhændelser (Lukkekoder & Fejl)</h3>
+              <p style="margin-top: 8px;">Simulér klient- og serverinitierede lukninger med RFC 6455-koder (1000–4999) og tilpasset årsag samt fejlhændelser (ECONNREFUSED, ETIMEDOUT m.fl.) uden at genstarte backend.</p>
             </div>
-            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Læs funktion & sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/system-events-simulation">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #5</span>
-                <span class="feat-safe-pill">✓ Tids- & dybdebegrænset</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #10</span>
+                <span class="feat-safe-pill">✓ 4-dobbelt DoS-budget (20 ms)</span>
               </div>
-              <h3 style="margin-top: 12px;">Systemhændelser, Gruppering & Skemaløs Protobuf</h3>
-              <p style="margin-top: 8px;">Simulér klient-/serverlukninger (kode 1000–4999) og fejl, gruppér beskeder på JSON-felter, og dekodér binære Protobuf-beskeder uden skema.</p>
+              <h3 style="margin-top: 12px;">Skemaløs Binær Protobuf-dekodning</h3>
+              <p style="margin-top: 8px;">Genkender og afkoder automatisk binære Protobuf-beskeder (ArrayBuffer / Uint8Array / Base64 / Hex) uden .proto-filer — med 4-dobbelt DoS-budget og hex-fallback.</p>
             </div>
-            <a class="feat-card-link" href="/features/system-events-protobuf">Læs funktion & sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/schemaless-protobuf-decoding">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #6</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #11</span>
                 <span class="feat-safe-pill">✓ 100% lokalt bundlet</span>
               </div>
               <h3 style="margin-top: 12px;">Dansk, Engelsk, Tysk & Fransk (Lokal i18n)</h3>
@@ -116,8 +171,26 @@
         </div>
       </section>
 
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Sikkerhedsarkitektur (v2.0.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Fail-closed tilladte sider, privat MessageChannel og fane-isolation designet til høj-sikkerhedsmiljøer.</p>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.0.0 · Security v2.0</span>
+                <span class="feat-safe-pill">✓ Fail-Closed · FRA som standard</span>
+              </div>
+              <h3 style="margin-top: 12px;">Tilladte Sider & Fail-Closed Sikkerhedshærdning</h3>
+              <p style="margin-top: 8px;">Slået FRA som standard på alle websider. Injicerer udelukkende WebSocket-proxyen på domæner og porte, du selv tilføjer i popup-listen.</p>
+            </div>
+            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+        </div>
+      </section>
+
       <section>
-        <h2 style="font-size: 22px; margin-bottom: 6px;">Avancerede udviklerfunktioner (v2.1 – v2.9)</h2>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Avancerede udviklerfunktioner (v2.1.0 – v2.9.0)</h2>
         <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Specialiserede fejlfindingsværktøjer med individuelle sikkerhedsbeviser og automatiserede regressionstests.</p>
         <div class="feat-grid">
           <article class="feat-card">
@@ -227,42 +300,97 @@
       <section class="sec-hero">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>All 15 Security-Audited Features · 100% Local · DA / EN / DE / FR</span>
+          <span>All 21 Security-Audited Features · 100% Local · DA / EN / DE / FR</span>
         </div>
         <h1>Features & Security Documentation</h1>
-        <p class="sec-hero-sub">Every single feature in <strong>WebSocket Værktøj</strong> has its own dedicated page with a technical walkthrough, honest risk analysis, and every reason why the implementation is safe for both everyday development and high-security environments.</p>
+        <p class="sec-hero-sub">Every single feature in <strong>WebSocket Værktøj</strong> — from all 11 original pre-v2.0.0 functions to the v2.0.0 security architecture and the 9 advanced developer tools — has its own dedicated page with a technical walkthrough, honest risk analysis, and every reason why it is safe.</p>
       </section>
 
       <section style="margin-bottom: 48px;">
-        <h2 style="font-size: 22px; margin-bottom: 6px;">Core Functions (v1.0 – v2.0)</h2>
-        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Essential tools for fail-closed monitoring, JSON object trees, simulation, real-time traffic blocking, and local multi-language support.</p>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Original Functions (Before v2.0.0 · v1.0.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">All 11 foundational pre-2.0.0 capabilities, each with its own page: live monitoring, JSON object tree, regex filtering, JSON grouping, unlimited favorites, floating simulator, manual connect, traffic blocking, system events, schemaless Protobuf, and 4-language i18n.</p>
         <div class="feat-grid">
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #1</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #01</span>
+                <span class="feat-safe-pill">✓ Tab-Isolated · RAM-Capped</span>
+              </div>
+              <h3 style="margin-top: 12px;">Real-Time Monitoring & Connection Inspector</h3>
+              <p style="margin-top: 8px;">Captures WebSocket connections from document_start (including iframes) with active/closed lists, high-traffic indicators, per-socket ignore, and circuit breaker.</p>
+            </div>
+            <a class="feat-card-link" href="/features/realtime-monitoring-connections">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #02</span>
                 <span class="feat-safe-pill">✓ 100% DevTools-Only</span>
               </div>
-              <h3 style="margin-top: 12px;">Interactive JSON Object Tree</h3>
-              <p style="margin-top: 8px;">View WebSocket messages as collapsible JSON objects — with automatic parsing of nested stringified JSON, SignalR, and Socket.IO frames.</p>
+              <h3 style="margin-top: 12px;">Interactive JSON Object Tree & CodeMirror Viewer</h3>
+              <p style="margin-top: 8px;">View WebSocket messages as collapsible JSON objects — with automatic unwrapping of nested stringified JSON, SignalR, Socket.IO, and raw CodeMirror view.</p>
             </div>
             <a class="feat-card-link" href="/features/json-object-tree">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #2</span>
-                <span class="feat-safe-pill">✓ Sanitized History & Private Port</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #03</span>
+                <span class="feat-safe-pill">✓ 100% Read-Only DevTools</span>
               </div>
-              <h3 style="margin-top: 12px;">Save, Edit & Resend (Favorites & Simulator)</h3>
-              <p style="margin-top: 8px;">Star any message in one click, edit payloads in CodeMirror, simulate incoming/outgoing frames, and open manual WebSocket connections.</p>
+              <h3 style="margin-top: 12px;">Live Message Filtering, Regex Search & Split Layouts</h3>
+              <p style="margin-top: 8px;">Filter by direction (Incoming/Outgoing), search with plain text or /regex/flags, invert matches, toggle timestamp order, and switch vertical/horizontal split panes.</p>
             </div>
-            <a class="feat-card-link" href="/features/save-edit-resend">Read feature & safety proof →</a>
+            <a class="feat-card-link" href="/features/message-filtering-search">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #3</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #04</span>
+                <span class="feat-safe-pill">✓ WeakMap Cache & Zero eval</span>
+              </div>
+              <h3 style="margin-top: 12px;">JSON Field Message Grouping & Sorting</h3>
+              <p style="margin-top: 8px;">Group related WebSocket messages by any JSON field path (e.g. requestID), filter by value, pick a custom display field, and collapse groups cleanly.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-message-grouping">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #05</span>
+                <span class="feat-safe-pill">✓ Explicit Opt-In · Zero Cloud Sync</span>
+              </div>
+              <h3 style="margin-top: 12px;">Unlimited Favorites & One-Click Replay</h3>
+              <p style="margin-top: 8px;">Star any message right from the list, search your saved library, rename and edit payloads inline, and replay outgoing or simulated incoming frames in one click.</p>
+            </div>
+            <a class="feat-card-link" href="/features/favorites-quick-replay">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #06</span>
+                <span class="feat-safe-pill">✓ Private MessageChannel · DevTools Only</span>
+              </div>
+              <h3 style="margin-top: 12px;">Floating Message Simulator (Client ↔ Server)</h3>
+              <p style="margin-top: 8px;">Draggable, resizable floating CodeMirror JSON editor to send real outgoing frames or inject local simulated Server → Client messages without touching the backend.</p>
+            </div>
+            <a class="feat-card-link" href="/features/floating-message-simulator">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #07</span>
+                <span class="feat-safe-pill">✓ Auto Credential Stripping</span>
+              </div>
+              <h3 style="margin-top: 12px;">Manual WebSocket Connections & Sanitized History</h3>
+              <p style="margin-top: 8px;">Open test sockets directly from DevTools with strict ws:// and wss:// validation and a 3-item recent history automatically stripped of credentials and tokens.</p>
+            </div>
+            <a class="feat-card-link" href="/features/manual-websocket-connect">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #08</span>
                 <span class="feat-safe-pill">✓ Tab-Scoped & Auto-Reset</span>
               </div>
               <h3 style="margin-top: 12px;">Real-Time Traffic Control & Blocking</h3>
@@ -273,29 +401,29 @@
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v2.0.0 · Core #4</span>
-                <span class="feat-safe-pill">✓ Fail-Closed · OFF by Default</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #09</span>
+                <span class="feat-safe-pill">✓ Private Port & 5s Failsafe</span>
               </div>
-              <h3 style="margin-top: 12px;">Allowed Sites & Fail-Closed Monitoring</h3>
-              <p style="margin-top: 8px;">OFF by default on every website. Injects the WebSocket proxy exclusively on hosts, ports, or wildcards you explicitly add to Allowed Sites.</p>
+              <h3 style="margin-top: 12px;">System Events Simulation (Close Codes & Errors)</h3>
+              <p style="margin-top: 8px;">Simulate client/server closes with RFC 6455 codes (1000–4999) and custom reasons, plus error events (ECONNREFUSED, ETIMEDOUT, etc.) without restarting your backend.</p>
             </div>
-            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Read feature & safety proof →</a>
+            <a class="feat-card-link" href="/features/system-events-simulation">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #5</span>
-                <span class="feat-safe-pill">✓ Time- & Depth-Bounded</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #10</span>
+                <span class="feat-safe-pill">✓ 4-Layer DoS Budget (20 ms)</span>
               </div>
-              <h3 style="margin-top: 12px;">System Events, Grouping & Schema-less Protobuf</h3>
-              <p style="margin-top: 8px;">Simulate client/server closes (codes 1000–4999) and errors, group messages by JSON fields, and decode binary Protobuf frames without schemas.</p>
+              <h3 style="margin-top: 12px;">Schemaless Binary Protobuf Decoding</h3>
+              <p style="margin-top: 8px;">Automatically detects and decodes binary Protocol Buffers frames (ArrayBuffer / Uint8Array / Base64 / Hex) without .proto files — guarded by a 4-layer DoS budget.</p>
             </div>
-            <a class="feat-card-link" href="/features/system-events-protobuf">Read feature & safety proof →</a>
+            <a class="feat-card-link" href="/features/schemaless-protobuf-decoding">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #6</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #11</span>
                 <span class="feat-safe-pill">✓ 100% Locally Bundled</span>
               </div>
               <h3 style="margin-top: 12px;">Danish, English, German & French (Local i18n)</h3>
@@ -306,8 +434,26 @@
         </div>
       </section>
 
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Security Architecture (v2.0.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Default-OFF fail-closed site allowlist, private MessageChannel transport, and per-tab isolation built for high-security workstations.</p>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.0.0 · Security v2.0</span>
+                <span class="feat-safe-pill">✓ Fail-Closed · OFF by Default</span>
+              </div>
+              <h3 style="margin-top: 12px;">Allowed Sites & Fail-Closed Security Hardening</h3>
+              <p style="margin-top: 8px;">OFF by default on every website. Injects the WebSocket proxy exclusively on hosts, ports, or wildcards you explicitly add to Allowed Sites.</p>
+            </div>
+            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Read feature & safety proof →</a>
+          </article>
+        </div>
+      </section>
+
       <section>
-        <h2 style="font-size: 22px; margin-bottom: 6px;">Advanced Developer Functions (v2.1 – v2.9)</h2>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Advanced Developer Functions (v2.1.0 – v2.9.0)</h2>
         <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Specialized debugging capabilities with dedicated threat models, safety proofs, and automated regression tests.</p>
         <div class="feat-grid">
           <article class="feat-card">
@@ -417,42 +563,97 @@
       <section class="sec-hero">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Alle 15 sicherheitsgeprüften Funktionen · 100% lokal · DA / EN / DE / FR</span>
+          <span>Alle 21 sicherheitsgeprüften Funktionen · 100% lokal · DA / EN / DE / FR</span>
         </div>
         <h1>Funktionen & Sicherheitsdokumentation</h1>
-        <p class="sec-hero-sub">Jede einzelne Funktion von <strong>WebSocket Værktøj</strong> verfügt über eine eigene Seite mit technischer Erklärung, ehrlicher Risikoanalyse und allen Gründen, warum sie sowohl im Alltag als auch in Hochsicherheitsumgebungen sicher ist.</p>
+        <p class="sec-hero-sub">Jede einzelne Funktion von <strong>WebSocket Værktøj</strong> — von allen 11 ursprünglichen Funktionen vor v2.0.0 über die v2.0.0-Sicherheitsarchitektur bis zu den 9 erweiterten Entwicklerwerkzeugen — hat eine eigene Seite mit technischer Erklärung, ehrlicher Risikoanalyse und allen Sicherheitsgarantien.</p>
       </section>
 
       <section style="margin-bottom: 48px;">
-        <h2 style="font-size: 22px; margin-bottom: 6px;">Kernfunktionen (v1.0 – v2.0)</h2>
-        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Grundlegende Werkzeuge für Fail-Closed-Überwachung, JSON-Objektbäume, Simulation, Live-Blockierung und lokale Mehrsprachigkeit.</p>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Ursprüngliche Funktionen (vor v2.0.0 · v1.0.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Alle 11 Basisfunktionen vor v2.0.0 auf jeweils einer eigenen Seite: Echtzeit-Überwachung, JSON-Baum, Regex-Filter, JSON-Gruppierung, Favoriten, schwebender Simulator, manuelle Verbindung, Blockierung, Systemereignisse, schemaloses Protobuf und Mehrsprachigkeit.</p>
         <div class="feat-grid">
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #1</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #01</span>
+                <span class="feat-safe-pill">✓ Tab-isoliert · RAM-begrenzt</span>
+              </div>
+              <h3 style="margin-top: 12px;">Echtzeit-Überwachung & Verbindungsliste</h3>
+              <p style="margin-top: 8px;">Erfasst WebSockets ab document_start (inkl. Iframes) mit Aktiv/Geschlossen-Liste, Traffic-Warnungen, Ignorieren-Schalter und Circuit Breaker.</p>
+            </div>
+            <a class="feat-card-link" href="/features/realtime-monitoring-connections">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #02</span>
                 <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
               </div>
-              <h3 style="margin-top: 12px;">Interaktiver JSON-Objektbaum</h3>
-              <p style="margin-top: 8px;">Zeigt WebSocket-Nachrichten als aufklappbare JSON-Objekte — inkl. automatischem Parsen verschachtelter JSON-Strings, SignalR und Socket.IO.</p>
+              <h3 style="margin-top: 12px;">Interaktiver JSON-Objektbaum & CodeMirror-Ansicht</h3>
+              <p style="margin-top: 8px;">Zeigt WebSocket-Nachrichten als aufklappbare JSON-Objekte — inkl. automatischem Parsen verschachtelter JSON-Strings, SignalR, Socket.IO und CodeMirror.</p>
             </div>
             <a class="feat-card-link" href="/features/json-object-tree">Funktion & Sicherheitsnachweis lesen →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #2</span>
-                <span class="feat-safe-pill">✓ Bereinigte Historie & Privater Kanal</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #03</span>
+                <span class="feat-safe-pill">✓ 100% schreibgeschützt</span>
               </div>
-              <h3 style="margin-top: 12px;">Speichern, Bearbeiten & Neu senden (Favoriten & Simulator)</h3>
-              <p style="margin-top: 8px;">Nachrichten mit einem Klick als Favorit speichern, im CodeMirror-Editor bearbeiten, eingehend/ausgehend simulieren und manuelle WebSockets öffnen.</p>
+              <h3 style="margin-top: 12px;">Live-Nachrichtenfilter, Regex-Suche & Split-Layout</h3>
+              <p style="margin-top: 8px;">Filtern nach Richtung (Ein-/Ausgehend), Suche per Text oder /regex/flags, Invertierung, Zeitstempel-Sortierung und vertikales/horizontales Split-Layout.</p>
             </div>
-            <a class="feat-card-link" href="/features/save-edit-resend">Funktion & Sicherheitsnachweis lesen →</a>
+            <a class="feat-card-link" href="/features/message-filtering-search">Funktion & Sicherheitsnachweis lesen →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #3</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #04</span>
+                <span class="feat-safe-pill">✓ WeakMap-Cache & Kein eval</span>
+              </div>
+              <h3 style="margin-top: 12px;">JSON-Feld-Gruppierung & Sortierung</h3>
+              <p style="margin-top: 8px;">Gruppieren Sie WebSocket-Nachrichten nach beliebigen JSON-Feldern (z. B. requestID), filtern Sie nach Werten, wählen Sie Anzeigefelder und klappen Sie Gruppen ein.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-message-grouping">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #05</span>
+                <span class="feat-safe-pill">✓ Explizites Opt-In · Kein Cloud-Sync</span>
+              </div>
+              <h3 style="margin-top: 12px;">Unbegrenzte Favoriten & 1-Klick-Wiedergabe</h3>
+              <p style="margin-top: 8px;">Markieren Sie jede Nachricht als Favorit, durchsuchen und bearbeiten Sie Payloads inline und senden Sie sie mit einem Klick erneut.</p>
+            </div>
+            <a class="feat-card-link" href="/features/favorites-quick-replay">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #06</span>
+                <span class="feat-safe-pill">✓ Privater MessageChannel · Nur DevTools</span>
+              </div>
+              <h3 style="margin-top: 12px;">Schwebender Nachrichten-Simulator (Client ↔ Server)</h3>
+              <p style="margin-top: 8px;">Verschiebbares, skalierbares CodeMirror-Fenster zum Senden echter ausgehender Frames oder zur lokalen Server → Client-Simulation.</p>
+            </div>
+            <a class="feat-card-link" href="/features/floating-message-simulator">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #07</span>
+                <span class="feat-safe-pill">✓ Automatische Token-Bereinigung</span>
+              </div>
+              <h3 style="margin-top: 12px;">Manuelle WebSocket-Verbindungen & Bereinigte Historie</h3>
+              <p style="margin-top: 8px;">Öffnen Sie Test-Sockets direkt aus DevTools mit strikter ws://- & wss://-Prüfung und 3-Einträge-Historie ohne Zugangsdaten oder Tokens.</p>
+            </div>
+            <a class="feat-card-link" href="/features/manual-websocket-connect">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #08</span>
                 <span class="feat-safe-pill">✓ Tab-isoliert & Auto-Reset</span>
               </div>
               <h3 style="margin-top: 12px;">Echtzeit-Traffic-Steuerung & Blockierung</h3>
@@ -463,29 +664,29 @@
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v2.0.0 · Core #4</span>
-                <span class="feat-safe-pill">✓ Fail-Closed · Standard AUS</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #09</span>
+                <span class="feat-safe-pill">✓ Privater Kanal & 5s-Failsafe</span>
               </div>
-              <h3 style="margin-top: 12px;">Erlaubte Seiten & Fail-Closed-Überwachung</h3>
-              <p style="margin-top: 8px;">Standardmäßig auf allen Websites AUS. Injiziert den WebSocket-Proxy ausschließlich auf explizit freigegebenen Hosts, Ports oder Wildcards.</p>
+              <h3 style="margin-top: 12px;">Systemereignis-Simulation (Schließcodes & Fehler)</h3>
+              <p style="margin-top: 8px;">Simulieren Sie Client-/Server-Schließungen mit RFC-6455-Codes (1000–4999) und Fehlerereignisse (ECONNREFUSED, ETIMEDOUT usw.) ohne Backend-Neustart.</p>
             </div>
-            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Funktion & Sicherheitsnachweis lesen →</a>
+            <a class="feat-card-link" href="/features/system-events-simulation">Funktion & Sicherheitsnachweis lesen →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #5</span>
-                <span class="feat-safe-pill">✓ Zeit- & Tiefenbegrenzt</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #10</span>
+                <span class="feat-safe-pill">✓ 4-fach DoS-Budget (20 ms)</span>
               </div>
-              <h3 style="margin-top: 12px;">Systemereignisse, Gruppierung & Schemaloses Protobuf</h3>
-              <p style="margin-top: 8px;">Simulieren Sie Client-/Server-Schließungen (1000–4999) und Fehler, gruppieren Sie nach JSON-Feldern und dekodieren Sie binäres Protobuf ohne Schema.</p>
+              <h3 style="margin-top: 12px;">Schemalose binäre Protobuf-Dekodierung</h3>
+              <p style="margin-top: 8px;">Erkennt und dekodiert binäre Protobuf-Frames (ArrayBuffer / Uint8Array / Base64 / Hex) ohne .proto-Dateien — abgesichert durch ein 4-faches DoS-Budget.</p>
             </div>
-            <a class="feat-card-link" href="/features/system-events-protobuf">Funktion & Sicherheitsnachweis lesen →</a>
+            <a class="feat-card-link" href="/features/schemaless-protobuf-decoding">Funktion & Sicherheitsnachweis lesen →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #6</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #11</span>
                 <span class="feat-safe-pill">✓ 100% lokal gebündelt</span>
               </div>
               <h3 style="margin-top: 12px;">Dänisch, Englisch, Deutsch & Französisch (Lokale i18n)</h3>
@@ -496,8 +697,26 @@
         </div>
       </section>
 
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Sicherheitsarchitektur (v2.0.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Standardmäßig deaktivierte Fail-Closed-Allowlist, privater MessageChannel und Tab-Isolation für Hochsicherheitsumgebungen.</p>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.0.0 · Security v2.0</span>
+                <span class="feat-safe-pill">✓ Fail-Closed · Standard AUS</span>
+              </div>
+              <h3 style="margin-top: 12px;">Erlaubte Seiten & Fail-Closed-Sicherheitshärtung</h3>
+              <p style="margin-top: 8px;">Standardmäßig auf allen Websites AUS. Injiziert den WebSocket-Proxy ausschließlich auf explizit freigegebenen Hosts, Ports oder Wildcards.</p>
+            </div>
+            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+        </div>
+      </section>
+
       <section>
-        <h2 style="font-size: 22px; margin-bottom: 6px;">Erweiterte Entwicklerfunktionen (v2.1 – v2.9)</h2>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Erweiterte Entwicklerfunktionen (v2.1.0 – v2.9.0)</h2>
         <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Spezialisierte Debugging-Funktionen mit eigenem Bedrohungsmodell, Sicherheitsnachweisen und automatisierten Tests.</p>
         <div class="feat-grid">
           <article class="feat-card">
@@ -607,42 +826,97 @@
       <section class="sec-hero">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Les 15 fonctionnalités auditées · 100% local · DA / EN / DE / FR</span>
+          <span>Les 21 fonctionnalités auditées · 100% local · DA / EN / DE / FR</span>
         </div>
         <h1>Fonctionnalités & Documentation de Sécurité</h1>
-        <p class="sec-hero-sub">Chaque fonctionnalité de <strong>WebSocket Værktøj</strong> dispose de sa propre page avec explication technique, analyse honnête des risques et toutes les raisons pour lesquelles l'implémentation est sûre même en environnement sensible.</p>
+        <p class="sec-hero-sub">Chaque fonctionnalité de <strong>WebSocket Værktøj</strong> — des 11 fonctions d'origine d'avant v2.0.0 à l'architecture sécurité v2.0.0 et aux 9 outils avancés — dispose de sa propre page avec explication technique, analyse honnête des risques et toutes nos garanties de sécurité.</p>
       </section>
 
       <section style="margin-bottom: 48px;">
-        <h2 style="font-size: 22px; margin-bottom: 6px;">Fonctions cœur (v1.0 – v2.0)</h2>
-        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Outils essentiels pour la surveillance fail-closed, l'arbre JSON, la simulation, le blocage temps réel et le multilingue local.</p>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Fonctions d'origine (avant v2.0.0 · v1.0.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Les 11 fonctionnalités fondatrices d'avant v2.0.0, chacune sur sa propre page : surveillance temps réel, arbre JSON, filtrage regex, groupement JSON, favoris illimités, simulateur flottant, connexion manuelle, blocage, événements système, Protobuf sans schéma et 4 langues.</p>
         <div class="feat-grid">
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #1</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #01</span>
+                <span class="feat-safe-pill">✓ Isolé par onglet · RAM plafonnée</span>
+              </div>
+              <h3 style="margin-top: 12px;">Surveillance Temps Réel & Inspecteur de Connexions</h3>
+              <p style="margin-top: 8px;">Capture les WebSockets dès document_start (iframes incluses) avec liste active/fermée, alertes de fort trafic, bouton Ignorer et disjoncteur.</p>
+            </div>
+            <a class="feat-card-link" href="/features/realtime-monitoring-connections">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #02</span>
                 <span class="feat-safe-pill">✓ 100% local DevTools</span>
               </div>
-              <h3 style="margin-top: 12px;">Arbre d'objets JSON interactif</h3>
-              <p style="margin-top: 8px;">Affiche les messages WebSocket comme des objets JSON pliables — avec décodage automatique du JSON imbriqué, SignalR et Socket.IO.</p>
+              <h3 style="margin-top: 12px;">Arbre d'objets JSON interactif & Vue CodeMirror</h3>
+              <p style="margin-top: 8px;">Affiche les messages WebSocket comme des objets JSON pliables — avec décodage automatique du JSON imbriqué, SignalR, Socket.IO et vue brute CodeMirror.</p>
             </div>
             <a class="feat-card-link" href="/features/json-object-tree">Lire la fonction & la preuve de sécurité →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #2</span>
-                <span class="feat-safe-pill">✓ Historique nettoyé & Port privé</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #03</span>
+                <span class="feat-safe-pill">✓ 100% lecture seule DevTools</span>
               </div>
-              <h3 style="margin-top: 12px;">Enregistrer, Modifier & Renvoyer (Favoris & Simulateur)</h3>
-              <p style="margin-top: 8px;">Enregistrez tout message en favori en 1 clic, modifiez le JSON dans CodeMirror, simulez des trames entrantes/sortantes et ouvrez des WebSockets manuels.</p>
+              <h3 style="margin-top: 12px;">Filtrage en Direct, Recherche Regex & Disposition Divisée</h3>
+              <p style="margin-top: 8px;">Filtrez par direction (Entrant/Sortant), recherchez en texte ou /regex/flags, inversez les résultats, triez par horodatage et choisissez un split vertical ou horizontal.</p>
             </div>
-            <a class="feat-card-link" href="/features/save-edit-resend">Lire la fonction & la preuve de sécurité →</a>
+            <a class="feat-card-link" href="/features/message-filtering-search">Lire la fonction & la preuve de sécurité →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #3</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #04</span>
+                <span class="feat-safe-pill">✓ Cache WeakMap & zéro eval</span>
+              </div>
+              <h3 style="margin-top: 12px;">Groupement & Tri par Champ JSON</h3>
+              <p style="margin-top: 8px;">Regroupez les messages WebSocket selon n'importe quel champ JSON (ex. requestID), filtrez par valeur, choisissez un libellé et pliez les groupes.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-message-grouping">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #05</span>
+                <span class="feat-safe-pill">✓ Opt-in explicite · Zéro cloud</span>
+              </div>
+              <h3 style="margin-top: 12px;">Favoris Illimités & Rejeu en 1 Clic</h3>
+              <p style="margin-top: 8px;">Ajoutez tout message aux favoris en 1 clic, recherchez, renommez et éditez en ligne puis rejouez en émission ou en réception simulée.</p>
+            </div>
+            <a class="feat-card-link" href="/features/favorites-quick-replay">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #06</span>
+                <span class="feat-safe-pill">✓ MessageChannel privé · DevTools uniquement</span>
+              </div>
+              <h3 style="margin-top: 12px;">Simulateur de Messages Flottant (Client ↔ Serveur)</h3>
+              <p style="margin-top: 8px;">Fenêtre flottante redimensionnable avec éditeur JSON CodeMirror pour envoyer de vraies trames sortantes ou simuler localement des messages Serveur → Client.</p>
+            </div>
+            <a class="feat-card-link" href="/features/floating-message-simulator">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #07</span>
+                <span class="feat-safe-pill">✓ Nettoyage auto des jetons</span>
+              </div>
+              <h3 style="margin-top: 12px;">Connexions WebSocket Manuelles & Historique Nettoyé</h3>
+              <p style="margin-top: 8px;">Ouvrez des sockets de test depuis DevTools avec validation stricte ws:// / wss:// et historique limité à 3 hôtes automatiquement purgé des jetons et mots de passe.</p>
+            </div>
+            <a class="feat-card-link" href="/features/manual-websocket-connect">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #08</span>
                 <span class="feat-safe-pill">✓ Isolé par onglet & Auto-reset</span>
               </div>
               <h3 style="margin-top: 12px;">Contrôle & Blocage du Trafic en Temps Réel</h3>
@@ -653,29 +927,29 @@
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v2.0.0 · Core #4</span>
-                <span class="feat-safe-pill">✓ Fail-Closed · DÉSACTIVÉ par défaut</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #09</span>
+                <span class="feat-safe-pill">✓ Port privé & délai 5 s</span>
               </div>
-              <h3 style="margin-top: 12px;">Sites Autorisés & Surveillance Fail-Closed</h3>
-              <p style="margin-top: 8px;">DÉSACTIVÉ par défaut sur tous les sites. N'injecte le proxy WebSocket que sur les hôtes, ports ou sous-domaines explicitement autorisés.</p>
+              <h3 style="margin-top: 12px;">Simulation d'Événements Système (Codes de Fermeture & Erreurs)</h3>
+              <p style="margin-top: 8px;">Simulez fermetures client/serveur avec codes RFC 6455 (1000–4999) et événements d'erreur (ECONNREFUSED, ETIMEDOUT, etc.) sans redémarrer le backend.</p>
             </div>
-            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Lire la fonction & la preuve de sécurité →</a>
+            <a class="feat-card-link" href="/features/system-events-simulation">Lire la fonction & la preuve de sécurité →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #5</span>
-                <span class="feat-safe-pill">✓ Borné en temps & profondeur</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #10</span>
+                <span class="feat-safe-pill">✓ Quadruple budget DoS (20 ms)</span>
               </div>
-              <h3 style="margin-top: 12px;">Événements Système, Groupement & Protobuf sans Schéma</h3>
-              <p style="margin-top: 8px;">Simulez des fermetures client/serveur (1000–4999) et erreurs, groupez par champ JSON et décodez le Protobuf binaire sans fichier .proto.</p>
+              <h3 style="margin-top: 12px;">Décodage Protobuf Binaire sans Schéma</h3>
+              <p style="margin-top: 8px;">Détecte et décode automatiquement les trames Protocol Buffers binaires (ArrayBuffer / Uint8Array / Base64 / Hex) sans fichier .proto — protégé par un quadruple budget DoS.</p>
             </div>
-            <a class="feat-card-link" href="/features/system-events-protobuf">Lire la fonction & la preuve de sécurité →</a>
+            <a class="feat-card-link" href="/features/schemaless-protobuf-decoding">Lire la fonction & la preuve de sécurité →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
-                <span class="feat-version-pill">v1.0.0 · Core #6</span>
+                <span class="feat-version-pill">v1.0.0 · Pre-2.0 #11</span>
                 <span class="feat-safe-pill">✓ 100% embarqué localement</span>
               </div>
               <h3 style="margin-top: 12px;">Danois, Anglais, Allemand & Français (i18n locale)</h3>
@@ -686,8 +960,26 @@
         </div>
       </section>
 
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Architecture Sécurité (v2.0.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Liste blanche fail-closed désactivée par défaut, MessageChannel privé et isolation par onglet pour postes sensibles.</p>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.0.0 · Security v2.0</span>
+                <span class="feat-safe-pill">✓ Fail-Closed · DÉSACTIVÉ par défaut</span>
+              </div>
+              <h3 style="margin-top: 12px;">Sites Autorisés & Durcissement Fail-Closed</h3>
+              <p style="margin-top: 8px;">DÉSACTIVÉ par défaut sur tous les sites. N'injecte le proxy WebSocket que sur les hôtes, ports ou sous-domaines explicitement autorisés.</p>
+            </div>
+            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+        </div>
+      </section>
+
       <section>
-        <h2 style="font-size: 22px; margin-bottom: 6px;">Fonctions développeur avancées (v2.1 – v2.9)</h2>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Fonctions développeur avancées (v2.1.0 – v2.9.0)</h2>
         <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Outils de débogage avancés accompagnés de preuves de sécurité et de tests de régression automatisés.</p>
         <div class="feat-grid">
           <article class="feat-card">
@@ -812,19 +1104,19 @@
       meta: {
       "da": {
             "title": "Funktioner & Sikkerhed — WebSocket Værktøj",
-            "description": "Udforsk alle 15 funktioner i WebSocket Værktøj med komplet sikkerhedsanalyse på dansk, engelsk, tysk og fransk."
+            "description": "Udforsk alle 21 funktioner i WebSocket Værktøj — inkl. alle 11 funktioner fra før v2.0.0 — med komplet sikkerhedsanalyse på dansk, engelsk, tysk og fransk."
       },
       "en": {
             "title": "Features & Security — WebSocket Værktøj",
-            "description": "Explore all 15 features in WebSocket Værktøj with complete security risk & safety proofs in Danish, English, German, and French."
+            "description": "Explore all 21 features in WebSocket Værktøj — including all 11 pre-v2.0.0 functions — with complete security risk & safety proofs in Danish, English, German, and French."
       },
       "de": {
             "title": "Funktionen & Sicherheit — WebSocket Værktøj",
-            "description": "Entdecken Sie alle 15 Funktionen von WebSocket Værktøj mit vollständigen Sicherheitsnachweisen auf Dänisch, Englisch, Deutsch und Französisch."
+            "description": "Entdecken Sie alle 21 Funktionen von WebSocket Værktøj — inkl. aller 11 Funktionen vor v2.0.0 — mit vollständigen Sicherheitsnachweisen auf DA, EN, DE und FR."
       },
       "fr": {
             "title": "Fonctionnalités & Sécurité — WebSocket Værktøj",
-            "description": "Découvrez les 15 fonctionnalités de WebSocket Værktøj avec preuves de sécurité complètes en danois, anglais, allemand et français."
+            "description": "Découvrez les 21 fonctionnalités de WebSocket Værktøj — dont les 11 fonctions d'avant v2.0.0 — avec preuves de sécurité complètes en DA, EN, DE et FR."
       }
 },
     });

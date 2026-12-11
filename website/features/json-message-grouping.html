@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gruppering &amp; Sortering på JSON-felter — WebSocket Værktøj</title>
+  <meta name="description" content="Gruppér sammenhørende WebSocket-beskeder efter et valgfrit JSON-felt (f.eks. requestID), filtrér på feltværdi, vælg visningsfelt og fold grupper sammen." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Før v2.0.0 · Funktion #04 · JSON-gruppering · 100% DevTools-lokal</span>
+        </div>
+        <h1>Gruppering & Sortering på JSON-felter</h1>
+        <p class="sec-hero-sub">Saml hele samtaler og RPC-forløb ved at gruppere beskeder på vilkårlige indlejrede JSON-stier (f.eks. <code>requestID</code> eller <code>meta.traceId</code>), med valgfri værdifiltrering og foldbare sektioner.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Fleksibel feltsti & automatisk nøglesøgning</h3>
+            <p><code>messageGrouping.js</code> finder værdier via både punktum-stier (<code>data.id</code>) og rekursiv case-insensitiv nøglesøgning på tværs af både JSON og dekodet Protobuf.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Brugerdefineret gruppenavn & sortering</h3>
+            <p>Vælg et visningsfelt som overskrift for hver gruppe, filtrér til en bestemt gruppeværdi, og sortér grupper efter første udgående besked eller seneste aktivitet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Prototype-forurening ved sti-opslag:</strong> Hvis en sti som <code>__proto__.polluted</code> eller <code>constructor</code> evalueres usikkert eller muterer objekter, kunne det skabe fejl.</li>
+          <li><strong>Hukommelseslækage ved caching af beskeder:</strong> En almindelig <code>Map</code>-cache over beskedobjekter kunne forhindre garbage collection når beskeder ryddes.</li>
+          <li><strong>XSS i gruppeoverskrifter:</strong> Visning af server-kontrollerede feltværdier som gruppeoverskrifter skal undgå HTML-injektion.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p><code>src/utils/messageGrouping.js</code> er rent funktionel, hukommelsessikker og skrivebeskyttet:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. <code>WeakMap</code>-cache (nul hukommelseslækage)</h3>
+            <p><code>createMessageGroupingCache()</code> bruger en <code>WeakMap</code>, så når beskeder fjernes fra listen, frigives cachen automatisk af garbage collectoren.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Kun skrivebeskyttet læsning &amp; ren <code>JSON.parse()</code></h3>
+            <p><code>getValueByPath()</code> og <code>findValuesByKey()</code> muterer aldrig objekter og bruger aldrig <code>eval()</code> eller <code>new Function()</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 100% XSS-sikre gruppeoverskrifter</h3>
+            <p>Gruppeværdier og visningsfelter normaliseres til tekststrenge og renderes kun som escapede React-tekstnoder.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% lokal &amp; flygtig</h3>
+            <p>Grupperingsindstillinger og grupper lever udelukkende i DevTools-panelets RAM uden netværks- eller diskskrivning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Pre-v2.0.0 · Feature #04 · JSON Grouping · 100% DevTools-Only</span>
+        </div>
+        <h1>JSON Field Message Grouping & Sorting</h1>
+        <p class="sec-hero-sub">Organize interleaved WebSocket traffic into collapsible threads by grouping on any JSON path (e.g. <code>requestID</code> or <code>meta.traceId</code>), with value filtering and custom group headers.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Dot-Path & Deep Key Extraction</h3>
+            <p><code>messageGrouping.js</code> extracts group keys via dot-paths (<code>data.id</code>) or case-insensitive recursive lookup across both JSON payloads and decoded Protobuf objects.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Custom Display Labels & Sort Modes</h3>
+            <p>Surface a secondary field in the group header, filter down to a specific group value, collapse individual groups, and sort by first outgoing message or latest activity.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Prototype Pollution on Path Lookup:</strong> Unsafe property writes or path evaluation could mutate prototypes or throw on crafted keys.</li>
+          <li><strong>Memory Retention in Parsing Caches:</strong> Caching parsed JSON in a strong <code>Map</code> could retain cleared message objects in DevTools RAM.</li>
+          <li><strong>XSS in Group Header Labels:</strong> Server-supplied field values rendered into group headers must never be parsed as HTML.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p><code>src/utils/messageGrouping.js</code> is pure, read-only, and memory-safe:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. <code>WeakMap</code> Parsing Cache (Zero Leaks)</h3>
+            <p><code>createMessageGroupingCache()</code> uses a <code>WeakMap</code>, so clearing messages lets JavaScript garbage-collect cached parse entries automatically.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Read-Only Traversal &amp; Native <code>JSON.parse()</code></h3>
+            <p><code>getValueByPath()</code> and <code>findValuesByKey()</code> never write to objects and never invoke <code>eval()</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Escaped React Group Headers (Zero XSS)</h3>
+            <p>Extracted group values are normalized to strings and rendered strictly as React text nodes.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% Local &amp; Ephemeral</h3>
+            <p>Runs exclusively inside DevTools RAM with zero disk persistence and zero external calls.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Vor v2.0.0 · Funktion #04 · JSON-Gruppierung · DevTools-lokal</span>
+        </div>
+        <h1>JSON-Feld-Gruppierung & Sortierung</h1>
+        <p class="sec-hero-sub">Bündeln Sie zusammengehörige Nachrichten anhand beliebiger JSON-Pfade (z. B. <code>requestID</code>), filtern Sie nach Gruppenwerten und sortieren Sie aufklappbare Abschnitte.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Punktpfad- & Tiefensuche</h3>
+            <p><code>messageGrouping.js</code> liest Gruppenschlüssel über Punktpfade (<code>data.id</code>) oder rekursive Schlüsselsuche in JSON und dekodiertem Protobuf.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Benutzerdefinierte Gruppenköpfe & Sortierung</h3>
+            <p>Wählen Sie ein Anzeigefeld als Gruppenüberschrift, filtern Sie nach einem konkreten Wert und sortieren Sie nach erster ausgehender Nachricht.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Prototype Pollution bei Pfad-Zugriffen:</strong> Unsichere Pfad-Auswertung könnte Objekte mutieren.</li>
+          <li><strong>Speicherlecks durch Caching:</strong> Ein starker <code>Map</code>-Cache könnte gelöschte Nachrichten im Speicher festhalten.</li>
+          <li><strong>XSS in Gruppenüberschriften:</strong> Vom Server stammende Feldwerte dürfen nie als HTML interpretiert werden.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p><code>src/utils/messageGrouping.js</code> arbeitet rein lesend und speichersicher:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. <code>WeakMap</code>-Cache ohne Speicherlecks</h3>
+            <p><code>createMessageGroupingCache()</code> nutzt eine <code>WeakMap</code>, sodass geleerte Nachrichten sofort vom Garbage Collector freigegeben werden.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Rein lesender Zugriff &amp; natives <code>JSON.parse()</code></h3>
+            <p>Kein Schreiben auf Objekte und keinerlei <code>eval()</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. XSS-sichere React-Gruppenköpfe</h3>
+            <p>Alle Feldwerte werden als sichere React-Textknoten gerendert.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% lokal im DevTools-RAM</h3>
+            <p>Keine Netzwerkzugriffe und keine Speicherung auf der Festplatte.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Avant v2.0.0 · Fonction #04 · Groupement JSON · Local DevTools</span>
+        </div>
+        <h1>Groupement & Tri par Champ JSON</h1>
+        <p class="sec-hero-sub">Rassemblez les échanges liés en sections pliables selon n'importe quel chemin JSON (ex. <code>requestID</code> ou <code>meta.traceId</code>), avec filtrage par valeur et tri dédié.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Extraction par chemin & recherche récursive</h3>
+            <p><code>messageGrouping.js</code> extrait les clés via chemin pointé (<code>data.id</code>) ou recherche récursive insensible à la casse sur JSON et Protobuf décodé.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>En-têtes personnalisés & modes de tri</h3>
+            <p>Affichez un champ secondaire en titre de groupe, filtrez sur une valeur précise et triez selon le premier message sortant.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Pollution de prototype :</strong> Une résolution de chemin non maîtrisée pourrait altérer des objets.</li>
+          <li><strong>Fuites mémoire dans le cache :</strong> Une <code>Map</code> classique retiendrait les messages supprimés en RAM.</li>
+          <li><strong>XSS dans les titres de groupe :</strong> Les valeurs issues du serveur ne doivent jamais être injectées en HTML brut.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p><code>src/utils/messageGrouping.js</code> est purement fonctionnel, en lecture seule et sûr en mémoire :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Cache <code>WeakMap</code> sans fuite mémoire</h3>
+            <p><code>createMessageGroupingCache()</code> libère automatiquement les entrées dès que les messages sont effacés.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Lecture seule &amp; <code>JSON.parse()</code> natif</h3>
+            <p>Aucune mutation d'objet et aucun appel à <code>eval()</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. En-têtes React échappés (zéro XSS)</h3>
+            <p>Les valeurs extraites sont normalisées en chaînes et rendues comme nœuds texte React.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% local &amp; éphémère</h3>
+            <p>Exécution exclusivement dans la RAM de DevTools sans écriture disque ni réseau.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Gruppering & Sortering på JSON-felter — WebSocket Værktøj",
+            "description": "Gruppér sammenhørende WebSocket-beskeder efter et valgfrit JSON-felt (f.eks. requestID), filtrér på feltværdi, vælg visningsfelt og fold grupper sammen."
+      },
+      "en": {
+            "title": "JSON Field Message Grouping & Sorting — WebSocket Værktøj",
+            "description": "Group related WebSocket messages by any JSON field path (e.g. requestID), filter by value, pick a custom display field, and collapse groups cleanly."
+      },
+      "de": {
+            "title": "JSON-Feld-Gruppierung & Sortierung — WebSocket Værktøj",
+            "description": "Gruppieren Sie WebSocket-Nachrichten nach beliebigen JSON-Feldern (z. B. requestID), filtern Sie nach Werten, wählen Sie Anzeigefelder und klappen Sie Gruppen ein."
+      },
+      "fr": {
+            "title": "Groupement & Tri par Champ JSON — WebSocket Værktøj",
+            "description": "Regroupez les messages WebSocket selon n'importe quel champ JSON (ex. requestID), filtrez par valeur, choisissez un libellé et pliez les groupes."
+      }
+},
+    });
+  </script>
+</body>
+</html>

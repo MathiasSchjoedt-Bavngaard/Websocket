@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ubegrænsede Favoritter &amp; 1-Klik Genafspilning — WebSocket Værktøj</title>
+  <meta name="description" content="Stjernemarkér enhver besked direkte fra listen, søg i favoritter, omdøb og redigér indholdet inline, og genafspil udgående eller simuleret indgående med ét klik." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Før v2.0.0 · Funktion #05 · Favoritbibliotek · 100% lokal lagring</span>
+        </div>
+        <h1>Ubegrænsede Favoritter & 1-Klik Genafspilning</h1>
+        <p class="sec-hero-sub">Byg dit eget lokale bibliotek over hyppigt brugte WebSocket-beskeder uden antalsgrænse — med 1-klik stjernemarkering, inline-redigering, søgning og øjeblikkelig afsendelse.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Stjernemarkér, Søg & Redigér inline</h3>
+            <p><code>FavoritesTab.jsx</code> og <code>favoritesService.js</code> lader dig gemme enhver besked fra beskedlisten, give den navn, søge i alle gemte payloads og redigere direkte med <em>Gem &amp; Send</em>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Send udgående, simulér indgående eller åbn i editor</h3>
+            <p>Hver favorit kan sendes direkte til serveren, injiceres lokalt som <code>Server → Klient</code> eller indlæses i den flydende CodeMirror-editor.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Lokal lagring af følsomme payloads:</strong> Gemte favoritter opbevares i browserens <code>localStorage</code> under nøglen <code>websocket-favorites</code>, så man bør undgå at stjernemarkere produktions-tokens.</li>
+          <li><strong>Forfalsket afsendelse fra websider:</strong> Hvis en webside kunne udløse afspilning af favoritter, kunne den sende uautoriserede beskeder.</li>
+          <li><strong>XSS ved visning af gemte navne/payloads:</strong> Favoritnavne og JSON-forhåndsvisninger skal renderes sikkert.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Favoritsystemet i <code>src/utils/favoritesService.js</code> og <code>FavoritesTab.jsx</code> er strengt isoleret til din egen lokale browser:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Kun eksplicit opt-in &amp; 1-klik sletning</h3>
+            <p>Intet gemmes automatisk — en besked lagres kun når du aktivt klikker på stjernen, og kan slettes enkeltvis eller samlet når som helst.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Nul cloud-synkronisering &amp; nul eksterne servere</h3>
+            <p>Favoritter forlader aldrig din lokale browserprofil og synkroniseres ikke til nogen ekstern tjeneste.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Afspilning kun over privat <code>MessageChannel</code></h3>
+            <p>Når du klikker Send/Modtag på en favorit, går kommandoen fra DevTools via <code>background.js</code> (blokeret for content scripts) til den token-beskyttede <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. XSS-sikker React-visning</h3>
+            <p>Alle favoritnavne, datoer og forhåndsvisninger renderes som escapede React-tekstnoder (nul <code>dangerouslySetInnerHTML</code>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Pre-v2.0.0 · Feature #05 · Favorites Library · 100% Local Storage</span>
+        </div>
+        <h1>Unlimited Favorites & One-Click Replay</h1>
+        <p class="sec-hero-sub">Build an unlimited local library of reusable WebSocket payloads with one-click starring from the message list, instant search, inline editing, Save & Send, and bidirectional replay.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>One-Click Star, Search & Inline Edit</h3>
+            <p><code>FavoritesTab.jsx</code> and <code>favoritesService.js</code> let you star captured messages, assign custom names, filter saved payloads, and edit inline with <em>Save &amp; Send</em>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Send Outgoing, Simulate Incoming, or Load to Editor</h3>
+            <p>Replay any favorite directly to the server, inject it locally as a <code>Server → Client</code> frame, or load it into the floating CodeMirror editor.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Local Persistence of Starred Payloads:</strong> Favorites persist in extension <code>localStorage</code> (<code>websocket-favorites</code>), so users should avoid starring production secrets.</li>
+          <li><strong>Unauthorized Replay from Web Pages:</strong> A web page must never be able to trigger replay of saved favorites.</li>
+          <li><strong>XSS in Saved Names or Previews:</strong> Rendering favorite names or payloads unsafely could inject HTML into DevTools.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Favorites in <code>src/utils/favoritesService.js</code> and <code>FavoritesTab.jsx</code> remain strictly local and user-controlled:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Explicit Opt-In Only &amp; Instant Deletion</h3>
+            <p>Nothing is auto-saved; payloads are persisted only when you click the star icon and can be deleted individually at any time.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Zero Cloud Sync or External Telemetry</h3>
+            <p>Favorites stay strictly inside your local browser profile — never uploaded or synced to any server.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Replay Strictly via Private <code>MessageChannel</code></h3>
+            <p>Send/Receive actions travel from DevTools through <code>background.js</code> (rejecting content scripts) over the 128-bit authenticated <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. XSS-Safe React Rendering</h3>
+            <p>Names, timestamps, and 150-char previews render strictly as escaped React text nodes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Vor v2.0.0 · Funktion #05 · Favoritenbibliothek · 100% lokal</span>
+        </div>
+        <h1>Unbegrenzte Favoriten & 1-Klick-Wiedergabe</h1>
+        <p class="sec-hero-sub">Erstellen Sie eine unbegrenzte lokale Bibliothek häufig genutzter WebSocket-Nachrichten mit 1-Klick-Stern, Suche, Inline-Bearbeitung und direktem Senden oder Simulieren.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>1-Klick-Favorit, Suche & Inline-Bearbeitung</h3>
+            <p><code>FavoritesTab.jsx</code> und <code>favoritesService.js</code> bieten Benennung, Suche, Inline-Bearbeitung sowie direktes <em>Speichern &amp; Senden</em>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Senden, Empfangen simulieren oder im Editor öffnen</h3>
+            <p>Jeder Favorit lässt sich direkt an den Server senden, als <code>Server → Client</code> simulieren oder in den CodeMirror-Editor laden.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Lokale Speicherung von Payloads:</strong> Favoriten liegen lokal im <code>localStorage</code> (<code>websocket-favorites</code>); Produktions-Tokens sollten nicht gespeichert werden.</li>
+          <li><strong>Unbefugte Wiedergabe durch Webseiten:</strong> Eine Seite darf gespeicherte Favoriten niemals auslösen können.</li>
+          <li><strong>XSS in Favoritennamen:</strong> Gespeicherte Namen und Vorschauen müssen sicher gerendert werden.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Das Favoritensystem in <code>favoritesService.js</code> und <code>FavoritesTab.jsx</code> bleibt vollständig lokal und abgesichert:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Nur explizites Opt-In &amp; sofortiges Löschen</h3>
+            <p>Nichts wird automatisch gespeichert — nur aktiv markierte Nachrichten werden lokal abgelegt.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Kein Cloud-Sync, keine Server</h3>
+            <p>Favoriten verlassen niemals Ihr lokales Browserprofil.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Wiedergabe nur über privaten <code>MessageChannel</code></h3>
+            <p>Befehle laufen ausschließlich von DevTools über <code>background.js</code> an den token-geschützten <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. XSS-sicheres React-Rendering</h3>
+            <p>Alle Namen und Vorschauen werden als sichere React-Textknoten ausgegeben.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Avant v2.0.0 · Fonction #05 · Favoris · Stockage 100% local</span>
+        </div>
+        <h1>Favoris Illimités & Rejeu en 1 Clic</h1>
+        <p class="sec-hero-sub">Constituez une bibliothèque locale illimitée de messages WebSocket réutilisables avec ajout en 1 clic, recherche, édition en ligne et envoi bidirectionnel.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Ajout 1 clic, Recherche & Édition en ligne</h3>
+            <p><code>FavoritesTab.jsx</code> et <code>favoritesService.js</code> permettent de nommer, filtrer et modifier vos favoris avec <em>Enregistrer &amp; Envoyer</em>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Envoyer, Simuler la réception ou Charger dans l'éditeur</h3>
+            <p>Rejouez n'importe quel favori vers le serveur, injectez-le en <code>Serveur → Client</code> ou ouvrez-le dans l'éditeur flottant CodeMirror.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Persistance locale des charges utiles :</strong> Les favoris sont stockés dans <code>localStorage</code> (<code>websocket-favorites</code>) ; évitez d'y enregistrer des jetons sensibles.</li>
+          <li><strong>Rejeu non autorisé depuis une page :</strong> Aucune page web ne doit pouvoir déclencher l'envoi d'un favori.</li>
+          <li><strong>XSS dans les noms/aperçus :</strong> Les libellés doivent être rendus sans interprétation HTML.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Les favoris (<code>favoritesService.js</code> et <code>FavoritesTab.jsx</code>) sont strictement locaux et sous votre contrôle :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Opt-in explicite &amp; suppression immédiate</h3>
+            <p>Rien n'est enregistré automatiquement : seules les trames explicitement étoilées sont conservées.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Zéro synchronisation cloud</h3>
+            <p>Vos favoris ne quittent jamais votre profil de navigateur local.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Rejeu via <code>MessageChannel</code> privé uniquement</h3>
+            <p>Les actions transitent de DevTools via <code>background.js</code> vers le <code>MessagePort</code> authentifié.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Rendu React échappé (zéro XSS)</h3>
+            <p>Noms, dates et aperçus sont rendus comme nœuds texte React purs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Ubegrænsede Favoritter & 1-Klik Genafspilning — WebSocket Værktøj",
+            "description": "Stjernemarkér enhver besked direkte fra listen, søg i favoritter, omdøb og redigér indholdet inline, og genafspil udgående eller simuleret indgående med ét klik."
+      },
+      "en": {
+            "title": "Unlimited Favorites & One-Click Replay — WebSocket Værktøj",
+            "description": "Star any message right from the list, search your saved library, rename and edit payloads inline, and replay outgoing or simulated incoming frames in one click."
+      },
+      "de": {
+            "title": "Unbegrenzte Favoriten & 1-Klick-Wiedergabe — WebSocket Værktøj",
+            "description": "Markieren Sie jede Nachricht als Favorit, durchsuchen und bearbeiten Sie Payloads inline und senden Sie sie mit einem Klick erneut."
+      },
+      "fr": {
+            "title": "Favoris Illimités & Rejeu en 1 Clic — WebSocket Værktøj",
+            "description": "Ajoutez tout message aux favoris en 1 clic, recherchez, renommez et éditez en ligne puis rejouez en émission ou en réception simulée."
+      }
+},
+    });
+  </script>
+</body>
+</html>

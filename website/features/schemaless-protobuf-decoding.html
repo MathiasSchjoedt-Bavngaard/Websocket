@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skemaløs Binær Protobuf-dekodning — WebSocket Værktøj</title>
+  <meta name="description" content="Genkender og afkoder automatisk binære Protobuf-beskeder (ArrayBuffer / Uint8Array / Base64 / Hex) uden .proto-filer — med 4-dobbelt DoS-budget og hex-fallback." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Før v2.0.0 · Funktion #10 · Binær Protobuf · Tids- & dybdebegrænset</span>
+        </div>
+        <h1>Skemaløs Binær Protobuf-dekodning</h1>
+        <p class="sec-hero-sub">Inspicér binære Protocol Buffers-rammer direkte i DevTools som læsbar JSON uden at uploade <code>.proto</code>-skemaer, med automatisk signaturgenkendelse og rå hex-visning som fallback.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Automatisk wire-format genkendelse</h3>
+            <p><code>protobufUtils.js</code> og <code>injected.js</code> inspicerer binære <code>ArrayBuffer</code>-, <code>Uint8Array</code>-, Base64- og hex-rammer for gyldige Protobuf-felt-tags og wire-typer (0–5).</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Læsbare felter & rå hex-fallback</h3>
+            <p>Dekodede felter vises direkte i objekttræet og kan indgå i JSON-gruppering, mens vilkårlige ikke-Protobuf binære data vises rent som begrænset hex.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>CPU-frys / DoS på vilkårlige binære strømme (lyd/video/billeder):</strong> Uden strenge grænser kan en skemaløs Protobuf-dekoder fortolke tilfældig binær støj som dybt indlejrede beskeder og fryse fanen.</li>
+          <li><strong>Hukommelseseksplosion på store binære rammer:</strong> En 50 MB binær payload konverteret ubegrænset til tekst/JSON kunne overbelaste RAM.</li>
+          <li><strong>XSS ved dekodede UTF-8 strenge:</strong> Binære strenge med HTML-tegn må aldrig fortolkes som markup.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Dekoderen er hærdet med hårde budgetter i <code>src/content/injected.js</code> og dækket af <code>test/protobufDecodeBounds.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 4-dobbelt Protobuf-budget (DoS-sikret)</h3>
+            <p>Håndhæver <code>MAX_PROTOBUF_DEPTH = 5</code>, <code>MAX_PROTOBUF_FIELD_BYTES = 64 KB</code>, <code>MAX_PROTOBUF_NODES = 20.000</code> og <code>MAX_PROTOBUF_DECODE_MS = 20 ms</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 100 KB binært preview-loft</h3>
+            <p>Store binære payloads afskæres rent ved <code>100 KB</code> før serialisering, så store fil- eller mediestrømme aldrig overbelaster RAM.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 100% lokal wire-parsing uden eksterne skemaer</h3>
+            <p>Ingen upload af binære payloads og ingen eksterne <code>.proto</code>-opslag.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. XSS-sikker React-visning</h3>
+            <p>Alle dekodede feltnumre, strenge og hex-bytes renderes udelukkende som escapede React-tekstnoder.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Pre-v2.0.0 · Feature #10 · Binary Protobuf · Time- & Depth-Bounded</span>
+        </div>
+        <h1>Schemaless Binary Protobuf Decoding</h1>
+        <p class="sec-hero-sub">Inspect binary Protocol Buffers frames directly in DevTools as structured JSON without needing <code>.proto</code> files, with wire-format detection and clean hex fallback.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Automatic Wire-Format Detection</h3>
+            <p><code>protobufUtils.js</code> and <code>injected.js</code> inspect <code>ArrayBuffer</code>, <code>Uint8Array</code>, Base64, and hex frames for valid Protobuf field tags and wire types (0–5).</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Structured Fields & Raw Hex Fallback</h3>
+            <p>Decoded fields appear directly in the JSON tree and work with JSON grouping, while non-Protobuf binary streams fall back cleanly to bounded hex previews.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>CPU Freeze on Arbitrary Binary Traffic (Audio/Video):</strong> Without strict depth and time caps, a schemaless Protobuf decoder could interpret random binary bytes as deeply nested sub-messages and stall the page.</li>
+          <li><strong>Memory Spike on Large Binary Frames:</strong> Uncapped decoding of multi-megabyte binary payloads could bloat RAM.</li>
+          <li><strong>XSS in Decoded UTF-8 Strings:</strong> Binary strings containing HTML tags must never render as active markup.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Decoding enforces hard safety budgets in <code>src/content/injected.js</code> and is verified by <code>test/protobufDecodeBounds.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Quadruple Protobuf Decode Budget</h3>
+            <p>Enforces <code>MAX_PROTOBUF_DEPTH = 5</code>, <code>MAX_PROTOBUF_FIELD_BYTES = 64 KB</code>, <code>MAX_PROTOBUF_NODES = 20,000</code>, and <code>MAX_PROTOBUF_DECODE_MS = 20 ms</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 100 KB Binary Preview Cap</h3>
+            <p>Large binary frames truncate cleanly at <code>100 KB</code> before serialization so media streams never bloat DevTools RAM.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 100% Local Wire Decoding</h3>
+            <p>Runs purely in-browser with zero external schema fetches and zero payload uploads.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. XSS-Safe React Rendering</h3>
+            <p>Decoded field tags, strings, and hex bytes render strictly as escaped React text nodes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Vor v2.0.0 · Funktion #10 · Binäres Protobuf · Zeit- & Tiefenbegrenzt</span>
+        </div>
+        <h1>Schemalose binäre Protobuf-Dekodierung</h1>
+        <p class="sec-hero-sub">Untersuchen Sie binäre Protocol-Buffers-Frames direkt in DevTools ohne <code>.proto</code>-Dateien, mit automatischer Wire-Format-Erkennung und Hex-Fallback.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Automatische Wire-Format-Erkennung</h3>
+            <p><code>protobufUtils.js</code> und <code>injected.js</code> prüfen <code>ArrayBuffer</code>, <code>Uint8Array</code>, Base64 und Hex auf gültige Protobuf-Tags und Wire-Typen (0–5).</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Strukturierte Felder & Hex-Fallback</h3>
+            <p>Dekodierte Felder erscheinen direkt im JSON-Baum und in der Gruppierung; sonstige Binärdaten fallen sauber auf begrenztes Hex zurück.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>CPU-Blockade bei beliebigen Binärdaten:</strong> Ohne harte Grenzen könnten Audio-/Video-Frames als tief verschachteltes Protobuf fehlinterpretiert werden.</li>
+          <li><strong>Speicherspitzen bei großen Binär-Frames:</strong> Unbegrenzte Konvertierung großer Payloads könnte RAM überlasten.</li>
+          <li><strong>XSS in dekodierten UTF-8-Strings:</strong> HTML-Zeichen in Binärstrings dürfen nie ausgeführt werden.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Die Dekodierung erzwingt strikte Budgets in <code>src/content/injected.js</code> und wird in <code>test/protobufDecodeBounds.test.js</code> geprüft:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Vierfaches Protobuf-Budget</h3>
+            <p>Erzwingt <code>MAX_PROTOBUF_DEPTH = 5</code>, <code>64 KB</code> Feldlimit, <code>20.000</code> Knoten und <code>20 ms</code> Zeitlimit.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 100-KB-Vorschau-Obergrenze</h3>
+            <p>Große Binär-Frames werden sicher bei <code>100 KB</code> gekappt.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 100% lokale Dekodierung</h3>
+            <p>Keine externen Schema-Downloads und kein Upload von Binärdaten.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. XSS-sicheres React-Rendering</h3>
+            <p>Alle dekodierten Felder und Hex-Werte werden als React-Textknoten gerendert.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Avant v2.0.0 · Fonction #10 · Protobuf binaire · Borné</span>
+        </div>
+        <h1>Décodage Protobuf Binaire sans Schéma</h1>
+        <p class="sec-hero-sub">Inspectez les trames Protocol Buffers binaires directement dans DevTools sans fichier <code>.proto</code>, avec détection automatique du format filaire et repli hexadécimal.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Détection automatique du format filaire</h3>
+            <p><code>protobufUtils.js</code> et <code>injected.js</code> analysent <code>ArrayBuffer</code>, <code>Uint8Array</code>, Base64 et hex pour valider les balises et types Protobuf (0–5).</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Champs structurés & repli hexadécimal</h3>
+            <p>Les champs décodés s'affichent dans l'arbre JSON et fonctionnent avec le groupement ; les autres données binaires s'affichent en hexadécimal borné.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Gel CPU sur trafic binaire arbitraire :</strong> Sans plafond de profondeur ni de temps, de l'audio ou vidéo pourrait être décodé récursivement à l'infini.</li>
+          <li><strong>Pic mémoire sur grosses trames :</strong> Décoder sans limite des charges de plusieurs mégaoctets saturerait la RAM.</li>
+          <li><strong>XSS dans les chaînes UTF-8 décodées :</strong> Les chaînes contenant du HTML ne doivent jamais être interprétées.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Le décodeur impose des budgets stricts dans <code>src/content/injected.js</code>, validés par <code>test/protobufDecodeBounds.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Quadruple budget Protobuf</h3>
+            <p>Impose <code>MAX_PROTOBUF_DEPTH = 5</code>, <code>64 Ko</code>/champ, <code>20 000</code> nœuds et <code>20 ms</code> maximum.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Plafond d'aperçu binaire à 100 Ko</h3>
+            <p>Les trames volumineuses sont tronquées proprement à <code>100 Ko</code> avant sérialisation.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Décodage 100% local</h3>
+            <p>Zéro téléchargement de schéma externe et zéro envoi de données.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Rendu React échappé (zéro XSS)</h3>
+            <p>Tous les champs décodés et octets hexadécimaux sont rendus comme nœuds texte React.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Skemaløs Binær Protobuf-dekodning — WebSocket Værktøj",
+            "description": "Genkender og afkoder automatisk binære Protobuf-beskeder (ArrayBuffer / Uint8Array / Base64 / Hex) uden .proto-filer — med 4-dobbelt DoS-budget og hex-fallback."
+      },
+      "en": {
+            "title": "Schemaless Binary Protobuf Decoding — WebSocket Værktøj",
+            "description": "Automatically detects and decodes binary Protocol Buffers frames (ArrayBuffer / Uint8Array / Base64 / Hex) without .proto files — guarded by a 4-layer DoS budget."
+      },
+      "de": {
+            "title": "Schemalose binäre Protobuf-Dekodierung — WebSocket Værktøj",
+            "description": "Erkennt und dekodiert binäre Protobuf-Frames (ArrayBuffer / Uint8Array / Base64 / Hex) ohne .proto-Dateien — abgesichert durch ein 4-faches DoS-Budget."
+      },
+      "fr": {
+            "title": "Décodage Protobuf Binaire sans Schéma — WebSocket Værktøj",
+            "description": "Détecte et décode automatiquement les trames Protocol Buffers binaires (ArrayBuffer / Uint8Array / Base64 / Hex) sans fichier .proto — protégé par un quadruple budget DoS."
+      }
+},
+    });
+  </script>
+</body>
+</html>

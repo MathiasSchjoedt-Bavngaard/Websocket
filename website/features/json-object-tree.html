@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interaktivt JSON-objekttræ — WebSocket Værktøj</title>
-  <meta name="description" content="Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO." />
+  <title>Interaktivt JSON-objekttræ &amp; CodeMirror-visning — WebSocket Værktøj</title>
+  <meta name="description" content="Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO samt rå CodeMirror-visning." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -38,10 +38,10 @@
         <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Kernefunktion #1 · 100% DevTools-lokal · Nul XSS</span>
+          <span>Før v2.0.0 · Funktion #02 · 100% DevTools-lokal · Nul XSS</span>
         </div>
-        <h1>Interaktivt JSON-objekttræ</h1>
-        <p class="sec-hero-sub">Inspicér rå WebSocket-rammer som rigtige, foldbare JSON-objekter med automatisk udpakning af dobbelt-enkodede og indlejrede JSON-strenge, SignalR- og Socket.IO-rammer.</p>
+        <h1>Interaktivt JSON-objekttræ & CodeMirror-visning</h1>
+        <p class="sec-hero-sub">Inspicér rå WebSocket-rammer som rigtige, foldbare JSON-objekter med automatisk udpakning af dobbelt-enkodede og indlejrede JSON-strenge, SignalR- og Socket.IO-rammer samt øjeblikkelig skift til CodeMirror.</p>
       </section>
 
       <section class="sec-section">
@@ -52,8 +52,8 @@
             <p><code>jsonObjectUtils.js</code> genkender automatisk almindelig JSON, dobbelt-enkodede JSON-strenge (<code>"{\"a\":1}"</code>), indlejrede JSON-felter, SignalR <code>\x1e</code>-rammer og Socket.IO-præfikser.</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Hurtig kopiering & rå tekstvisning</h3>
-            <p>Skift frit mellem interaktivt objekttræ og rå CodeMirror-visning med søgning (Ctrl+F), linjebrydning og 1-klik kopiering.</p>
+            <h3>Hurtig kopiering & rå CodeMirror-visning</h3>
+            <p>Skift frit mellem interaktivt objekttræ (<code>JsonTreeViewer.jsx</code>) og rå CodeMirror-visning (<code>JsonViewer.jsx</code>) med søgning (Ctrl+F), linjebrydning og 1-klik kopiering.</p>
           </div>
         </div>
       </section>
@@ -96,10 +96,10 @@
         <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Core Feature #1 · 100% DevTools-Only · Zero XSS</span>
+          <span>Pre-v2.0.0 · Feature #02 · 100% DevTools-Only · Zero XSS</span>
         </div>
-        <h1>Interactive JSON Object Tree</h1>
-        <p class="sec-hero-sub">Inspect raw WebSocket frames as real collapsible JSON trees with automatic unwrapping of double-encoded and nested stringified JSON, SignalR, and Socket.IO payloads.</p>
+        <h1>Interactive JSON Object Tree & CodeMirror Viewer</h1>
+        <p class="sec-hero-sub">Inspect raw WebSocket frames as real collapsible JSON trees with automatic unwrapping of double-encoded and nested stringified JSON, SignalR, and Socket.IO payloads, or switch instantly to CodeMirror.</p>
       </section>
 
       <section class="sec-section">
@@ -111,7 +111,7 @@
           </div>
           <div class="sec-arch-card">
             <h3>Instant Copy & Raw CodeMirror View</h3>
-            <p>Toggle effortlessly between the interactive object tree and raw CodeMirror view with search (Ctrl+F), line wrap, and 1-click copy.</p>
+            <p>Toggle effortlessly between the interactive object tree (<code>JsonTreeViewer.jsx</code>) and raw CodeMirror view (<code>JsonViewer.jsx</code>) with search (Ctrl+F), line wrap, and 1-click copy.</p>
           </div>
         </div>
       </section>
@@ -154,10 +154,10 @@
         <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Kernfunktion #1 · 100% DevTools-lokal · Kein XSS</span>
+          <span>Vor v2.0.0 · Funktion #02 · 100% DevTools-lokal · Kein XSS</span>
         </div>
-        <h1>Interaktiver JSON-Objektbaum</h1>
-        <p class="sec-hero-sub">Untersuchen Sie rohe WebSocket-Frames als echte, aufklappbare JSON-Bäume mit automatischer Entpackung doppelt kodierter und verschachtelter JSON-Strings sowie SignalR- und Socket.IO-Payloads.</p>
+        <h1>Interaktiver JSON-Objektbaum & CodeMirror-Ansicht</h1>
+        <p class="sec-hero-sub">Untersuchen Sie rohe WebSocket-Frames als aufklappbare JSON-Bäume mit automatischer Entpackung doppelt kodierter und verschachtelter JSON-Strings sowie CodeMirror-Rohansicht.</p>
       </section>
 
       <section class="sec-section">
@@ -169,7 +169,7 @@
           </div>
           <div class="sec-arch-card">
             <h3>Schnellkopie & CodeMirror-Rohansicht</h3>
-            <p>Wechseln Sie sofort zwischen interaktivem Objektbaum und CodeMirror-Rohansicht mit Suche (Strg+F), Zeilenumbruch und 1-Klick-Kopie.</p>
+            <p>Wechseln Sie sofort zwischen <code>JsonTreeViewer.jsx</code> und <code>JsonViewer.jsx</code> mit Suche (Strg+F), Zeilenumbruch und 1-Klick-Kopie.</p>
           </div>
         </div>
       </section>
@@ -212,10 +212,10 @@
         <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Fonction cœur #1 · 100% local DevTools · Zéro XSS</span>
+          <span>Avant v2.0.0 · Fonction #02 · 100% local DevTools · Zéro XSS</span>
         </div>
-        <h1>Arbre d'objets JSON interactif</h1>
-        <p class="sec-hero-sub">Inspectez les trames WebSocket brutes sous forme d'arbres JSON pliables avec dépliage automatique des chaînes JSON doublement encodées, SignalR et Socket.IO.</p>
+        <h1>Arbre d'objets JSON interactif & Vue CodeMirror</h1>
+        <p class="sec-hero-sub">Inspectez les trames WebSocket brutes sous forme d'arbres JSON pliables avec dépliage automatique du JSON doublement encodé, SignalR et Socket.IO, ou basculez en vue CodeMirror.</p>
       </section>
 
       <section class="sec-section">
@@ -223,11 +223,11 @@
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
             <h3>Arbre pliable & dépliage JSON imbriqué</h3>
-            <p><code>jsonObjectUtils.js</code> prend en charge le JSON standard, le JSON doublement encodé, les champs JSON imbriqués, les trames SignalR <code>\x1e</code> et les préfixes Socket.IO.</p>
+            <p><code>jsonObjectUtils.js</code> prend en charge le JSON standard, le JSON doublement encodé, les champs imbriqués, les trames SignalR <code>\x1e</code> et les préfixes Socket.IO.</p>
           </div>
           <div class="sec-arch-card">
             <h3>Copie rapide & vue brute CodeMirror</h3>
-            <p>Basculez entre l'arbre d'objets interactif et la vue brute CodeMirror avec recherche (Ctrl+F), retour à la ligne et copie en 1 clic.</p>
+            <p>Basculez entre <code>JsonTreeViewer.jsx</code> et <code>JsonViewer.jsx</code> avec recherche (Ctrl+F), retour à la ligne et copie en 1 clic.</p>
           </div>
         </div>
       </section>
@@ -283,20 +283,20 @@
     window.SiteI18n.init({
       meta: {
       "da": {
-            "title": "Interaktivt JSON-objekttræ — WebSocket Værktøj",
-            "description": "Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO."
+            "title": "Interaktivt JSON-objekttræ & CodeMirror-visning — WebSocket Værktøj",
+            "description": "Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO samt rå CodeMirror-visning."
       },
       "en": {
-            "title": "Interactive JSON Object Tree — WebSocket Værktøj",
-            "description": "View WebSocket messages as collapsible JSON objects — with automatic parsing of nested stringified JSON, SignalR, and Socket.IO frames."
+            "title": "Interactive JSON Object Tree & CodeMirror Viewer — WebSocket Værktøj",
+            "description": "View WebSocket messages as collapsible JSON objects — with automatic unwrapping of nested stringified JSON, SignalR, Socket.IO, and raw CodeMirror view."
       },
       "de": {
-            "title": "Interaktiver JSON-Objektbaum — WebSocket Værktøj",
-            "description": "Zeigt WebSocket-Nachrichten als aufklappbare JSON-Objekte — inkl. automatischem Parsen verschachtelter JSON-Strings, SignalR und Socket.IO."
+            "title": "Interaktiver JSON-Objektbaum & CodeMirror-Ansicht — WebSocket Værktøj",
+            "description": "Zeigt WebSocket-Nachrichten als aufklappbare JSON-Objekte — inkl. automatischem Parsen verschachtelter JSON-Strings, SignalR, Socket.IO und CodeMirror."
       },
       "fr": {
-            "title": "Arbre d'objets JSON interactif — WebSocket Værktøj",
-            "description": "Affiche les messages WebSocket comme des objets JSON pliables — avec décodage automatique du JSON imbriqué, SignalR et Socket.IO."
+            "title": "Arbre d'objets JSON interactif & Vue CodeMirror — WebSocket Værktøj",
+            "description": "Affiche les messages WebSocket comme des objets JSON pliables — avec décodage automatique du JSON imbriqué, SignalR, Socket.IO et vue brute CodeMirror."
       }
 },
     });

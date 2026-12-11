@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realtidsovervågning &amp; Forbindelsesoversigt — WebSocket Værktøj</title>
+  <meta name="description" content="Opfanger WebSocket-forbindelser fra document_start (inkl. iframes) med aktiv/inaktiv liste, trafikindikator, ignorer-knap og circuit breaker." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Før v2.0.0 · Funktion #01 · Realtids-proxy · Fane-isoleret</span>
+        </div>
+        <h1>Realtidsovervågning & Forbindelsesoversigt</h1>
+        <p class="sec-hero-sub">Få øjeblikkeligt overblik over alle aktive og lukkede WebSocket-forbindelser (inkl. iframes) med live beskedtæller, blinkende aktivitetsindikator, søgning i forbindelser og beskyttelse mod høj trafik.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Aktiv/inaktiv liste & iframe-opfangning</h3>
+            <p><code>WebSocketList.jsx</code> opdeler automatisk forbindelser i aktive og lukkede, viser seneste aktivitet med millisekund-præcision, understøtter tekst-/regex-søgning og fremhæver nye beskeder med et 300 ms flash.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Høj-trafik-detektion, Ignorér & Circuit Breaker</h3>
+            <p>Forbindelser over 100–500 msg/s markeres tydeligt og kan ignoreres individuelt med ét klik. Den indbyggede circuit breaker i <code>injected.js</code> beskytter browseren mod overbelastning.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Baggrunds-RAM-forbrug ved høj trafik:</strong> Ubegrænset lagring af alle WebSocket-beskeder i <code>background.js</code> kunne bruge meget hukommelse eller lade følsomme data blive liggende i RAM.</li>
+          <li><strong>Lækage på tværs af faner:</strong> Hvis forbindelser fra én fane kunne ses fra en anden fane, kunne følsom trafik blandes sammen.</li>
+          <li><strong>Utilsigtet overvågning af følsomme sider:</strong> Hvis proxyen kørte ubetinget på alle websider, ville den også indfange bank- eller arbejds-faner.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Overvågningsmotoren i <code>src/content/injected.js</code>, <code>content.js</code> og <code>background.js</code> er sikret hele vejen igennem:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Streng <code>tabId</code>-isolation &amp; øjeblikkelig RAM-sletning</h3>
+            <p><code>background.js</code> ruter udelukkende hændelser til den tilhørende fane og sletter straks alle data fra RAM via <code>chrome.tabs.onRemoved</code>, når fanen lukkes.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Hårdt 10.000-hændelsesloft &amp; circuit breaker</h3>
+            <p>Ringbufferen er begrænset til maksimalt <code>10.000</code> hændelser pr. fane, og høj trafik bremses automatisk uden at påvirke sidens egen WebSocket-forbindelse.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Privat <code>MessageChannel</code> (nul <code>postMessage("*")</code>)</h3>
+            <p>Alle fangede forbindelser og rammer sendes over en privat <code>MessagePort</code> med 128-bit tilfældigt token — usynligt for sidens scripts og iframes.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Hærdet af v2.0.0 Fail-Closed Allowlist</h3>
+            <p>Siden v2.0.0 er overvågning slået FRA som standard og kører udelukkende på domæner i din eksplicitte <strong>Tilladte sider</strong>-liste.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Pre-v2.0.0 · Feature #01 · Live Proxy · Tab-Isolated</span>
+        </div>
+        <h1>Real-Time Monitoring & Connection Inspector</h1>
+        <p class="sec-hero-sub">Track every active and closed WebSocket connection (including iframes) with live message counters, 300ms new-message flash indicators, connection filtering, and high-traffic protection.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Active/Closed List & Iframe Capture</h3>
+            <p><code>WebSocketList.jsx</code> separates active and closed sockets, formats millisecond timestamps, filters URLs/IDs with text or <code>/regex/</code>, and flashes new activity.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>High-Traffic Warnings, Ignore & Circuit Breaker</h3>
+            <p>Sockets exceeding 100–500 msg/s are flagged and can be muted individually with one click, while the built-in circuit breaker in <code>injected.js</code> protects page responsiveness.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Unbounded RAM Growth Under Load:</strong> Storing unlimited frames in <code>background.js</code> could consume excessive memory or retain sensitive session frames.</li>
+          <li><strong>Cross-Tab Data Leakage:</strong> Mixing WebSocket events across tabs would expose sensitive traffic to the wrong DevTools window.</li>
+          <li><strong>Unintended Capture on Sensitive Sites:</strong> Running capture unconditionally everywhere would monitor unrelated banking or classified tabs.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>The capture pipeline in <code>src/content/injected.js</code>, <code>content.js</code>, and <code>background.js</code> enforces hard boundaries:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Strict <code>tabId</code> Isolation &amp; Instant Purge</h3>
+            <p><code>background.js</code> scopes every event by <code>tabId</code> and wipes closed tabs from RAM immediately via <code>chrome.tabs.onRemoved</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 10,000-Event Cap &amp; Non-Blocking Circuit Breaker</h3>
+            <p>In-memory storage is strictly capped at <code>10,000</code> events per tab, and burst traffic pauses capture without breaking the page's real socket.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Private <code>MessageChannel</code> (Zero <code>postMessage("*")</code>)</h3>
+            <p>Captured events never touch open <code>window.postMessage</code>; they travel over a 128-bit token-authenticated private <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Gated by v2.0.0 Fail-Closed Allowlist</h3>
+            <p>Monitoring is OFF by default and injects only on hosts explicitly listed in your <strong>Allowed Sites</strong> allowlist.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Vor v2.0.0 · Funktion #01 · Live-Proxy · Tab-isoliert</span>
+        </div>
+        <h1>Echtzeit-Überwachung & Verbindungsliste</h1>
+        <p class="sec-hero-sub">Überblicken Sie alle aktiven und geschlossenen WebSocket-Verbindungen (inkl. Iframes) mit Nachrichtenzählern, 300-ms-Aktivitätsblinken, Filterung und Schutz bei hohem Datenaufkommen.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Aktiv/Geschlossen-Liste & Iframe-Erfassung</h3>
+            <p><code>WebSocketList.jsx</code> trennt aktive und geschlossene Sockets, zeigt Millisekunden-Zeitstempel, filtert per Text/Regex und hebt neue Nachrichten sofort hervor.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>High-Traffic-Warnung, Ignorieren & Circuit Breaker</h3>
+            <p>Sockets über 100–500 Msg/s werden markiert und lassen sich per Klick ignorieren; der integrierte Circuit Breaker schützt die Browser-Leistung.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Unbegrenzter RAM-Verbrauch:</strong> Ungekappte Speicherung im Service Worker könnte Speicher erschöpfen oder sensible Daten zu lange vorhalten.</li>
+          <li><strong>Tab-übergreifende Datenvermischung:</strong> Ohne strikte Trennung könnten Events aus anderen Tabs sichtbar werden.</li>
+          <li><strong>Ungewollte Erfassung auf sensiblen Seiten:</strong> Eine dauerhaft aktive Erfassung auf allen Websites wäre ein Risiko.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Die Erfassungspipeline in <code>injected.js</code>, <code>content.js</code> und <code>background.js</code> erzwingt harte Grenzen:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Strikte <code>tabId</code>-Isolation &amp; sofortige Löschung</h3>
+            <p><code>background.js</code> trennt alle Events nach <code>tabId</code> und löscht geschlossene Tabs sofort per <code>chrome.tabs.onRemoved</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. 10.000-Events-Limit &amp; Circuit Breaker</h3>
+            <p>Der Ringpuffer ist auf <code>10.000</code> Events pro Tab begrenzt; der Circuit Breaker pausiert nur die Aufzeichnung, nie den echten Socket.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Privater <code>MessageChannel</code></h3>
+            <p>Alle Frames laufen über einen token-geschützten <code>MessagePort</code> — kein offenes <code>window.postMessage(..., "*")</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Geschützt durch v2.0.0 Fail-Closed-Allowlist</h3>
+            <p>Standardmäßig AUS und ausschließlich auf explizit erlaubten Hosts aktiv.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Avant v2.0.0 · Fonction #01 · Proxy temps réel · Isolé</span>
+        </div>
+        <h1>Surveillance Temps Réel & Inspecteur de Connexions</h1>
+        <p class="sec-hero-sub">Suivez toutes les connexions WebSocket actives et fermées (iframes comprises) avec compteurs en direct, flash d'activité 300 ms, filtrage et protection contre les pics de trafic.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Liste Actives/Fermées & Capture d'iframes</h3>
+            <p><code>WebSocketList.jsx</code> sépare les sockets actifs et fermés, affiche les horodatages à la milliseconde, filtre par texte/regex et signale chaque nouvelle trame.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Fort trafic, Ignorer par socket & Disjoncteur</h3>
+            <p>Les connexions dépassant 100–500 msg/s sont signalées et peuvent être ignorées en un clic ; le disjoncteur dans <code>injected.js</code> préserve la fluidité du navigateur.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Croissance illimitée de la RAM :</strong> Stocker un nombre illimité de trames dans <code>background.js</code> saturerait la mémoire ou retiendrait des données sensibles.</li>
+          <li><strong>Fuite inter-onglets :</strong> Mélanger les événements entre onglets exposerait le trafic d'un autre site.</li>
+          <li><strong>Capture involontaire :</strong> Une surveillance active partout intercepterait aussi les sites bancaires ou sensibles.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>La chaîne de capture (<code>injected.js</code>, <code>content.js</code>, <code>background.js</code>) impose des garde-fous stricts :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Isolation stricte par <code>tabId</code> &amp; purge immédiate</h3>
+            <p>Chaque événement est cloisonné par <code>tabId</code> et purgé de la RAM dès <code>chrome.tabs.onRemoved</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Plafond de 10 000 événements &amp; disjoncteur</h3>
+            <p>Le tampon est limité à <code>10 000</code> entrées par onglet et les pics mettent en pause la capture sans couper le socket réel.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. <code>MessageChannel</code> privé uniquement</h3>
+            <p>Aucune trame ne transite via <code>window.postMessage(..., "*")</code> ; seul le <code>MessagePort</code> authentifié par jeton 128 bits est utilisé.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Protégé par la liste blanche Fail-Closed v2.0.0</h3>
+            <p>DÉSACTIVÉ par défaut et injecté uniquement sur vos <strong>Sites autorisés</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Realtidsovervågning & Forbindelsesoversigt — WebSocket Værktøj",
+            "description": "Opfanger WebSocket-forbindelser fra document_start (inkl. iframes) med aktiv/inaktiv liste, trafikindikator, ignorer-knap og circuit breaker."
+      },
+      "en": {
+            "title": "Real-Time Monitoring & Connection Inspector — WebSocket Værktøj",
+            "description": "Captures WebSocket connections from document_start (including iframes) with active/closed lists, high-traffic indicators, per-socket ignore, and circuit breaker."
+      },
+      "de": {
+            "title": "Echtzeit-Überwachung & Verbindungsliste — WebSocket Værktøj",
+            "description": "Erfasst WebSockets ab document_start (inkl. Iframes) mit Aktiv/Geschlossen-Liste, Traffic-Warnungen, Ignorieren-Schalter und Circuit Breaker."
+      },
+      "fr": {
+            "title": "Surveillance Temps Réel & Inspecteur de Connexions — WebSocket Værktøj",
+            "description": "Capture les WebSockets dès document_start (iframes incluses) avec liste active/fermée, alertes de fort trafic, bouton Ignorer et disjoncteur."
+      }
+},
+    });
+  </script>
+</body>
+</html>
