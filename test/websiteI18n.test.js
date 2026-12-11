@@ -57,7 +57,7 @@ test("all website pages include the 4-language top toggle and i18n.js", async ()
     assert.ok(featureFiles.includes(pre2Page), `Expected pre-v2.0.0 feature page ${pre2Page}`);
   }
 
-  const pages = ["index.html", "features.html", "privacy.html", "security.html", ...featureFiles];
+  const pages = ["index.html", "features.html", "privacy.html", "security.html", "browser-parity.html", ...featureFiles];
 
   for (const page of pages) {
     const html = await readFile(new URL(`../website/${page}`, import.meta.url), "utf8");
@@ -76,7 +76,7 @@ test("features, feature subpages, privacy, and security contain all 4 language c
     .filter((name) => name.endsWith(".html"))
     .map((name) => `features/${name}`);
 
-  for (const page of ["features.html", "privacy.html", "security.html", ...featureFiles]) {
+  for (const page of ["features.html", "privacy.html", "security.html", "browser-parity.html", ...featureFiles]) {
     const html = await readFile(new URL(`../website/${page}`, import.meta.url), "utf8");
     for (const lang of LANGUAGES) {
       assert.ok(

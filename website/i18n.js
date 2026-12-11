@@ -10,6 +10,7 @@
       "nav.install": "Installation",
       "nav.security": "Sikkerhed",
       "nav.securityReport": "Sikkerhedsrapport",
+      "nav.browserParity": "Browser-paritet",
       "nav.privacy": "Privatliv",
       "nav.privacyPolicy": "Privatlivspolitik",
       "nav.backHome": "← Tilbage til forsiden",
@@ -21,6 +22,7 @@
       "nav.install": "Install",
       "nav.security": "Security",
       "nav.securityReport": "Security Report",
+      "nav.browserParity": "Browser Parity",
       "nav.privacy": "Privacy",
       "nav.privacyPolicy": "Privacy Policy",
       "nav.backHome": "← Back to home",
@@ -32,6 +34,7 @@
       "nav.install": "Installation",
       "nav.security": "Sicherheit",
       "nav.securityReport": "Sicherheitsbericht",
+      "nav.browserParity": "Browser-Parität",
       "nav.privacy": "Datenschutz",
       "nav.privacyPolicy": "Datenschutzerklärung",
       "nav.backHome": "← Zurück zur Startseite",
@@ -43,6 +46,7 @@
       "nav.install": "Installation",
       "nav.security": "Sécurité",
       "nav.securityReport": "Rapport de sécurité",
+      "nav.browserParity": "Parité navigateur",
       "nav.privacy": "Confidentialité",
       "nav.privacyPolicy": "Politique de confidentialité",
       "nav.backHome": "← Retour à l'accueil",
@@ -124,6 +128,8 @@
       "/privacy.html",
       "/security",
       "/security.html",
+      "/browser-parity",
+      "/browser-parity.html",
     ]);
 
     document.querySelectorAll("a[href]").forEach((anchor) => {

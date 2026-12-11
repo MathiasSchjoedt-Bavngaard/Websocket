@@ -11,6 +11,7 @@
   <a href="https://websocket.masb.dk/">Website</a> ·
   <a href="https://websocket.masb.dk/features">Features (21)</a> ·
   <a href="https://websocket.masb.dk/security">Security Audit</a> ·
+  <a href="https://websocket.masb.dk/browser-parity">Browser Parity</a> ·
   <a href="https://websocket.masb.dk/privacy">Privacy</a> ·
   <a href="https://websocket.masb.dk/sitemap.xml">Sitemap XML</a>
 </p>

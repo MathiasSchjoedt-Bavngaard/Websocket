@@ -17,6 +17,7 @@ const STATIC_PAGE_CONFIG = [
   { file: "index.html", route: "/", changefreq: "weekly", priority: "1.0" },
   { file: "features.html", route: "/features", changefreq: "weekly", priority: "0.9" },
   { file: "security.html", route: "/security", changefreq: "monthly", priority: "0.9" },
+  { file: "browser-parity.html", route: "/browser-parity", changefreq: "monthly", priority: "0.9" },
   { file: "privacy.html", route: "/privacy", changefreq: "monthly", priority: "0.7" },
 ];
 
