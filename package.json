@@ -1,6 +1,6 @@
 {
   "name": "websocket-vaerktoej",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "WebSocket Værktøj — Dansk WebSocket-fejlfindingsværktøj til Chrome og Edge med realtidsovervågning, JSON-objektvisning, simulering og trafikstyring",
   "type": "module",
   "main": "index.js",

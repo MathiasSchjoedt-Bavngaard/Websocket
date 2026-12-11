@@ -24,6 +24,8 @@ import {
 import ProtobufIcon from "../Icons/Protobuf.jsx";
 import { buildCorrelationIndex } from "../utils/correlationEngine.js";
 import CorrelationBadge from "./CorrelationBadge.jsx";
+import JsonDiffViewer from "./JsonDiffViewer.jsx";
+import { findPreviousComparableMessage } from "../utils/jsonDiff.js";
 
 // SVG icon components
 const Icons = {
@@ -111,7 +113,18 @@ const MessageDetails = ({
   const [correlationKeyPath, setCorrelationKeyPath] = useState("");
   const [correlationFilter, setCorrelationFilter] = useState("all"); // 'all' | 'unanswered' | 'slow'
   const [correlationTick, setCorrelationTick] = useState(() => Date.now());
+  const [detailTab, setDetailTab] = useState("viewer"); // 'viewer' | 'diff'
+  const [diffBaseMessageId, setDiffBaseMessageId] = useState(null);
   const groupingCacheRef = useRef(createMessageGroupingCache());
+
+  // Automatically clear pinned diff base if the message is cleared or evicted
+  useEffect(() => {
+    if (!diffBaseMessageId) return;
+    const exists = (connection?.messages || []).some((m) => m.messageId === diffBaseMessageId);
+    if (!exists) {
+      setDiffBaseMessageId(null);
+    }
+  }, [connection?.messages, diffBaseMessageId]);
 
   // Shared 1-second tick for lazy timeout evaluation (zero per-message timers)
   useEffect(() => {
@@ -214,6 +227,8 @@ const MessageDetails = ({
   // Reset selected message when connection switches, close detail panel, clear new message highlights
   useEffect(() => {
     setSelectedMessageKey(null);
+    setDiffBaseMessageId(null);
+    setDetailTab("viewer");
     clearHighlights();
   }, [selectedConnectionId, clearHighlights]);
 
@@ -572,6 +587,24 @@ const MessageDetails = ({
       >
         <td className="col-data">
           <div className="data-cell-wrapper">
+            {diffBaseMessageId === messageKey && (
+              <span
+                style={{
+                  display: "inline-block",
+                  padding: "0 5px",
+                  marginRight: "5px",
+                  borderRadius: "4px",
+                  fontSize: "10px",
+                  fontWeight: 700,
+                  background: "rgba(168, 85, 247, 0.22)",
+                  border: "1px solid rgba(168, 85, 247, 0.45)",
+                  color: "#d8b4fe",
+                }}
+                title="Pinned as Diff Base (A)"
+              >
+                Base A
+              </span>
+            )}
             {renderDataCell(message)}
             {!isSystemMsg && (isHovered || isSelected) && (
               <div className="message-row-quick-actions">
@@ -843,8 +876,85 @@ const MessageDetails = ({
                       {(() => {
                         const messageKey = selectedMessageKey;
                         const corrInfo = correlationIndex.byMessageId.get(messageKey);
+                        const pinnedBaseMsg = diffBaseMessageId
+                          ? (connection?.messages || []).find((m) => m.messageId === diffBaseMessageId) || null
+                          : null;
+                        const diffBaseMsg =
+                          pinnedBaseMsg && pinnedBaseMsg.messageId !== selectedMessage.messageId
+                            ? pinnedBaseMsg
+                            : findPreviousComparableMessage(connection?.messages || [], selectedMessage);
                         return (
                           <>
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                gap: "8px",
+                                padding: "6px 10px",
+                                marginBottom: "6px",
+                                borderBottom: "1px solid rgba(148, 163, 184, 0.18)",
+                                fontSize: "11.5px",
+                              }}
+                            >
+                              <div style={{ display: "flex", gap: "6px" }}>
+                                <button
+                                  type="button"
+                                  onClick={() => setDetailTab("viewer")}
+                                  style={{
+                                    padding: "3px 10px",
+                                    borderRadius: "6px",
+                                    border: "1px solid rgba(148, 163, 184, 0.3)",
+                                    background: detailTab === "viewer" ? "rgba(56, 189, 248, 0.22)" : "transparent",
+                                    color: detailTab === "viewer" ? "#e0f2fe" : "#94a3b8",
+                                    fontWeight: 600,
+                                    cursor: "pointer",
+                                  }}
+                                >
+                                  Inspect
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setDetailTab("diff")}
+                                  style={{
+                                    padding: "3px 10px",
+                                    borderRadius: "6px",
+                                    border: "1px solid rgba(148, 163, 184, 0.3)",
+                                    background: detailTab === "diff" ? "rgba(168, 85, 247, 0.25)" : "transparent",
+                                    color: detailTab === "diff" ? "#f3e8ff" : "#94a3b8",
+                                    fontWeight: 600,
+                                    cursor: "pointer",
+                                  }}
+                                >
+                                  {pinnedBaseMsg && pinnedBaseMsg.messageId !== selectedMessage.messageId
+                                    ? "Diff vs Base (A)"
+                                    : "Diff vs Previous"}
+                                </button>
+                              </div>
+                              <div style={{ display: "flex", gap: "6px" }}>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setDiffBaseMessageId((prev) =>
+                                      prev === messageKey ? null : messageKey
+                                    )
+                                  }
+                                  style={{
+                                    padding: "3px 8px",
+                                    borderRadius: "6px",
+                                    border: "1px solid rgba(168, 85, 247, 0.4)",
+                                    background:
+                                      diffBaseMessageId === messageKey
+                                        ? "rgba(168, 85, 247, 0.28)"
+                                        : "rgba(30, 41, 59, 0.6)",
+                                    color: "#d8b4fe",
+                                    cursor: "pointer",
+                                  }}
+                                >
+                                  {diffBaseMessageId === messageKey ? "Unpin Base (A)" : "Pin as Base (A)"}
+                                </button>
+                              </div>
+                            </div>
                             {corrInfo && (
                               <div
                                 className="correlation-detail-bar"
@@ -889,26 +999,33 @@ const MessageDetails = ({
                                 )}
                               </div>
                             )}
-                            <JsonViewer
-                              data={selectedMessage.data}
-                              message={selectedMessage}
-                              className="compact"
-                              showControls={true}
-                              onCopy={(data) => handleCopyMessage(data, messageKey)}
-                              copyButtonText="📋 Copy"
-                              copiedText="✓ Copied"
-                              isCopied={copiedMessageKey === messageKey}
-                              showFavoritesButton={true}
-                              onAddToFavorites={handleAddToFavoritesFromViewer}
-                              onSimulate={(data) => {
-                                if (onOpenSimulatePanel) {
-                                  onOpenSimulatePanel({
-                                    tab: "editor",
-                                    data: data,
-                                  });
-                                }
-                              }}
-                            />
+                            {detailTab === "diff" ? (
+                              <JsonDiffViewer
+                                baseMessage={diffBaseMsg}
+                                targetMessage={selectedMessage}
+                              />
+                            ) : (
+                              <JsonViewer
+                                data={selectedMessage.data}
+                                message={selectedMessage}
+                                className="compact"
+                                showControls={true}
+                                onCopy={(data) => handleCopyMessage(data, messageKey)}
+                                copyButtonText="📋 Copy"
+                                copiedText="✓ Copied"
+                                isCopied={copiedMessageKey === messageKey}
+                                showFavoritesButton={true}
+                                onAddToFavorites={handleAddToFavoritesFromViewer}
+                                onSimulate={(data) => {
+                                  if (onOpenSimulatePanel) {
+                                    onOpenSimulatePanel({
+                                      tab: "editor",
+                                      data: data,
+                                    });
+                                  }
+                                }}
+                              />
+                            )}
                             {isIntercepting && (
                               <div className="intercept-actions">
                                 <button className="action-btn edit">{t("messageDetails.actions.edit")}</button>
