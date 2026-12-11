@@ -159,3 +159,25 @@ test("features.html and all 21 feature pages reference existing localized screen
 
   assert.equal(checkedAssets.size, 24, "Expected all 24 localized screenshots (6 per language) to be referenced and exist");
 });
+
+test("security.html contains comprehensive 2000+ word v2.9.0 security audit in all 4 languages", async () => {
+  const html = await readFile(new URL("../website/security.html", import.meta.url), "utf8");
+  for (const lang of LANGUAGES) {
+    const match = html.match(
+      new RegExp(`<div data-lang-block="${lang}">([\\s\\S]*?)(?=<div data-lang-block=|</main>)`),
+    );
+    assert.ok(match, `security.html should contain a ${lang} content block`);
+    const plain = match[1]
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&[a-z#0-9]+;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const wordCount = plain.split(" ").filter(Boolean).length;
+    assert.ok(
+      wordCount >= 2000,
+      `security.html [${lang}] should have at least 2000 words (got ${wordCount})`,
+    );
+    assert.ok(match[1].includes("2.9.0"), `security.html [${lang}] should reflect v2.9.0`);
+    assert.ok(match[1].includes("/browser-parity"), `security.html [${lang}] should link to /browser-parity`);
+  }
+});
