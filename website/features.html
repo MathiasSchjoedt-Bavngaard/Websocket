@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" data-active-lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Features — WebSocket Værktøj</title>
-  <meta name="description" content="Udforsk alle funktioner i WebSocket Værktøj med dybdegående sikkerhedsvurdering og dokumentation for hver eneste funktion." />
+  <title>Funktioner &amp; Sikkerhed — WebSocket Værktøj</title>
+  <meta name="description" content="Udforsk alle 15 funktioner i WebSocket Værktøj med komplet sikkerhedsanalyse på dansk, engelsk, tysk og fransk." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -18,13 +18,15 @@
       </a>
 
       <nav class="nav-links">
-        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
-        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
-        <div class="lang-toggle" role="group" aria-label="Sprog">
-          <button type="button" class="lang-btn active" data-lang="da">DA</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
         </div>
       </nav>
     </div>
@@ -35,25 +37,99 @@
       <section class="sec-hero">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Sikkerhedsgodkendte udviklerfunktioner · 100% lokal</span>
+          <span>Alle 15 sikkerhedsgodkendte funktioner · 100% lokal · DA / EN / DE / FR</span>
         </div>
-        <h1>Funktioner &amp; Sikkerhedsdokumentation</h1>
-        <p class="sec-hero-sub">
-          Hver enkelt funktion i <strong>WebSocket Værktøj</strong> har sin egen side med fuld teknisk forklaring, gennemsigtig risikovurdering og alle grundene til, at funktionen er helt sikker i både udviklings- og høj-sikkerhedsmiljøer.
-        </p>
+        <h1>Funktioner & Sikkerhedsdokumentation</h1>
+        <p class="sec-hero-sub">Hver eneste funktion i <strong>WebSocket Værktøj</strong> har sin egen side med fuld teknisk forklaring, gennemsigtig risikovurdering og alle grundene til, at funktionen er helt sikker i både udviklings- og høj-sikkerhedsmiljøer.</p>
+      </section>
 
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Kernefunktioner (v1.0 – v2.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Grundlæggende værktøjer til overvågning, JSON-inspektion, simulering, trafikblokering og fail-closed tilladte sider.</p>
         <div class="feat-grid">
-          <!-- FEATURE_CARDS_DA_START -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #1</span>
+                <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
+              </div>
+              <h3 style="margin-top: 12px;">Interaktivt JSON-objekttræ</h3>
+              <p style="margin-top: 8px;">Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-object-tree">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #2</span>
+                <span class="feat-safe-pill">✓ Renset historik & privat kanal</span>
+              </div>
+              <h3 style="margin-top: 12px;">Gem, redigér & gensend (Favoritter & Simulator)</h3>
+              <p style="margin-top: 8px;">Gem enhver besked som favorit med ét klik, redigér felterne i editoren, simulér indgående/udgående beskeder og opret manuelle WebSocket-forbindelser.</p>
+            </div>
+            <a class="feat-card-link" href="/features/save-edit-resend">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #3</span>
+                <span class="feat-safe-pill">✓ Fane-isoleret & auto-nulstillet</span>
+              </div>
+              <h3 style="margin-top: 12px;">Trafikstyring & Blokering i Realtid</h3>
+              <p style="margin-top: 8px;">Blokér udgående og/eller indgående WebSocket-beskeder øjeblikkeligt fra DevTools eller popup for at teste netværksudfald og fejlhåndtering.</p>
+            </div>
+            <a class="feat-card-link" href="/features/traffic-control-blocking">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.0.0 · Core #4</span>
+                <span class="feat-safe-pill">✓ Fail-Closed · FRA som standard</span>
+              </div>
+              <h3 style="margin-top: 12px;">Tilladte Sider & Fail-Closed Overvågning</h3>
+              <p style="margin-top: 8px;">Slået FRA som standard på alle websider. Injicerer udelukkende WebSocket-proxyen på domæner og porte, du selv tilføjer i popup-listen.</p>
+            </div>
+            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #5</span>
+                <span class="feat-safe-pill">✓ Tids- & dybdebegrænset</span>
+              </div>
+              <h3 style="margin-top: 12px;">Systemhændelser, Gruppering & Skemaløs Protobuf</h3>
+              <p style="margin-top: 8px;">Simulér klient-/serverlukninger (kode 1000–4999) og fejl, gruppér beskeder på JSON-felter, og dekodér binære Protobuf-beskeder uden skema.</p>
+            </div>
+            <a class="feat-card-link" href="/features/system-events-protobuf">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #6</span>
+                <span class="feat-safe-pill">✓ 100% lokalt bundlet</span>
+              </div>
+              <h3 style="margin-top: 12px;">Dansk, Engelsk, Tysk & Fransk (Lokal i18n)</h3>
+              <p style="margin-top: 8px;">Fuld understøttelse af dansk, engelsk, tysk og fransk i både udvidelsen og hjemmesiden — 100% lokalt bundlet uden eksterne oversættelses-API'er.</p>
+            </div>
+            <a class="feat-card-link" href="/features/multi-language-support">Læs funktion & sikkerhedsbevis →</a>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Avancerede udviklerfunktioner (v2.1 – v2.9)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Specialiserede fejlfindingsværktøjer med individuelle sikkerhedsbeviser og automatiserede regressionstests.</p>
+        <div class="feat-grid">
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.1.0 · #01</span>
                 <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
               </div>
-              <h3 style="margin-top: 12px;">Request ↔ Response Korrelation &amp; RTT</h3>
-              <p style="margin-top: 8px;">Kobler automatisk udgående forespørgsler med indgående svar via <code>id</code>, <code>requestId</code>, <code>correlationId</code> eller Socket.IO acks, viser svartid i ms og markerer timeouts.</p>
+              <h3 style="margin-top: 12px;">Request ↔ Response Korrelation & RTT</h3>
+              <p style="margin-top: 8px;">Kobler automatisk udgående forespørgsler med indgående svar via id, requestId, correlationId eller Socket.IO acks, viser RTT i ms og markerer timeouts.</p>
             </div>
-            <a class="feat-card-link" href="/features/request-response-correlation">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/request-response-correlation">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
@@ -61,76 +137,76 @@
                 <span class="feat-version-pill">v2.2.0 · #02</span>
                 <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
               </div>
-              <h3 style="margin-top: 12px;">JSON State Diffing</h3>
+              <h3 style="margin-top: 12px;">JSON State Diffing (Sammenlign beskeder)</h3>
               <p style="margin-top: 8px;">Sammenligner to vilkårlige JSON-beskeder — eller auto-differ mod forrige besked af samme type — og fremhæver kun tilføjede, ændrede og fjernede felter med RFC 6902 patch-kopi.</p>
             </div>
-            <a class="feat-card-link" href="/features/json-state-diffing">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/json-state-diffing">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.3.0 · #03</span>
-                <span class="feat-safe-pill">✓ ReDoS-fri &amp; afgrænset</span>
+                <span class="feat-safe-pill">✓ ReDoS-fri & afgrænset</span>
               </div>
-              <h3 style="margin-top: 12px;">Smart Heartbeat Folding &amp; Close-Codes</h3>
-              <p style="margin-top: 8px;">Folder gentagne <code>ping</code>/<code>pong</code>-rammer i en live sundhedsbjælke, opdager tavse zombie-forbindelser og oversætter alle RFC 6455 close-koder (<code>1000</code>–<code>4999</code>).</p>
+              <h3 style="margin-top: 12px;">Smart Heartbeat Folding & Close-Code Diagnostik</h3>
+              <p style="margin-top: 8px;">Folder gentagne ping/pong-rammer i en live sundhedsbjælke, opdager tavse zombie-forbindelser og oversætter alle RFC 6455 close-koder (1000–4999).</p>
             </div>
-            <a class="feat-card-link" href="/features/heartbeat-folding-close-codes">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/heartbeat-folding-close-codes">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.4.0 · #04</span>
-                <span class="feat-safe-pill">✓ Bombesikret &amp; offline</span>
+                <span class="feat-safe-pill">✓ Bombesikret & offline</span>
               </div>
               <h3 style="margin-top: 12px;">Protokol-bevidste Dekodere</h3>
               <p style="margin-top: 8px;">Auto-genkender og dekoder Socket.IO, SignalR, GraphQL-WS, JSON-RPC, MessagePack, CBOR og gzip/deflate med indbygget dekomprimeringsbombe-beskyttelse.</p>
             </div>
-            <a class="feat-card-link" href="/features/protocol-aware-decoders">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/protocol-aware-decoders">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.5.0 · #05</span>
-                <span class="feat-safe-pill">✓ Privat kanal &amp; auto-release</span>
+                <span class="feat-safe-pill">✓ Privat kanal & auto-release</span>
               </div>
-              <h3 style="margin-top: 12px;">Live Breakpoints &amp; Omskrivning</h3>
-              <p style="margin-top: 8px;">Sæt matchende WebSocket-beskeder på pause for live redigering før videresendelse, eller kør fane-isolerede omskrivningsregler med 60s TTL og automatisk frigivelse ved DevTools-lukning.</p>
+              <h3 style="margin-top: 12px;">Live Breakpoints & Omskrivningsregler</h3>
+              <p style="margin-top: 8px;">Sæt matchende WebSocket-beskeder på pause for live redigering før videresendelse, eller kør fane-isolerede omskrivningsregler med 60s TTL og auto-frigivelse.</p>
             </div>
-            <a class="feat-card-link" href="/features/live-breakpoints-rewrite-rules">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/live-breakpoints-rewrite-rules">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.6.0 · #06</span>
-                <span class="feat-safe-pill">✓ Fane-isoleret &amp; auto-reset</span>
+                <span class="feat-safe-pill">✓ Fane-isoleret & auto-reset</span>
               </div>
-              <h3 style="margin-top: 12px;">Chaos &amp; Netværksfejlinjektion</h3>
-              <p style="margin-top: 8px;">Simulér forsinkelse, jitter, pakketab, tavse zombie-forbindelser og <code>1006</code> reconnect-storme pr. fane med automatisk deaktivering, når DevTools lukkes.</p>
+              <h3 style="margin-top: 12px;">WebSocket Chaos & Netværksfejlinjektion</h3>
+              <p style="margin-top: 8px;">Simulér forsinkelse, jitter, pakketab, tavse zombie-forbindelser og 1006 reconnect-storme pr. fane med automatisk deaktivering ved DevTools-lukning.</p>
             </div>
-            <a class="feat-card-link" href="/features/chaos-fault-injection">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/chaos-fault-injection">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.7.0 · #07</span>
-                <span class="feat-safe-pill">✓ O(1) RAM &amp; token-renset</span>
+                <span class="feat-safe-pill">✓ O(1) RAM & token-renset</span>
               </div>
-              <h3 style="margin-top: 12px;">Duplikat-detektor &amp; Live Metrikker</h3>
-              <p style="margin-top: 8px;">Måler live <code>msg/s</code>, <code>KB/s</code>, 60s SVG-sparkline og top-events i konstant hukommelse, og advarer øjeblikkeligt mod duplikerede sockets og dobbelt-abonnementer.</p>
+              <h3 style="margin-top: 12px;">Duplikat-detektor & Live Metrikker</h3>
+              <p style="margin-top: 8px;">Måler live msg/s, KB/s, 60s SVG-sparkline og top-events i konstant hukommelse, og advarer øjeblikkeligt mod duplikerede sockets og dobbelt-abonnementer.</p>
             </div>
-            <a class="feat-card-link" href="/features/duplicate-connection-metrics">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/duplicate-connection-metrics">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.8.0 · #08</span>
-                <span class="feat-safe-pill">✓ Auto-maskering &amp; offline</span>
+                <span class="feat-safe-pill">✓ Auto-maskering & offline</span>
               </div>
-              <h3 style="margin-top: 12px;">Optag, Rens &amp; Offline Afspilning</h3>
-              <p style="margin-top: 8px;">Eksportér sessioner som <code>.wsv.json</code> eller Markdown med automatisk maskering af JWT'er, tokens og adgangskoder — og afspil indgående server-strømme lokalt offline.</p>
+              <h3 style="margin-top: 12px;">Optag, Rens & Offline Afspilning</h3>
+              <p style="margin-top: 8px;">Eksportér sessioner som .wsv.json eller Markdown med automatisk maskering af JWT'er, tokens og adgangskoder — og afspil indgående server-strømme lokalt offline.</p>
             </div>
-            <a class="feat-card-link" href="/features/record-sanitize-offline-replay">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/record-sanitize-offline-replay">Læs funktion & sikkerhedsbevis →</a>
           </article>
           <article class="feat-card">
             <div>
@@ -138,12 +214,11 @@
                 <span class="feat-version-pill">v2.9.0 · #09</span>
                 <span class="feat-safe-pill">✓ Kun typer, nul rå data</span>
               </div>
-              <h3 style="margin-top: 12px;">Skema-inferens &amp; Drift-advarsler</h3>
+              <h3 style="margin-top: 12px;">TypeScript / JSON Schema-inferens & Drift-advarsler</h3>
               <p style="margin-top: 8px;">Generér TypeScript-interfaces og JSON Schema (Draft 2020-12) fra live beskeder med 1 klik og opdag skema-drift — garanteret uden rå payload-værdier.</p>
             </div>
-            <a class="feat-card-link" href="/features/schema-inference-drift-alerts">Læs funktion &amp; sikkerhedsbevis →</a>
+            <a class="feat-card-link" href="/features/schema-inference-drift-alerts">Læs funktion & sikkerhedsbevis →</a>
           </article>
-          <!-- FEATURE_CARDS_DA_END -->
         </div>
       </section>
     </div>
@@ -152,25 +227,99 @@
       <section class="sec-hero">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Security-Audited Developer Features · 100% Local</span>
+          <span>All 15 Security-Audited Features · 100% Local · DA / EN / DE / FR</span>
         </div>
-        <h1>Features &amp; Security Documentation</h1>
-        <p class="sec-hero-sub">
-          Every feature in <strong>WebSocket Værktøj</strong> has its own dedicated page with a technical walkthrough, honest risk analysis, and every reason why the implementation is safe for both everyday development and high-security environments.
-        </p>
+        <h1>Features & Security Documentation</h1>
+        <p class="sec-hero-sub">Every single feature in <strong>WebSocket Værktøj</strong> has its own dedicated page with a technical walkthrough, honest risk analysis, and every reason why the implementation is safe for both everyday development and high-security environments.</p>
+      </section>
 
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Core Functions (v1.0 – v2.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Essential tools for fail-closed monitoring, JSON object trees, simulation, real-time traffic blocking, and local multi-language support.</p>
         <div class="feat-grid">
-          <!-- FEATURE_CARDS_EN_START -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #1</span>
+                <span class="feat-safe-pill">✓ 100% DevTools-Only</span>
+              </div>
+              <h3 style="margin-top: 12px;">Interactive JSON Object Tree</h3>
+              <p style="margin-top: 8px;">View WebSocket messages as collapsible JSON objects — with automatic parsing of nested stringified JSON, SignalR, and Socket.IO frames.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-object-tree">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #2</span>
+                <span class="feat-safe-pill">✓ Sanitized History & Private Port</span>
+              </div>
+              <h3 style="margin-top: 12px;">Save, Edit & Resend (Favorites & Simulator)</h3>
+              <p style="margin-top: 8px;">Star any message in one click, edit payloads in CodeMirror, simulate incoming/outgoing frames, and open manual WebSocket connections.</p>
+            </div>
+            <a class="feat-card-link" href="/features/save-edit-resend">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #3</span>
+                <span class="feat-safe-pill">✓ Tab-Scoped & Auto-Reset</span>
+              </div>
+              <h3 style="margin-top: 12px;">Real-Time Traffic Control & Blocking</h3>
+              <p style="margin-top: 8px;">Block outgoing and/or incoming WebSocket frames live from DevTools or the toolbar popup to test network drops and error handling.</p>
+            </div>
+            <a class="feat-card-link" href="/features/traffic-control-blocking">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.0.0 · Core #4</span>
+                <span class="feat-safe-pill">✓ Fail-Closed · OFF by Default</span>
+              </div>
+              <h3 style="margin-top: 12px;">Allowed Sites & Fail-Closed Monitoring</h3>
+              <p style="margin-top: 8px;">OFF by default on every website. Injects the WebSocket proxy exclusively on hosts, ports, or wildcards you explicitly add to Allowed Sites.</p>
+            </div>
+            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #5</span>
+                <span class="feat-safe-pill">✓ Time- & Depth-Bounded</span>
+              </div>
+              <h3 style="margin-top: 12px;">System Events, Grouping & Schema-less Protobuf</h3>
+              <p style="margin-top: 8px;">Simulate client/server closes (codes 1000–4999) and errors, group messages by JSON fields, and decode binary Protobuf frames without schemas.</p>
+            </div>
+            <a class="feat-card-link" href="/features/system-events-protobuf">Read feature & safety proof →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #6</span>
+                <span class="feat-safe-pill">✓ 100% Locally Bundled</span>
+              </div>
+              <h3 style="margin-top: 12px;">Danish, English, German & French (Local i18n)</h3>
+              <p style="margin-top: 8px;">Full support for Danish, English, German, and French across both the extension and website — 100% locally bundled with zero external translation APIs.</p>
+            </div>
+            <a class="feat-card-link" href="/features/multi-language-support">Read feature & safety proof →</a>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Advanced Developer Functions (v2.1 – v2.9)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Specialized debugging capabilities with dedicated threat models, safety proofs, and automated regression tests.</p>
+        <div class="feat-grid">
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.1.0 · #01</span>
                 <span class="feat-safe-pill">✓ 100% DevTools-Only</span>
               </div>
-              <h3 style="margin-top: 12px;">Request ↔ Response Correlation &amp; RTT</h3>
-              <p style="margin-top: 8px;">Automatically pairs outbound requests with inbound responses by <code>id</code>, <code>requestId</code>, <code>correlationId</code>, or Socket.IO acks, showing live round-trip latency (ms) and timeouts.</p>
+              <h3 style="margin-top: 12px;">Request ↔ Response Correlation & RTT</h3>
+              <p style="margin-top: 8px;">Automatically pairs outbound requests with inbound responses by id, requestId, correlationId, or Socket.IO acks, showing live RTT (ms) and timeouts.</p>
             </div>
-            <a class="feat-card-link" href="/features/request-response-correlation">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/request-response-correlation">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
@@ -178,76 +327,76 @@
                 <span class="feat-version-pill">v2.2.0 · #02</span>
                 <span class="feat-safe-pill">✓ 100% DevTools-Only</span>
               </div>
-              <h3 style="margin-top: 12px;">JSON State Diffing</h3>
+              <h3 style="margin-top: 12px;">JSON State Diffing (Compare Frames)</h3>
               <p style="margin-top: 8px;">Compares any two JSON messages — or auto-diffs against the previous frame of the same event type — highlighting only added, changed, and removed fields with RFC 6902 patch export.</p>
             </div>
-            <a class="feat-card-link" href="/features/json-state-diffing">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/json-state-diffing">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.3.0 · #03</span>
-                <span class="feat-safe-pill">✓ ReDoS-Free &amp; Bounded</span>
+                <span class="feat-safe-pill">✓ ReDoS-Free & Bounded</span>
               </div>
-              <h3 style="margin-top: 12px;">Smart Heartbeat Folding &amp; Close Codes</h3>
-              <p style="margin-top: 8px;">Folds noisy <code>ping</code>/<code>pong</code> keep-alives into a compact health bar, alerts on overdue zombie sockets, and explains RFC 6455 close codes (<code>1000</code>–<code>4999</code>).</p>
+              <h3 style="margin-top: 12px;">Smart Heartbeat Folding & Close-Code Diagnostics</h3>
+              <p style="margin-top: 8px;">Folds noisy ping/pong keep-alives into a compact health bar, alerts on overdue zombie sockets, and explains RFC 6455 close codes (1000–4999).</p>
             </div>
-            <a class="feat-card-link" href="/features/heartbeat-folding-close-codes">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/heartbeat-folding-close-codes">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.4.0 · #04</span>
-                <span class="feat-safe-pill">✓ Bomb-Proof &amp; Offline</span>
+                <span class="feat-safe-pill">✓ Bomb-Proof & Offline</span>
               </div>
               <h3 style="margin-top: 12px;">Protocol-Aware Decoders</h3>
               <p style="margin-top: 8px;">Auto-detects and decodes Socket.IO, SignalR, GraphQL-WS, JSON-RPC, MessagePack, CBOR, and gzip/deflate frames with streaming decompression bomb protection.</p>
             </div>
-            <a class="feat-card-link" href="/features/protocol-aware-decoders">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/protocol-aware-decoders">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.5.0 · #05</span>
-                <span class="feat-safe-pill">✓ Private Port &amp; Auto-Release</span>
+                <span class="feat-safe-pill">✓ Private Port & Auto-Release</span>
               </div>
-              <h3 style="margin-top: 12px;">Live Breakpoints &amp; Rewrite Rules</h3>
-              <p style="margin-top: 8px;">Pause matching WebSocket frames for live payload editing before resuming or dropping, or run tab-scoped JSON rewrite rules with 60s TTL and instant auto-release on DevTools close.</p>
+              <h3 style="margin-top: 12px;">Live Breakpoints & Rewrite Rules</h3>
+              <p style="margin-top: 8px;">Pause matching WebSocket frames for live payload editing before resuming or dropping, or run tab-scoped JSON rewrite rules with 60s TTL and instant auto-release.</p>
             </div>
-            <a class="feat-card-link" href="/features/live-breakpoints-rewrite-rules">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/live-breakpoints-rewrite-rules">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.6.0 · #06</span>
-                <span class="feat-safe-pill">✓ Tab-Scoped &amp; Auto-Reset</span>
+                <span class="feat-safe-pill">✓ Tab-Scoped & Auto-Reset</span>
               </div>
-              <h3 style="margin-top: 12px;">Chaos &amp; Fault Injection</h3>
-              <p style="margin-top: 8px;">Simulate per-direction latency, jitter, packet drops, silent zombie stalls, and <code>1006</code> reconnect storms scoped strictly to the active tab with auto-reset on close.</p>
+              <h3 style="margin-top: 12px;">WebSocket Chaos & Network Fault Injection</h3>
+              <p style="margin-top: 8px;">Simulate per-direction latency, jitter, packet drops, silent zombie stalls, and 1006 reconnect storms scoped strictly to the active tab with auto-reset on close.</p>
             </div>
-            <a class="feat-card-link" href="/features/chaos-fault-injection">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/chaos-fault-injection">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.7.0 · #07</span>
-                <span class="feat-safe-pill">✓ O(1) RAM &amp; Token-Safe</span>
+                <span class="feat-safe-pill">✓ O(1) RAM & Token-Safe</span>
               </div>
-              <h3 style="margin-top: 12px;">Duplicate Detector &amp; Live Metrics</h3>
-              <p style="margin-top: 8px;">Tracks live <code>msg/s</code>, <code>KB/s</code>, 60s SVG sparkline, and top event types in bounded memory while alerting on leaked duplicate sockets and redundant subscriptions.</p>
+              <h3 style="margin-top: 12px;">Duplicate Connection Detector & Live Metrics</h3>
+              <p style="margin-top: 8px;">Tracks live msg/s, KB/s, 60s SVG sparkline, and top event types in bounded memory while alerting on leaked duplicate sockets and redundant subscriptions.</p>
             </div>
-            <a class="feat-card-link" href="/features/duplicate-connection-metrics">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/duplicate-connection-metrics">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
               <div class="feat-card-top">
                 <span class="feat-version-pill">v2.8.0 · #08</span>
-                <span class="feat-safe-pill">✓ Auto-Redacted &amp; Offline</span>
+                <span class="feat-safe-pill">✓ Auto-Redacted & Offline</span>
               </div>
-              <h3 style="margin-top: 12px;">Record, Sanitize &amp; Offline Replay</h3>
-              <p style="margin-top: 8px;">Export sessions as <code>.wsv.json</code> or Markdown with automatic JWT/token/secret redaction ON by default, and replay inbound server frames locally with original timing.</p>
+              <h3 style="margin-top: 12px;">Record, Sanitize & Offline Replay</h3>
+              <p style="margin-top: 8px;">Export sessions as .wsv.json or Markdown with automatic JWT/token/secret redaction ON by default, and replay inbound server frames locally with original timing.</p>
             </div>
-            <a class="feat-card-link" href="/features/record-sanitize-offline-replay">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/record-sanitize-offline-replay">Read feature & safety proof →</a>
           </article>
           <article class="feat-card">
             <div>
@@ -255,12 +404,391 @@
                 <span class="feat-version-pill">v2.9.0 · #09</span>
                 <span class="feat-safe-pill">✓ Types Only, Zero Raw Data</span>
               </div>
-              <h3 style="margin-top: 12px;">Schema Inference &amp; Drift Alerts</h3>
+              <h3 style="margin-top: 12px;">TypeScript / JSON Schema Inference & Drift Alerts</h3>
               <p style="margin-top: 8px;">Generate TypeScript interfaces and JSON Schemas (Draft 2020-12) from live frames in one click and detect breaking schema drift — emitting zero raw payload values.</p>
             </div>
-            <a class="feat-card-link" href="/features/schema-inference-drift-alerts">Read feature &amp; safety proof →</a>
+            <a class="feat-card-link" href="/features/schema-inference-drift-alerts">Read feature & safety proof →</a>
           </article>
-          <!-- FEATURE_CARDS_EN_END -->
+        </div>
+      </section>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Alle 15 sicherheitsgeprüften Funktionen · 100% lokal · DA / EN / DE / FR</span>
+        </div>
+        <h1>Funktionen & Sicherheitsdokumentation</h1>
+        <p class="sec-hero-sub">Jede einzelne Funktion von <strong>WebSocket Værktøj</strong> verfügt über eine eigene Seite mit technischer Erklärung, ehrlicher Risikoanalyse und allen Gründen, warum sie sowohl im Alltag als auch in Hochsicherheitsumgebungen sicher ist.</p>
+      </section>
+
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Kernfunktionen (v1.0 – v2.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Grundlegende Werkzeuge für Fail-Closed-Überwachung, JSON-Objektbäume, Simulation, Live-Blockierung und lokale Mehrsprachigkeit.</p>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #1</span>
+                <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
+              </div>
+              <h3 style="margin-top: 12px;">Interaktiver JSON-Objektbaum</h3>
+              <p style="margin-top: 8px;">Zeigt WebSocket-Nachrichten als aufklappbare JSON-Objekte — inkl. automatischem Parsen verschachtelter JSON-Strings, SignalR und Socket.IO.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-object-tree">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #2</span>
+                <span class="feat-safe-pill">✓ Bereinigte Historie & Privater Kanal</span>
+              </div>
+              <h3 style="margin-top: 12px;">Speichern, Bearbeiten & Neu senden (Favoriten & Simulator)</h3>
+              <p style="margin-top: 8px;">Nachrichten mit einem Klick als Favorit speichern, im CodeMirror-Editor bearbeiten, eingehend/ausgehend simulieren und manuelle WebSockets öffnen.</p>
+            </div>
+            <a class="feat-card-link" href="/features/save-edit-resend">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #3</span>
+                <span class="feat-safe-pill">✓ Tab-isoliert & Auto-Reset</span>
+              </div>
+              <h3 style="margin-top: 12px;">Echtzeit-Traffic-Steuerung & Blockierung</h3>
+              <p style="margin-top: 8px;">Blockieren Sie ausgehende und/oder eingehende WebSocket-Frames live aus DevTools oder dem Popup zum Testen von Netzwerkausfällen.</p>
+            </div>
+            <a class="feat-card-link" href="/features/traffic-control-blocking">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.0.0 · Core #4</span>
+                <span class="feat-safe-pill">✓ Fail-Closed · Standard AUS</span>
+              </div>
+              <h3 style="margin-top: 12px;">Erlaubte Seiten & Fail-Closed-Überwachung</h3>
+              <p style="margin-top: 8px;">Standardmäßig auf allen Websites AUS. Injiziert den WebSocket-Proxy ausschließlich auf explizit freigegebenen Hosts, Ports oder Wildcards.</p>
+            </div>
+            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #5</span>
+                <span class="feat-safe-pill">✓ Zeit- & Tiefenbegrenzt</span>
+              </div>
+              <h3 style="margin-top: 12px;">Systemereignisse, Gruppierung & Schemaloses Protobuf</h3>
+              <p style="margin-top: 8px;">Simulieren Sie Client-/Server-Schließungen (1000–4999) und Fehler, gruppieren Sie nach JSON-Feldern und dekodieren Sie binäres Protobuf ohne Schema.</p>
+            </div>
+            <a class="feat-card-link" href="/features/system-events-protobuf">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #6</span>
+                <span class="feat-safe-pill">✓ 100% lokal gebündelt</span>
+              </div>
+              <h3 style="margin-top: 12px;">Dänisch, Englisch, Deutsch & Französisch (Lokale i18n)</h3>
+              <p style="margin-top: 8px;">Volle Unterstützung für Dänisch, Englisch, Deutsch und Französisch in Erweiterung und Website — 100% lokal gebündelt ohne externe Übersetzungs-APIs.</p>
+            </div>
+            <a class="feat-card-link" href="/features/multi-language-support">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Erweiterte Entwicklerfunktionen (v2.1 – v2.9)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Spezialisierte Debugging-Funktionen mit eigenem Bedrohungsmodell, Sicherheitsnachweisen und automatisierten Tests.</p>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.1.0 · #01</span>
+                <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
+              </div>
+              <h3 style="margin-top: 12px;">Request ↔ Response Korrelation & RTT</h3>
+              <p style="margin-top: 8px;">Verknüpft ausgehende Anfragen automatisch mit eingehenden Antworten über id, requestId, correlationId oder Socket.IO-Acks und zeigt RTT (ms) sowie Timeouts.</p>
+            </div>
+            <a class="feat-card-link" href="/features/request-response-correlation">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.2.0 · #02</span>
+                <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
+              </div>
+              <h3 style="margin-top: 12px;">JSON State Diffing (Frames vergleichen)</h3>
+              <p style="margin-top: 8px;">Vergleicht beliebige zwei JSON-Nachrichten — oder auto-difft mit der vorherigen Nachricht desselben Typs — inkl. RFC-6902-JSON-Patch-Kopie.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-state-diffing">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.3.0 · #03</span>
+                <span class="feat-safe-pill">✓ ReDoS-frei & begrenzt</span>
+              </div>
+              <h3 style="margin-top: 12px;">Smart Heartbeat Folding & Close-Code-Diagnose</h3>
+              <p style="margin-top: 8px;">Faltet wiederkehrende ping/pong-Keep-Alives in einer Statusleiste, erkennt Zombie-Verbindungen und erklärt alle RFC-6455-Close-Codes (1000–4999).</p>
+            </div>
+            <a class="feat-card-link" href="/features/heartbeat-folding-close-codes">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.4.0 · #04</span>
+                <span class="feat-safe-pill">✓ Bombensicher & Offline</span>
+              </div>
+              <h3 style="margin-top: 12px;">Protokollbewusste Decoder</h3>
+              <p style="margin-top: 8px;">Erkennt und dekodiert Socket.IO, SignalR, GraphQL-WS, JSON-RPC, MessagePack, CBOR und Gzip/Deflate mit Schutz vor Dekompressionsbomben.</p>
+            </div>
+            <a class="feat-card-link" href="/features/protocol-aware-decoders">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.5.0 · #05</span>
+                <span class="feat-safe-pill">✓ Privater Port & Auto-Release</span>
+              </div>
+              <h3 style="margin-top: 12px;">Live-Breakpoints & Rewrite-Regeln</h3>
+              <p style="margin-top: 8px;">Pausieren Sie passende WebSocket-Frames zur Live-Bearbeitung oder führen Sie Tab-isolierte JSON-Rewrite-Regeln mit 60s TTL und Auto-Release aus.</p>
+            </div>
+            <a class="feat-card-link" href="/features/live-breakpoints-rewrite-rules">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.6.0 · #06</span>
+                <span class="feat-safe-pill">✓ Tab-isoliert & Auto-Reset</span>
+              </div>
+              <h3 style="margin-top: 12px;">WebSocket Chaos & Netzwerk-Fehlerinjektion</h3>
+              <p style="margin-top: 8px;">Simulieren Sie Latenz, Jitter, Paketverlust, stille Zombie-Verbindungen und 1006-Reconnect-Stürme isoliert für den aktiven Tab mit Auto-Reset.</p>
+            </div>
+            <a class="feat-card-link" href="/features/chaos-fault-injection">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.7.0 · #07</span>
+                <span class="feat-safe-pill">✓ O(1) RAM & Token-sicher</span>
+              </div>
+              <h3 style="margin-top: 12px;">Duplikat-Detektor & Live-Metriken</h3>
+              <p style="margin-top: 8px;">Misst live Msg/s, KB/s, 60s-SVG-Sparkline und Top-Events in konstantem Speicher und warnt sofort vor doppelten Sockets und Mehrfach-Abos.</p>
+            </div>
+            <a class="feat-card-link" href="/features/duplicate-connection-metrics">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.8.0 · #08</span>
+                <span class="feat-safe-pill">✓ Auto-geschwärzt & Offline</span>
+              </div>
+              <h3 style="margin-top: 12px;">Aufzeichnen, Bereinigen & Offline-Replay</h3>
+              <p style="margin-top: 8px;">Exportieren Sie Sitzungen als .wsv.json oder Markdown mit standardmäßiger JWT-/Token-/Geheimnis-Schwärzung und spielen Sie eingehende Frames offline ab.</p>
+            </div>
+            <a class="feat-card-link" href="/features/record-sanitize-offline-replay">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.9.0 · #09</span>
+                <span class="feat-safe-pill">✓ Nur Typen, keine Rohdaten</span>
+              </div>
+              <h3 style="margin-top: 12px;">TypeScript- / JSON-Schema-Inferenz & Drift-Warnungen</h3>
+              <p style="margin-top: 8px;">Generieren Sie TypeScript-Interfaces und JSON-Schemas (Draft 2020-12) mit 1 Klick aus Live-Frames und erkennen Sie Schema-Drift — garantiert ohne Rohdaten.</p>
+            </div>
+            <a class="feat-card-link" href="/features/schema-inference-drift-alerts">Funktion & Sicherheitsnachweis lesen →</a>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Les 15 fonctionnalités auditées · 100% local · DA / EN / DE / FR</span>
+        </div>
+        <h1>Fonctionnalités & Documentation de Sécurité</h1>
+        <p class="sec-hero-sub">Chaque fonctionnalité de <strong>WebSocket Værktøj</strong> dispose de sa propre page avec explication technique, analyse honnête des risques et toutes les raisons pour lesquelles l'implémentation est sûre même en environnement sensible.</p>
+      </section>
+
+      <section style="margin-bottom: 48px;">
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Fonctions cœur (v1.0 – v2.0)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Outils essentiels pour la surveillance fail-closed, l'arbre JSON, la simulation, le blocage temps réel et le multilingue local.</p>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #1</span>
+                <span class="feat-safe-pill">✓ 100% local DevTools</span>
+              </div>
+              <h3 style="margin-top: 12px;">Arbre d'objets JSON interactif</h3>
+              <p style="margin-top: 8px;">Affiche les messages WebSocket comme des objets JSON pliables — avec décodage automatique du JSON imbriqué, SignalR et Socket.IO.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-object-tree">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #2</span>
+                <span class="feat-safe-pill">✓ Historique nettoyé & Port privé</span>
+              </div>
+              <h3 style="margin-top: 12px;">Enregistrer, Modifier & Renvoyer (Favoris & Simulateur)</h3>
+              <p style="margin-top: 8px;">Enregistrez tout message en favori en 1 clic, modifiez le JSON dans CodeMirror, simulez des trames entrantes/sortantes et ouvrez des WebSockets manuels.</p>
+            </div>
+            <a class="feat-card-link" href="/features/save-edit-resend">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #3</span>
+                <span class="feat-safe-pill">✓ Isolé par onglet & Auto-reset</span>
+              </div>
+              <h3 style="margin-top: 12px;">Contrôle & Blocage du Trafic en Temps Réel</h3>
+              <p style="margin-top: 8px;">Bloquez instantanément les trames WebSocket sortantes et/ou entrantes depuis DevTools ou la popup pour tester les coupures réseau.</p>
+            </div>
+            <a class="feat-card-link" href="/features/traffic-control-blocking">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.0.0 · Core #4</span>
+                <span class="feat-safe-pill">✓ Fail-Closed · DÉSACTIVÉ par défaut</span>
+              </div>
+              <h3 style="margin-top: 12px;">Sites Autorisés & Surveillance Fail-Closed</h3>
+              <p style="margin-top: 8px;">DÉSACTIVÉ par défaut sur tous les sites. N'injecte le proxy WebSocket que sur les hôtes, ports ou sous-domaines explicitement autorisés.</p>
+            </div>
+            <a class="feat-card-link" href="/features/allowed-sites-monitoring">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #5</span>
+                <span class="feat-safe-pill">✓ Borné en temps & profondeur</span>
+              </div>
+              <h3 style="margin-top: 12px;">Événements Système, Groupement & Protobuf sans Schéma</h3>
+              <p style="margin-top: 8px;">Simulez des fermetures client/serveur (1000–4999) et erreurs, groupez par champ JSON et décodez le Protobuf binaire sans fichier .proto.</p>
+            </div>
+            <a class="feat-card-link" href="/features/system-events-protobuf">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v1.0.0 · Core #6</span>
+                <span class="feat-safe-pill">✓ 100% embarqué localement</span>
+              </div>
+              <h3 style="margin-top: 12px;">Danois, Anglais, Allemand & Français (i18n locale)</h3>
+              <p style="margin-top: 8px;">Prise en charge complète du danois, de l'anglais, de l'allemand et du français dans l'extension et le site — 100% embarquée sans API externe.</p>
+            </div>
+            <a class="feat-card-link" href="/features/multi-language-support">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="font-size: 22px; margin-bottom: 6px;">Fonctions développeur avancées (v2.1 – v2.9)</h2>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px;">Outils de débogage avancés accompagnés de preuves de sécurité et de tests de régression automatisés.</p>
+        <div class="feat-grid">
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.1.0 · #01</span>
+                <span class="feat-safe-pill">✓ 100% local DevTools</span>
+              </div>
+              <h3 style="margin-top: 12px;">Corrélation Requête ↔ Réponse & RTT</h3>
+              <p style="margin-top: 8px;">Associe automatiquement requêtes sortantes et réponses entrantes via id, requestId, correlationId ou acks Socket.IO avec latence RTT (ms) et timeouts.</p>
+            </div>
+            <a class="feat-card-link" href="/features/request-response-correlation">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.2.0 · #02</span>
+                <span class="feat-safe-pill">✓ 100% local DevTools</span>
+              </div>
+              <h3 style="margin-top: 12px;">Diff d'état JSON (Comparer des trames)</h3>
+              <p style="margin-top: 8px;">Compare deux messages JSON — ou diff automatique avec la trame précédente du même type — en mettant en évidence ajouts, modifications, suppressions et patch RFC 6902.</p>
+            </div>
+            <a class="feat-card-link" href="/features/json-state-diffing">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.3.0 · #03</span>
+                <span class="feat-safe-pill">✓ Sans ReDoS & borné</span>
+              </div>
+              <h3 style="margin-top: 12px;">Repli intelligent des Heartbeats & Codes de fermeture</h3>
+              <p style="margin-top: 8px;">Regroupe les ping/pong répétitifs dans une barre d'état, alerte sur les connexions zombies et traduit tous les codes de fermeture RFC 6455 (1000–4999).</p>
+            </div>
+            <a class="feat-card-link" href="/features/heartbeat-folding-close-codes">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.4.0 · #04</span>
+                <span class="feat-safe-pill">✓ Anti-bombe & Hors ligne</span>
+              </div>
+              <h3 style="margin-top: 12px;">Décodeurs conscients des protocoles</h3>
+              <p style="margin-top: 8px;">Détecte et décode Socket.IO, SignalR, GraphQL-WS, JSON-RPC, MessagePack, CBOR et gzip/deflate avec protection anti-bombe de décompression.</p>
+            </div>
+            <a class="feat-card-link" href="/features/protocol-aware-decoders">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.5.0 · #05</span>
+                <span class="feat-safe-pill">✓ Port privé & Libération auto</span>
+              </div>
+              <h3 style="margin-top: 12px;">Points d'arrêt Live & Règles de réécriture</h3>
+              <p style="margin-top: 8px;">Mettez en pause les trames WebSocket correspondantes pour les éditer en direct, ou appliquez des règles de réécriture JSON isolées par onglet avec TTL 60s et libération auto.</p>
+            </div>
+            <a class="feat-card-link" href="/features/live-breakpoints-rewrite-rules">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.6.0 · #06</span>
+                <span class="feat-safe-pill">✓ Isolé par onglet & Auto-reset</span>
+              </div>
+              <h3 style="margin-top: 12px;">Chaos WebSocket & Injection de Pannes Réseau</h3>
+              <p style="margin-top: 8px;">Simulez latence, gigue, perte de paquets, connexions zombies silencieuses et tempêtes de reconnexion 1006 isolées à l'onglet actif avec réinitialisation auto.</p>
+            </div>
+            <a class="feat-card-link" href="/features/chaos-fault-injection">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.7.0 · #07</span>
+                <span class="feat-safe-pill">✓ RAM O(1) & Jetons masqués</span>
+              </div>
+              <h3 style="margin-top: 12px;">Détecteur de doublons & Métriques en direct</h3>
+              <p style="margin-top: 8px;">Suit en direct msg/s, Ko/s, sparkline SVG 60s et top événements en mémoire constante tout en signalant sockets dupliquées et abonnements redondants.</p>
+            </div>
+            <a class="feat-card-link" href="/features/duplicate-connection-metrics">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.8.0 · #08</span>
+                <span class="feat-safe-pill">✓ Masqué auto & Hors ligne</span>
+              </div>
+              <h3 style="margin-top: 12px;">Enregistrer, Nettoyer & Relecture Hors Ligne</h3>
+              <p style="margin-top: 8px;">Exportez en .wsv.json ou Markdown avec masquage automatique des JWT/jetons/secrets par défaut, et rejouez les trames entrantes localement hors ligne.</p>
+            </div>
+            <a class="feat-card-link" href="/features/record-sanitize-offline-replay">Lire la fonction & la preuve de sécurité →</a>
+          </article>
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.9.0 · #09</span>
+                <span class="feat-safe-pill">✓ Types seuls, zéro donnée brute</span>
+              </div>
+              <h3 style="margin-top: 12px;">Inférence de Schéma TypeScript / JSON & Alertes de Dérive</h3>
+              <p style="margin-top: 8px;">Générez des interfaces TypeScript et schémas JSON (Draft 2020-12) en 1 clic et détectez les dérives de schéma — sans jamais exposer aucune valeur brute.</p>
+            </div>
+            <a class="feat-card-link" href="/features/schema-inference-drift-alerts">Lire la fonction & la preuve de sécurité →</a>
+          </article>
         </div>
       </section>
     </div>
@@ -270,14 +798,36 @@
     <div class="container footer-inner">
       <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
       <div class="footer-links">
-        <a href="/" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
-        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
       </div>
     </div>
   </footer>
 
-  <script src="/lang-toggle.js"></script>
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Funktioner & Sikkerhed — WebSocket Værktøj",
+            "description": "Udforsk alle 15 funktioner i WebSocket Værktøj med komplet sikkerhedsanalyse på dansk, engelsk, tysk og fransk."
+      },
+      "en": {
+            "title": "Features & Security — WebSocket Værktøj",
+            "description": "Explore all 15 features in WebSocket Værktøj with complete security risk & safety proofs in Danish, English, German, and French."
+      },
+      "de": {
+            "title": "Funktionen & Sicherheit — WebSocket Værktøj",
+            "description": "Entdecken Sie alle 15 Funktionen von WebSocket Værktøj mit vollständigen Sicherheitsnachweisen auf Dänisch, Englisch, Deutsch und Französisch."
+      },
+      "fr": {
+            "title": "Fonctionnalités & Sécurité — WebSocket Værktøj",
+            "description": "Découvrez les 15 fonctionnalités de WebSocket Værktøj avec preuves de sécurité complètes en danois, anglais, allemand et français."
+      }
+},
+    });
+  </script>
 </body>
 </html>

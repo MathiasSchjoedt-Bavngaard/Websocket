@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 
@@ -34,7 +34,13 @@ test("website i18n normalizes all 4 supported languages and query strings", asyn
 });
 
 test("all website pages include the 4-language top toggle and i18n.js", async () => {
-  const pages = ["index.html", "privacy.html", "security.html"];
+  const featureFiles = (await readdir(new URL("../website/features/", import.meta.url)))
+    .filter((name) => name.endsWith(".html"))
+    .map((name) => `features/${name}`);
+
+  assert.equal(featureFiles.length, 15, "Expected all 15 feature pages to exist");
+
+  const pages = ["index.html", "features.html", "privacy.html", "security.html", ...featureFiles];
 
   for (const page of pages) {
     const html = await readFile(new URL(`../website/${page}`, import.meta.url), "utf8");
@@ -48,8 +54,12 @@ test("all website pages include the 4-language top toggle and i18n.js", async ()
   }
 });
 
-test("privacy.html and security.html contain all 4 language content blocks", async () => {
-  for (const page of ["privacy.html", "security.html"]) {
+test("features, feature subpages, privacy, and security contain all 4 language content blocks", async () => {
+  const featureFiles = (await readdir(new URL("../website/features/", import.meta.url)))
+    .filter((name) => name.endsWith(".html"))
+    .map((name) => `features/${name}`);
+
+  for (const page of ["features.html", "privacy.html", "security.html", ...featureFiles]) {
     const html = await readFile(new URL(`../website/${page}`, import.meta.url), "utf8");
     for (const lang of LANGUAGES) {
       assert.ok(
@@ -57,6 +67,16 @@ test("privacy.html and security.html contain all 4 language content blocks", asy
         `${page} should include data-lang-block="${lang}"`,
       );
     }
+  }
+
+  // Verify features.html links to every single feature page
+  const featuresHtml = await readFile(new URL("../website/features.html", import.meta.url), "utf8");
+  for (const rel of featureFiles) {
+    const slug = rel.replace(/^features\//, "").replace(/\.html$/, "");
+    assert.ok(
+      featuresHtml.includes(`href="/features/${slug}"`),
+      `features.html should link to /features/${slug}`,
+    );
   }
 });
 

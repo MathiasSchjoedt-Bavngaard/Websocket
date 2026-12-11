@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" data-active-lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chaos &amp; Netværksfejlinjektion — WebSocket Værktøj</title>
-  <meta name="description" content="Simulér WebSocket-latens, jitter, pakketab, tavse zombie-forbindelser og reconnect-storme pr. fane med fuld sikkerhedsanalyse." />
+  <title>WebSocket Chaos &amp; Netværksfejlinjektion — WebSocket Værktøj</title>
+  <meta name="description" content="Simulér forsinkelse, jitter, pakketab, tavse zombie-forbindelser og 1006 reconnect-storme pr. fane med automatisk deaktivering ved DevTools-lukning." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -16,14 +16,17 @@
         <span>WebSocket Værktøj</span>
         <span class="brand-badge">DK · EU</span>
       </a>
+
       <nav class="nav-links">
-        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
-        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
-        <div class="lang-toggle" role="group" aria-label="Sprog">
-          <button type="button" class="lang-btn active" data-lang="da">DA</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
         </div>
       </nav>
     </div>
@@ -35,24 +38,22 @@
         <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Funktion #06 · Introduceret i v2.6.0 · Fane-isoleret &amp; Auto-Reset</span>
+          <span>Funktion #06 · Introduceret i v2.6.0 · Fane-isoleret & Auto-Reset</span>
         </div>
-        <h1>WebSocket Chaos &amp; Netværksfejlinjektion</h1>
-        <p class="sec-hero-sub">
-          Test din apps robusthed mod virkelige netværksfejl: retningsbestemt forsinkelse &amp; jitter, tilfældigt pakketab, tavse "zombie"-forbindelser (uden <code>onclose</code>) og periodiske <code>1006</code> reconnect-storme — uden at påvirke andre faner.
-        </p>
+        <h1>WebSocket Chaos & Netværksfejlinjektion</h1>
+        <p class="sec-hero-sub">Test din apps robusthed mod virkelige netværksfejl: retningsbestemt forsinkelse & jitter, pakketab, tavse zombie-forbindelser (uden <code>onclose</code>) og periodiske <code>1006</code> reconnect-storme.</p>
       </section>
 
       <section class="sec-section">
         <h2>Hvad funktionen gør</h2>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
-            <h3>1-klik profiler &amp; præcis styring</h3>
-            <p>Indbyggede profiler (<code>Slow 3G WS</code>, <code>Packet Loss 15%</code>, <code>Silent Zombie</code>, <code>Reconnect Storm</code>) samt valgfrit URL-filter, så kun mål-socketen rammes.</p>
+            <h3>1-klik profiler & URL-filter</h3>
+            <p>Indbyggede profiler (<code>Slow 3G WS</code>, <code>Packet Loss 15%</code>, <code>Silent Zombie</code>, <code>Reconnect Storm</code>) plus valgfrit URL-filter.</p>
           </div>
           <div class="sec-arch-card">
             <h3>Tydelig advarselsbjælke</h3>
-            <p>Når chaos er aktiv, vises en orange bjælke øverst i DevTools med 1-klik <strong>Disable Chaos</strong>, så du aldrig forveksler simulerede fejl med rigtige nedbrud.</p>
+            <p>En orange bjælke øverst i DevTools med 1-klik <strong>Disable Chaos</strong> sikrer, at du aldrig forveksler simulerede fejl med rigtige nedbrud.</p>
           </div>
         </div>
       </section>
@@ -60,34 +61,31 @@
       <section class="sec-section">
         <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
         <ul class="sec-checklist">
-          <li><strong>Glemt fejl-injektion på almindelige faner:</strong> Hvis chaos-indstillinger blev gemt som aktive på tværs af sessioner eller på alle faner, kunne det ødelægge forretningskritiske webapps.</li>
-          <li><strong>Timer- og hukommelseslækage:</strong> Forsinkede rammer uden loft kunne skabe tusindvis af aktive <code>setTimeout</code>-timere eller kaste fejl på allerede lukkede sockets.</li>
-          <li><strong>Parameter-misbrug:</strong> Ekstreme værdier (f.eks. reconnect-storm hvert 1 ms eller 10 timers delay) kunne overbelaste browseren.</li>
-          <li><strong>Side-spoofing:</strong> Hvis websidens egne scripts kunne slå chaos til/fra, kunne et kompromitteret tredjepartsscript forårsage DoS.</li>
+          <li><strong>Glemt fejl-injektion på almindelige faner:</strong> Hvis chaos forblev aktiv på tværs af sessioner eller faner, kunne det forstyrre kritiske apps.</li>
+          <li><strong>Timer- og hukommelseslækage:</strong> Ubegrænsede forsinkede rammer kunne skabe tusindvis af aktive timere.</li>
+          <li><strong>Parameter-misbrug & side-spoofing:</strong> Ekstreme værdier eller side-scripts der forsøger at aktivere chaos.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
-        <p>
-          Implementeret i <code>src/utils/chaosProfiles.js</code>, <code>src/content/injected.js</code> og <code>src/background/background.js</code> med fulde tests i <code>test/chaosProfiles.test.js</code>:
-        </p>
+        <p>Implementeret i <code>chaosProfiles.js</code>, <code>injected.js</code> og <code>background.js</code> — testet i <code>test/chaosProfiles.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
-            <h3>1. Flygtig, fane-isoleret &amp; nulstilles ved lukning</h3>
-            <p>Chaos starter altid som <code>enabled: false</code>, gemmes <strong>aldrig</strong> som aktiv på disken, gælder kun den inspicerede <code>tabId</code>, og nulstilles automatisk i det sekund DevTools lukkes (<code>port.onDisconnect</code>).</p>
+            <h3>1. Flygtig, fane-isoleret &amp; auto-reset ved lukning</h3>
+            <p>Starter altid som <code>enabled: false</code>, gemmes aldrig som aktiv på disk, gælder kun én <code>tabId</code> og nulstilles straks ved <code>port.onDisconnect</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Strenge parameter-grænser begge steder</h3>
-            <p><code>clampChaosConfig()</code> og <code>injected.js</code> håndhæver hårdt <code>delayMs ≤ 30.000</code>, <code>jitterMs ≤ 10.000</code>, <code>dropPercent ∈ [0, 100]</code> og <code>reconnectStormSec === 0 || ∈ [5, 300]</code>.</p>
+            <h3>2. Streng parameter-clamping begge steder</h3>
+            <p><code>delayMs ≤ 30.000</code>, <code>jitterMs ≤ 10.000</code>, <code>dropPercent ∈ [0, 100]</code> og <code>reconnectStormSec === 0 || ∈ [5, 300]</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>3. Maks. 200 forsinkede rammer &amp; fuld timer-oprydning</h3>
-            <p>Alle timere registreres i et privat <code>Set</code> (loft <code>200</code>), ryddes øjeblikkeligt op ved deaktivering eller DevTools-lukning, og kontrollerer <code>ws.readyState === OPEN</code> før afsendelse.</p>
+            <h3>3. Maks. 200 forsinkede rammer &amp; fuld oprydning</h3>
+            <p>Alle timere spores i et privat <code>Set</code>, ryddes straks ved deaktivering og tjekker <code>ws.readyState === OPEN</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>4. Beskyttet af privat <code>MessageChannel</code></h3>
-            <p><code>background.js</code> afviser <code>set-chaos-config</code> fra content scripts, og <code>injected.js</code> modtager kun kommandoer over den private <code>MessagePort</code>. Nul netværkstrafik, 100% lokal simulering.</p>
+            <h3>4. Privat <code>MessageChannel</code> &amp; 100% lokal</h3>
+            <p>Blokeret fra content scripts i <code>background.js</code>; nul netværkskald og nul disklagring.</p>
           </div>
         </div>
       </div>
@@ -98,24 +96,22 @@
         <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Feature #06 · Introduced in v2.6.0 · Tab-Scoped &amp; Auto-Reset</span>
+          <span>Feature #06 · Introduced in v2.6.0 · Tab-Scoped & Auto-Reset</span>
         </div>
-        <h1>WebSocket Chaos &amp; Network Fault Injection</h1>
-        <p class="sec-hero-sub">
-          Test your app against real-world WebSocket failures: per-direction latency &amp; jitter, random packet drops, silent "zombie" stalls (no <code>onclose</code>), and periodic <code>1006</code> reconnect storms — strictly isolated to the inspected tab.
-        </p>
+        <h1>WebSocket Chaos & Network Fault Injection</h1>
+        <p class="sec-hero-sub">Test your app against real-world WebSocket failures: per-direction latency & jitter, random packet drops, silent zombie stalls (no <code>onclose</code>), and periodic <code>1006</code> reconnect storms.</p>
       </section>
 
       <section class="sec-section">
         <h2>What This Feature Does</h2>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
-            <h3>1-Click Presets &amp; URL Targeting</h3>
-            <p>Built-in presets (<code>Slow 3G WS</code>, <code>Packet Loss 15%</code>, <code>Silent Zombie</code>, <code>Reconnect Storm</code>) plus an optional URL substring filter so only the target socket is affected.</p>
+            <h3>1-Click Presets & URL Targeting</h3>
+            <p>Built-in presets (<code>Slow 3G WS</code>, <code>Packet Loss 15%</code>, <code>Silent Zombie</code>, <code>Reconnect Storm</code>) plus optional URL filter.</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Unmistakable Active Safety Banner</h3>
-            <p>Whenever chaos is active, a high-visibility orange banner stays pinned at the top of DevTools with a 1-click <strong>Disable Chaos</strong> button.</p>
+            <h3>Persistent Active Safety Banner</h3>
+            <p>A bright orange banner stays pinned in DevTools with 1-click <strong>Disable Chaos</strong> so simulated faults are never mistaken for real outages.</p>
           </div>
         </div>
       </section>
@@ -123,34 +119,147 @@
       <section class="sec-section">
         <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
         <ul class="sec-checklist">
-          <li><strong>Forgotten Chaos Breaking Other Tabs:</strong> Persisting chaos as active across sessions or applying it globally across tabs could disrupt unrelated sensitive apps.</li>
-          <li><strong>Timer &amp; Memory Leaks:</strong> Unbounded delayed frames could accumulate thousands of active timers or throw exceptions on already-closed sockets.</li>
-          <li><strong>Parameter Abuse / Overflow:</strong> Extreme inputs (e.g., reconnect storm every 1ms) could hang the browser tab.</li>
-          <li><strong>Page-Context Spoofing:</strong> Untrusted page scripts attempting to toggle chaos could DoS sockets on the page.</li>
+          <li><strong>Forgotten Chaos Breaking Other Tabs:</strong> Persisting chaos across sessions or applying it globally could disrupt unrelated apps.</li>
+          <li><strong>Timer & Memory Leaks:</strong> Unbounded delayed frames could accumulate thousands of active timers.</li>
+          <li><strong>Parameter Abuse & Page Spoofing:</strong> Extreme inputs or page scripts trying to toggle chaos.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
-        <p>
-          Implemented in <code>src/utils/chaosProfiles.js</code>, <code>src/content/injected.js</code>, and <code>src/background/background.js</code> with automated tests in <code>test/chaosProfiles.test.js</code>:
-        </p>
+        <p>Built in <code>chaosProfiles.js</code>, <code>injected.js</code>, and <code>background.js</code> — proven in <code>test/chaosProfiles.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
             <h3>1. Ephemeral, Tab-Scoped &amp; Auto-Reset on Close</h3>
-            <p>Defaults strictly to <code>enabled: false</code>, is <strong>never</strong> persisted as active to disk, affects only the single inspected <code>tabId</code>, and immediately resets to disabled when DevTools closes (<code>port.onDisconnect</code>).</p>
+            <p>Defaults to <code>enabled: false</code>, never persists active to disk, affects one <code>tabId</code>, and resets immediately on <code>port.onDisconnect</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Strict Dual-Side Parameter Clamping</h3>
-            <p>Both <code>clampChaosConfig()</code> and <code>injected.js</code> enforce <code>delayMs ≤ 30,000</code>, <code>jitterMs ≤ 10,000</code>, <code>dropPercent ∈ [0, 100]</code>, and <code>reconnectStormSec === 0 || ∈ [5, 300]</code>.</p>
+            <h3>2. Strict Dual-Side Clamping</h3>
+            <p>Enforces <code>delayMs ≤ 30,000</code>, <code>jitterMs ≤ 10,000</code>, <code>dropPercent ∈ [0, 100]</code>, and <code>reconnectStormSec === 0 || ∈ [5, 300]</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>3. 200-Frame Delay Cap &amp; Complete Timer Cleanup</h3>
-            <p>All timer IDs are tracked in a private <code>Set</code> (capped at <code>200</code>), cleared immediately on disable or disconnect, and check <code>ws.readyState === OPEN</code> before sending.</p>
+            <h3>3. 200-Timer Cap &amp; Complete Cleanup</h3>
+            <p>Tracks all timer IDs in a private <code>Set</code>, clears them immediately on disable/disconnect, and verifies <code>ws.readyState === OPEN</code>.</p>
           </div>
           <div class="feat-reason-card">
             <h3>4. Private <code>MessageChannel</code> &amp; 100% Local</h3>
-            <p><code>background.js</code> rejects <code>set-chaos-config</code> from content scripts, and <code>injected.js</code> accepts config only via the private <code>MessagePort</code>. Zero network calls and zero disk writes.</p>
+            <p>Rejected from content scripts in <code>background.js</code>; zero network requests and zero disk persistence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #06 · Eingeführt in v2.6.0 · Tab-isoliert & Auto-Reset</span>
+        </div>
+        <h1>WebSocket Chaos & Netzwerk-Fehlerinjektion</h1>
+        <p class="sec-hero-sub">Testen Sie Ihre Anwendung gegen reale Netzwerkfehler: gerichtete Latenz & Jitter, Paketverlust, stille Zombie-Sockets (ohne <code>onclose</code>) und <code>1006</code>-Reconnect-Stürme.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>1-Klick-Profile & URL-Filter</h3>
+            <p>Fertige Profile (<code>Slow 3G WS</code>, <code>Packet Loss 15%</code>, <code>Silent Zombie</code>, <code>Reconnect Storm</code>) plus optionaler URL-Filter.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Sichtbares Sicherheitsbanner</h3>
+            <p>Ein oranges Banner oben in DevTools mit <strong>Disable Chaos</strong> verhindert Verwechslungen mit echten Ausfällen.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Vergessenes Chaos in anderen Tabs:</strong> Persistentes oder globales Chaos könnte produktive Tabs stören.</li>
+          <li><strong>Timer- & Speicherlecks:</strong> Unbegrenzte verzögerte Frames könnten tausende aktive Timer erzeugen.</li>
+          <li><strong>Parameter-Missbrauch & Seiten-Spoofing:</strong> Extreme Werte oder Seiten-Skripte, die Chaos einschalten.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Umgesetzt in <code>chaosProfiles.js</code>, <code>injected.js</code> und <code>background.js</code> — getestet in <code>test/chaosProfiles.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Flüchtig, Tab-isoliert &amp; Auto-Reset</h3>
+            <p>Standardmäßig <code>enabled: false</code>, nie aktiv gespeichert, strikt pro <code>tabId</code> und sofort zurückgesetzt bei <code>port.onDisconnect</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Strikte Parameter-Begrenzung</h3>
+            <p><code>delayMs ≤ 30.000</code>, <code>jitterMs ≤ 10.000</code>, <code>dropPercent ∈ [0, 100]</code> und <code>reconnectStormSec === 0 || ∈ [5, 300]</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Limit von 200 Timern &amp; saubere Bereinigung</h3>
+            <p>Alle Timer in privatem <code>Set</code>, sofort geleert bei Deaktivierung, mit <code>readyState === OPEN</code>-Prüfung.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Privater <code>MessageChannel</code> &amp; 100% lokal</h3>
+            <p>Für Content Scripts in <code>background.js</code> gesperrt; kein Netzwerk, kein Disk-Write.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction #06 · Introduite en v2.6.0 · Isolé par onglet & Auto-Reset</span>
+        </div>
+        <h1>Chaos WebSocket & Injection de Pannes Réseau</h1>
+        <p class="sec-hero-sub">Testez votre application face aux vraies pannes réseau : latence et gigue directionnelles, pertes de paquets, sockets zombies (sans <code>onclose</code>) et tempêtes <code>1006</code>.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Préréglages en 1 clic & filtre URL</h3>
+            <p>Profils intégrés (<code>Slow 3G WS</code>, <code>Packet Loss 15%</code>, <code>Silent Zombie</code>, <code>Reconnect Storm</code>) et filtre d'URL optionnel.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Bannière d'alerte persistante</h3>
+            <p>Une bannière orange reste affichée avec un bouton <strong>Disable Chaos</strong> pour éviter toute confusion avec une vraie panne.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Chaos oublié affectant d'autres onglets :</strong> Un chaos persistant ou global pourrait casser d'autres applications.</li>
+          <li><strong>Fuites de minuteurs & mémoire :</strong> Des trames retardées sans plafond pourraient saturer la RAM.</li>
+          <li><strong>Abus de paramètres & usurpation :</strong> Valeurs extrêmes ou scripts de page tentant d'activer le chaos.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Implémenté dans <code>chaosProfiles.js</code>, <code>injected.js</code> et <code>background.js</code> — prouvé par <code>test/chaosProfiles.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Éphémère, isolé par onglet &amp; Auto-Reset</h3>
+            <p>Toujours <code>enabled: false</code> par défaut, jamais persisté actif, limité à un <code>tabId</code> et réinitialisé sur <code>port.onDisconnect</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Bornage strict des paramètres</h3>
+            <p><code>delayMs ≤ 30 000</code>, <code>jitterMs ≤ 10 000</code>, <code>dropPercent ∈ [0, 100]</code> et <code>reconnectStormSec === 0 || ∈ [5, 300]</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Plafond 200 minuteurs &amp; nettoyage complet</h3>
+            <p>Tous les minuteurs sont suivis dans un <code>Set</code> privé, annulés dès l'arrêt, avec vérification <code>readyState === OPEN</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. <code>MessageChannel</code> privé &amp; 100% local</h3>
+            <p>Refusé aux Content Scripts dans <code>background.js</code> ; zéro trafic externe et zéro disque.</p>
           </div>
         </div>
       </div>
@@ -161,14 +270,36 @@
     <div class="container footer-inner">
       <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
       <div class="footer-links">
-        <a href="/" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
-        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
       </div>
     </div>
   </footer>
 
-  <script src="/lang-toggle.js"></script>
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "WebSocket Chaos & Netværksfejlinjektion — WebSocket Værktøj",
+            "description": "Simulér forsinkelse, jitter, pakketab, tavse zombie-forbindelser og 1006 reconnect-storme pr. fane med automatisk deaktivering ved DevTools-lukning."
+      },
+      "en": {
+            "title": "WebSocket Chaos & Network Fault Injection — WebSocket Værktøj",
+            "description": "Simulate per-direction latency, jitter, packet drops, silent zombie stalls, and 1006 reconnect storms scoped strictly to the active tab with auto-reset on close."
+      },
+      "de": {
+            "title": "WebSocket Chaos & Netzwerk-Fehlerinjektion — WebSocket Værktøj",
+            "description": "Simulieren Sie Latenz, Jitter, Paketverlust, stille Zombie-Verbindungen und 1006-Reconnect-Stürme isoliert für den aktiven Tab mit Auto-Reset."
+      },
+      "fr": {
+            "title": "Chaos WebSocket & Injection de Pannes Réseau — WebSocket Værktøj",
+            "description": "Simulez latence, gigue, perte de paquets, connexions zombies silencieuses et tempêtes de reconnexion 1006 isolées à l'onglet actif avec réinitialisation auto."
+      }
+},
+    });
+  </script>
 </body>
 </html>

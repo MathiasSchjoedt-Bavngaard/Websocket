@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" data-active-lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Heartbeat Folding &amp; Close-Code Diagnostik — WebSocket Værktøj</title>
-  <meta name="description" content="Fold gentagne ping/pong heartbeats sammen, opdag zombie-forbindelser og oversæt RFC 6455 close-koder (1000–4999) med fuld sikkerhedsanalyse." />
+  <meta name="description" content="Folder gentagne ping/pong-rammer i en live sundhedsbjælke, opdager tavse zombie-forbindelser og oversætter alle RFC 6455 close-koder (1000–4999)." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -16,14 +16,17 @@
         <span>WebSocket Værktøj</span>
         <span class="brand-badge">DK · EU</span>
       </a>
+
       <nav class="nav-links">
-        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
-        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
-        <div class="lang-toggle" role="group" aria-label="Sprog">
-          <button type="button" class="lang-btn active" data-lang="da">DA</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
         </div>
       </nav>
     </div>
@@ -35,24 +38,22 @@
         <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Funktion #03 · Introduceret i v2.3.0 · ReDoS-fri &amp; afgrænset</span>
+          <span>Funktion #03 · Introduceret i v2.3.0 · ReDoS-fri & afgrænset</span>
         </div>
-        <h1>Smart Heartbeat Folding &amp; Close-Code Diagnostik</h1>
-        <p class="sec-hero-sub">
-          Sammenfolder gentagne <code>ping</code>/<code>pong</code>, Socket.IO <code>2</code>/<code>3</code>, SignalR <code>{"type":6}</code> og GraphQL-WS <code>ka</code>-rammer i en live sundhedsbjælke, advarer øjeblikkeligt ved manglende heartbeats (zombie-forbindelser) og forklarer alle RFC 6455 close-koder (<code>1000</code>–<code>4999</code>).
-        </p>
+        <h1>Smart Heartbeat Folding & Close-Code Diagnostik</h1>
+        <p class="sec-hero-sub">Sammenfolder gentagne <code>ping</code>/<code>pong</code>, Socket.IO <code>2</code>/<code>3</code>, SignalR <code>{"type":6}</code> og GraphQL-WS <code>ka</code>-rammer, advarer ved manglende heartbeats og forklarer alle RFC 6455 close-koder.</p>
       </section>
 
       <section class="sec-section">
         <h2>Hvad funktionen gør</h2>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
-            <h3>Ikke-destruktiv Heartbeat-foldning &amp; Zombie-advarsel</h3>
-            <p>Beregner rullende median-interval over de seneste 10 heartbeats og skifter til gul advarsel (<code>⚠ overdue</code>), hvis en åben forbindelse pludselig bliver tavs. Klik på pillen for at vise/skjule heartbeats når som helst.</p>
+            <h3>Ikke-destruktiv foldning & Zombie-advarsel</h3>
+            <p>Beregner rullende median over de seneste 10 heartbeats og skifter til gul advarsel (<code>⚠ overdue</code>), hvis en åben forbindelse bliver tavs.</p>
           </div>
           <div class="sec-arch-card">
             <h3>Komplet RFC 6455 Close-Code Opslag</h3>
-            <p>Oversætter koder som <code>1006 Abnormal Closure</code>, <code>1008 Policy Violation</code>, <code>1011 Internal Server Error</code> og applikationskoder (<code>4000–4999</code>) til konkrete fejlfindingsråd direkte i sundhedsbjælken.</p>
+            <p>Oversætter koder som <code>1006</code>, <code>1008</code>, <code>1011</code> og applikationskoder (<code>4000–4999</code>) til konkrete fejlfindingsråd.</p>
           </div>
         </div>
       </section>
@@ -60,34 +61,31 @@
       <section class="sec-section">
         <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
         <ul class="sec-checklist">
-          <li><strong>ReDoS (Regular Expression Denial of Service):</strong> Brugerdefinerede regex-mønstre til heartbeat-klassifikation på hver eneste besked kunne låse hovedtråden ved katastrofal backtracking.</li>
-          <li><strong>Ondsindet eller kæmpestor <code>CloseEvent.reason</code>:</strong> En server kan sende en manipuleret lukkebesked med HTML eller overdreven længde i forsøg på XSS eller UI-overflow.</li>
-          <li><strong>Hukommelseslækage fra historik og timere:</strong> At gemme alle heartbeat-tidsstempler i et voksende array over flere timer ville lække RAM.</li>
-          <li><strong>Ændring af sidens globale prototyper:</strong> Uforsigtig inspektion af <code>CloseEvent</code> i sidekonteksten kunne ændre sidens <code>CloseEvent.prototype</code>.</li>
+          <li><strong>ReDoS fra bruger-regex:</strong> Dynamiske regex-mønstre på hver eneste ramme kunne låse browseren.</li>
+          <li><strong>Ondsindet <code>CloseEvent.reason</code>:</strong> En server kunne sende overdimensionerede eller HTML-fyldte lukkebeskeder.</li>
+          <li><strong>Hukommelseslækage:</strong> Ubegrænset lagring af alle heartbeat-tidsstempler over mange timer.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
-        <p>
-          Bygget i <code>src/utils/heartbeatDetector.js</code> og <code>src/utils/wsCloseCodes.js</code> med fuld dækning i <code>test/heartbeatAndCloseCodes.test.js</code>:
-        </p>
+        <p>Bygget i <code>heartbeatDetector.js</code> og <code>wsCloseCodes.js</code> med fuld dækning i <code>test/heartbeatAndCloseCodes.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
-            <h3>1. Nul bruger-regex (100% ReDoS-fri)</h3>
-            <p>Klassifikationen bruger kun O(1) <code>Set</code>-opslag og sikker literal / JSON <code>key=value</code>-matching på strenge ≤ <code>256</code> tegn. Ingen dynamisk <code>new RegExp()</code> i hot-path.</p>
+            <h3>1. Nul dynamisk regex (100% ReDoS-fri)</h3>
+            <p>Kun O(1) <code>Set</code>-opslag og sikker literal/<code>key=value</code>-matching på strenge ≤ <code>256</code> tegn.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Afgrænset og sikker <code>closeReason</code></h3>
-            <p><code>injected.js</code> aflæser kun standard read-only egenskaber (<code>code</code>, <code>reason</code>, <code>wasClean</code>) uden at røre <code>CloseEvent.prototype</code>, afkorter <code>closeReason</code> ved <code>256</code> tegn, og alt vises som rene React-tekstnoder.</p>
+            <h3>2. Afgrænset <code>closeReason</code> (256 tegn)</h3>
+            <p><code>injected.js</code> aflæser kun standard read-only egenskaber uden at ændre <code>CloseEvent.prototype</code>, og alt renderes som React-tekst.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>3. Fast 10-beats ringbuffer (O(1) RAM)</h3>
-            <p><code>analyzeHeartbeats()</code> beholder maksimalt de seneste <code>10</code> tidsstempler pr. forbindelse — hukommelsen forbliver helt konstant selv efter dage med heartbeats.</p>
+            <h3>3. Fast 10-beats vindue (O(1) RAM)</h3>
+            <p>Beholder højst de sidste <code>10</code> tidsstempler pr. forbindelse — konstant hukommelsesforbrug.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>4. Prototype-Pollution-beskyttet &amp; 100% lokal</h3>
-            <p>Custom <code>key=value</code> afviser eksplicit <code>__proto__</code>, <code>constructor</code> og <code>prototype</code>. Ingen netværkskald, ingen telemetri og ingen lagring af trafik på disken.</p>
+            <h3>4. Prototype-sikker &amp; 100% lokal</h3>
+            <p>Afviser <code>__proto__</code>/<code>constructor</code>/<code>prototype</code>; nul netværkskald og nul disklagring.</p>
           </div>
         </div>
       </div>
@@ -98,24 +96,22 @@
         <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>Feature #03 · Introduced in v2.3.0 · ReDoS-Free &amp; Bounded</span>
+          <span>Feature #03 · Introduced in v2.3.0 · ReDoS-Free & Bounded</span>
         </div>
-        <h1>Smart Heartbeat Folding &amp; Close-Code Diagnostics</h1>
-        <p class="sec-hero-sub">
-          Collapses noisy <code>ping</code>/<code>pong</code>, Socket.IO <code>2</code>/<code>3</code>, SignalR <code>{"type":6}</code>, and GraphQL-WS <code>ka</code> keep-alives into a live health bar, alerts on overdue ("zombie") connections, and translates RFC 6455 close codes (<code>1000</code>–<code>4999</code>).
-        </p>
+        <h1>Smart Heartbeat Folding & Close-Code Diagnostics</h1>
+        <p class="sec-hero-sub">Collapses repetitive <code>ping</code>/<code>pong</code>, Socket.IO <code>2</code>/<code>3</code>, SignalR <code>{"type":6}</code>, and GraphQL-WS <code>ka</code> keep-alives, flags overdue zombie sockets, and decodes RFC 6455 close codes.</p>
       </section>
 
       <section class="sec-section">
         <h2>What This Feature Does</h2>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
-            <h3>Non-Destructive Folding &amp; Zombie Alerts</h3>
-            <p>Tracks the rolling median interval of the last 10 heartbeats and flips amber (<code>⚠ overdue</code>) when an open socket unexpectedly goes silent. Toggle showing/hiding folded heartbeats in one click.</p>
+            <h3>Non-Destructive Folding & Zombie Alerts</h3>
+            <p>Computes rolling median cadence over the last 10 beats and flips amber (<code>⚠ overdue</code>) if an open socket goes silent.</p>
           </div>
           <div class="sec-arch-card">
             <h3>Full RFC 6455 Close-Code Dictionary</h3>
-            <p>Decodes standard codes like <code>1006 Abnormal Closure</code>, <code>1008 Policy Violation</code>, <code>1011 Internal Server Error</code>, and private application codes (<code>4000–4999</code>) into actionable debugging hints.</p>
+            <p>Translates codes like <code>1006</code>, <code>1008</code>, <code>1011</code>, and private app codes (<code>4000–4999</code>) into actionable debugging hints.</p>
           </div>
         </div>
       </section>
@@ -123,34 +119,147 @@
       <section class="sec-section">
         <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
         <ul class="sec-checklist">
-          <li><strong>ReDoS from Custom Heartbeat Patterns:</strong> Executing arbitrary user-supplied regular expressions on every WebSocket frame could freeze the browser via catastrophic backtracking.</li>
-          <li><strong>Malicious or Oversized <code>CloseEvent.reason</code>:</strong> Untrusted servers could emit oversized or HTML-injected close reasons attempting XSS or UI disruption.</li>
-          <li><strong>Unbounded Heartbeat History / Timer Leaks:</strong> Storing every heartbeat timestamp across long sessions could leak memory.</li>
-          <li><strong>Page Prototype Tampering:</strong> Careless <code>CloseEvent</code> inspection in page context could pollute <code>CloseEvent.prototype</code>.</li>
+          <li><strong>ReDoS from Custom Patterns:</strong> Compiling arbitrary user regexes in the hot path could stall DevTools.</li>
+          <li><strong>Malicious <code>CloseEvent.reason</code>:</strong> Servers could emit oversized or HTML-injected close reasons.</li>
+          <li><strong>Heartbeat History Memory Leaks:</strong> Storing every heartbeat timestamp across long sessions could leak RAM.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
-        <p>
-          Implemented in <code>src/utils/heartbeatDetector.js</code> and <code>src/utils/wsCloseCodes.js</code> with automated verification in <code>test/heartbeatAndCloseCodes.test.js</code>:
-        </p>
+        <p>Implemented in <code>heartbeatDetector.js</code> and <code>wsCloseCodes.js</code> and proven in <code>test/heartbeatAndCloseCodes.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
             <h3>1. Zero Dynamic Regexes (100% ReDoS-Free)</h3>
-            <p>Classification uses O(1) <code>Set</code> lookups and safe literal or JSON <code>key=value</code> checks strictly on strings ≤ <code>256</code> characters — zero <code>new RegExp()</code> in the hot path.</p>
+            <p>Uses O(1) <code>Set</code> lookups and safe literal / JSON <code>key=value</code> checks strictly on strings ≤ <code>256</code> chars.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Bounded &amp; Sanitized Close Metadata</h3>
-            <p><code>injected.js</code> reads only standard read-only <code>CloseEvent</code> properties inside its private closure (never touching <code>CloseEvent.prototype</code>), caps <code>closeReason</code> at <code>256</code> chars, and renders purely via React text nodes.</p>
+            <h3>2. Bounded <code>closeReason</code> (256 chars)</h3>
+            <p><code>injected.js</code> reads only standard read-only <code>CloseEvent</code> properties (never mutating prototypes) and renders purely via React text.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>3. Fixed 10-Beat Rolling Window (O(1) Memory)</h3>
-            <p><code>analyzeHeartbeats()</code> retains at most the last <code>10</code> timestamps per connection — memory stays flat even across multi-day sessions.</p>
+            <h3>3. Fixed 10-Beat Window (O(1) RAM)</h3>
+            <p>Retains at most the last <code>10</code> timestamps per connection — memory stays flat.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>4. Prototype-Pollution-Safe &amp; 100% Local</h3>
-            <p>Custom <code>key=value</code> matchers reject <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code>. Zero network requests, zero telemetry, and zero traffic persisted to disk.</p>
+            <h3>4. Prototype-Safe &amp; 100% Local</h3>
+            <p>Blocks <code>__proto__</code>/<code>constructor</code>/<code>prototype</code>; zero external calls and zero disk persistence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #03 · Eingeführt in v2.3.0 · ReDoS-frei & begrenzt</span>
+        </div>
+        <h1>Smart Heartbeat Folding & Close-Code-Diagnose</h1>
+        <p class="sec-hero-sub">Fasst störende <code>ping</code>/<code>pong</code>-, Socket.IO-<code>2</code>/<code>3</code>-, SignalR- und GraphQL-WS-Heartbeats zusammen, warnt bei stummen Zombie-Sockets und übersetzt alle RFC-6455-Close-Codes.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Zerstörungsfreies Falten & Zombie-Warnung</h3>
+            <p>Berechnet den rollierenden Median der letzten 10 Heartbeats und warnt gelb (<code>⚠ overdue</code>), sobald ein offener Socket verstummt.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Vollständiges RFC-6455-Wörterbuch</h3>
+            <p>Erklärt Codes wie <code>1006</code>, <code>1008</code>, <code>1011</code> sowie Anwendungs-Codes (<code>4000–4999</code>) mit klaren Debugging-Hinweisen.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>ReDoS durch benutzerdefinierte Muster:</strong> Dynamische Regexes im Hot-Path könnten DevTools einfrieren.</li>
+          <li><strong>Manipulierter <code>CloseEvent.reason</code>:</strong> Übergroße oder HTML-haltige Schließgründe könnten XSS oder UI-Fehler verursachen.</li>
+          <li><strong>Speicherleck durch Zeitstempel:</strong> Unbegrenzte Arrays aller Heartbeat-Zeiten über lange Sitzungen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Umgesetzt in <code>heartbeatDetector.js</code> und <code>wsCloseCodes.js</code> — getestet in <code>test/heartbeatAndCloseCodes.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Keine dynamischen Regexes (100% ReDoS-frei)</h3>
+            <p>Ausschließlich O(1)-<code>Set</code>-Lookups und sichere Literal-/<code>key=value</code>-Prüfungen für Strings ≤ <code>256</code> Zeichen.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Begrenzter <code>closeReason</code> (256 Zeichen)</h3>
+            <p><code>injected.js</code> liest nur Standard-Properties ohne <code>CloseEvent.prototype</code> zu ändern; Ausgabe über React-Text.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Festes 10-Beats-Fenster (O(1) RAM)</h3>
+            <p>Speichert maximal die letzten <code>10</code> Zeitstempel pro Verbindung.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Prototyp-sicher &amp; 100% lokal</h3>
+            <p>Blockiert <code>__proto__</code>/<code>constructor</code>/<code>prototype</code>; kein Netzwerk, kein Disk-Write.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction #03 · Introduite en v2.3.0 · Sans ReDoS & borné</span>
+        </div>
+        <h1>Repli intelligent des Heartbeats & Codes de fermeture</h1>
+        <p class="sec-hero-sub">Replie les trames <code>ping</code>/<code>pong</code>, Socket.IO <code>2</code>/<code>3</code>, SignalR et GraphQL-WS, signale les sockets zombies silencieux et explique chaque code de fermeture RFC 6455.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Repli non destructif & alerte Zombie</h3>
+            <p>Calcule la cadence médiane sur les 10 derniers battements et passe à l'ambre (<code>⚠ overdue</code>) si une socket ouverte reste muette.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Dictionnaire complet RFC 6455</h3>
+            <p>Décode <code>1006</code>, <code>1008</code>, <code>1011</code> et la plage applicative (<code>4000–4999</code>) avec pistes de diagnostic.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>ReDoS via motifs personnalisés :</strong> Compiler des expressions régulières utilisateur sur chaque trame pourrait figer le navigateur.</li>
+          <li><strong><code>CloseEvent.reason</code> malveillant :</strong> Des raisons surdimensionnées ou contenant du HTML.</li>
+          <li><strong>Fuite mémoire d'historique :</strong> Conserver tous les horodatages de heartbeats sans limite.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Implémenté dans <code>heartbeatDetector.js</code> et <code>wsCloseCodes.js</code> — prouvé par <code>test/heartbeatAndCloseCodes.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Zéro regex dynamique (100% sans ReDoS)</h3>
+            <p>Uniquement des recherches O(1) dans <code>Set</code> et correspondances littérales/<code>key=value</code> sur ≤ <code>256</code> caractères.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. <code>closeReason</code> tronqué à 256 caractères</h3>
+            <p><code>injected.js</code> lit les propriétés standard en lecture seule sans altérer <code>CloseEvent.prototype</code> ; rendu texte React pur.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Fenêtre fixe de 10 battements (RAM O(1))</h3>
+            <p>Conserve au maximum les <code>10</code> derniers horodatages par connexion.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Anti-Prototype Pollution &amp; 100% local</h3>
+            <p>Rejette <code>__proto__</code>/<code>constructor</code>/<code>prototype</code> ; zéro réseau et zéro disque.</p>
           </div>
         </div>
       </div>
@@ -161,14 +270,36 @@
     <div class="container footer-inner">
       <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
       <div class="footer-links">
-        <a href="/" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
-        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
       </div>
     </div>
   </footer>
 
-  <script src="/lang-toggle.js"></script>
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Smart Heartbeat Folding & Close-Code Diagnostik — WebSocket Værktøj",
+            "description": "Folder gentagne ping/pong-rammer i en live sundhedsbjælke, opdager tavse zombie-forbindelser og oversætter alle RFC 6455 close-koder (1000–4999)."
+      },
+      "en": {
+            "title": "Smart Heartbeat Folding & Close-Code Diagnostics — WebSocket Værktøj",
+            "description": "Folds noisy ping/pong keep-alives into a compact health bar, alerts on overdue zombie sockets, and explains RFC 6455 close codes (1000–4999)."
+      },
+      "de": {
+            "title": "Smart Heartbeat Folding & Close-Code-Diagnose — WebSocket Værktøj",
+            "description": "Faltet wiederkehrende ping/pong-Keep-Alives in einer Statusleiste, erkennt Zombie-Verbindungen und erklärt alle RFC-6455-Close-Codes (1000–4999)."
+      },
+      "fr": {
+            "title": "Repli intelligent des Heartbeats & Codes de fermeture — WebSocket Værktøj",
+            "description": "Regroupe les ping/pong répétitifs dans une barre d'état, alerte sur les connexions zombies et traduit tous les codes de fermeture RFC 6455 (1000–4999)."
+      }
+},
+    });
+  </script>
 </body>
 </html>

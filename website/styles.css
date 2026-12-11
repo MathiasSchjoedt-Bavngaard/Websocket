@@ -853,18 +853,23 @@ html[data-active-lang="fr"] [data-lang-block="fr"] {
   gap: 10px;
 }
 
-/* Feature Index & Dedicated Feature Pages */
-[data-lang-block="en"] {
+/* Feature Index & Dedicated Feature Pages (4-language DA/EN/DE/FR blocks) */
+[data-lang-block] {
   display: none;
 }
 
-html[data-active-lang="en"] [data-lang-block="da"] {
-  display: none;
-}
-
-html[data-active-lang="en"] [data-lang-block="en"] {
+[data-lang-block="da"] {
   display: block;
 }
+
+html[data-active-lang="da"] [data-lang-block] { display: none; }
+html[data-active-lang="da"] [data-lang-block="da"] { display: block; }
+html[data-active-lang="en"] [data-lang-block] { display: none; }
+html[data-active-lang="en"] [data-lang-block="en"] { display: block; }
+html[data-active-lang="de"] [data-lang-block] { display: none; }
+html[data-active-lang="de"] [data-lang-block="de"] { display: block; }
+html[data-active-lang="fr"] [data-lang-block] { display: none; }
+html[data-active-lang="fr"] [data-lang-block="fr"] { display: block; }
 
 .feat-grid {
   display: grid;

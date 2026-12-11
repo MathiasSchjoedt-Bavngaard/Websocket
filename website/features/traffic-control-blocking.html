@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trafikstyring &amp; Blokering i Realtid — WebSocket Værktøj</title>
+  <meta name="description" content="Blokér udgående og/eller indgående WebSocket-beskeder øjeblikkeligt fra DevTools eller popup for at teste netværksudfald og fejlhåndtering." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernefunktion #3 · Fane-isoleret · Nulstilles ved DevTools-lukning</span>
+        </div>
+        <h1>Trafikstyring & Blokering i Realtid</h1>
+        <p class="sec-hero-sub">Slå blokering af udgående (Klient → Server) og/eller indgående (Server → Klient) trafik til og fra med ét klik for at teste timeouts, retry-logik og offline-tilstand.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Separat styring pr. retning</h3>
+            <p>Blokér kun udgående, kun indgående eller begge retninger samtidig — blokerede rammer logges tydeligt i DevTools med et blokerings-ikon.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Styring fra DevTools & popup</h3>
+            <p>Skift blokering direkte i kontrolpanelet eller fra udvidelsens værktøjslinje-popup med synkroniseret status.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Cross-origin DoS via <code>block-outgoing</code>/<code>block-incoming</code>:</strong> Hvis sidekonteksten accepterede uautentificerede <code>postMessage</code>-kald, kunne en fremmed iframe blokere en apps WebSocket-trafik.</li>
+          <li><strong>Blokering der rammer forkerte faner eller glemmes:</strong> Global blokering på tværs af faner kunne forstyrre andre åbne sider.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Trafikblokering er sikret på både kanal-, fane- og livscyklusniveau:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Kun over privat <code>MessageChannel</code></h3>
+            <p>Websider og cross-origin iframes kan aldrig aktivere <code>block-outgoing</code> eller <code>block-incoming</code> (bekræftet i <code>test/securityHardening.test.js</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Blokeret for content scripts i <code>background.js</code></h3>
+            <p><code>block-outgoing</code> og <code>block-incoming</code> ligger i <code>privilegedTypes</code> og må kun sendes fra DevTools eller popup.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Streng fane-routing &amp; auto-nulstilling</h3>
+            <p>Kommandoer rutes til den specifikke <code>tabId</code>, og <code>reset-proxy-state</code> nulstiller automatisk blokering til <code>false</code>, når DevTools lukkes.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Ingen globale debug-funktioner på <code>window</code></h3>
+            <p><code>window.websocketProxyDebug</code> og <code>ws._proxyControl</code> er fjernet fuldstændigt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Core Feature #3 · Tab-Scoped · Auto-Resets on Close</span>
+        </div>
+        <h1>Real-Time Traffic Control & Blocking</h1>
+        <p class="sec-hero-sub">Toggle blocking of outgoing (Client → Server) and/or incoming (Server → Client) WebSocket traffic in one click to verify retry logic, timeouts, and offline UI states.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Independent Per-Direction Switches</h3>
+            <p>Block outgoing only, incoming only, or both directions at once — blocked frames remain visible in DevTools with a clear blocked badge.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Synchronized DevTools & Popup Controls</h3>
+            <p>Control blocking from either the DevTools control panel or the toolbar popup with real-time state sync.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Cross-Origin DoS via <code>block-outgoing</code>/<code>block-incoming</code>:</strong> An unauthenticated <code>postMessage</code> listener could allow an embedded iframe to silently block a page's WebSockets.</li>
+          <li><strong>Forgotten or Cross-Tab Blocking:</strong> Unscoped blocking could disrupt unrelated sensitive tabs.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Traffic blocking is locked down across channel, privilege, and lifecycle boundaries:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Private <code>MessageChannel</code> Only</h3>
+            <p>Page scripts and cross-origin iframes cannot trigger <code>block-outgoing</code> or <code>block-incoming</code> (proven in <code>test/securityHardening.test.js</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Rejected from Content Scripts</h3>
+            <p>Both block commands are in <code>background.js</code>'s <code>privilegedTypes</code> set and cannot be invoked by any tab.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Tab-Scoped &amp; Auto-Reset on DevTools Close</h3>
+            <p>Commands target the active <code>tabId</code>, and <code>port.onDisconnect</code> triggers <code>reset-proxy-state</code> to automatically unblock traffic.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Zero Global Page Controls</h3>
+            <p><code>window.websocketProxyDebug</code> and <code>ws._proxyControl</code> have been completely removed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernfunktion #3 · Tab-isoliert · Automatischer Reset</span>
+        </div>
+        <h1>Echtzeit-Traffic-Steuerung & Blockierung</h1>
+        <p class="sec-hero-sub">Aktivieren oder deaktivieren Sie die Blockierung ausgehender (Client → Server) und/oder eingehender (Server → Client) Nachrichten mit einem Klick für Retry- und Offline-Tests.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Getrennte Richtungssteuerung</h3>
+            <p>Blockieren Sie nur ausgehend, nur eingehend oder beide Richtungen — blockierte Frames werden in DevTools eindeutig markiert.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Synchronisiert in DevTools & Popup</h3>
+            <p>Steuern Sie Blockierungen direkt im DevTools-Bedienfeld oder im Popup der Symbolleiste.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Cross-Origin-DoS:</strong> Ein unauthentifizierter <code>postMessage</code>-Empfänger könnte fremden Iframes erlauben, WebSockets einer Seite zu blockieren.</li>
+          <li><strong>Tab-übergreifende Störung:</strong> Globale Blockierungen könnten andere geöffnete Anwendungen beeinträchtigen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Die Blockierungsfunktion ist auf Kanal-, Berechtigungs- und Lebenszyklusebene abgesichert:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Nur über privaten <code>MessageChannel</code></h3>
+            <p>Seitenskripte und Cross-Origin-Iframes können Blockierungen weder lesen noch auslösen (<code>test/securityHardening.test.js</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Für Content Scripts gesperrt</h3>
+            <p><code>background.js</code> verweigert Blockierbefehle, wenn <code>sender.tab</code> gesetzt ist.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strikt pro <code>tabId</code> &amp; Auto-Reset</h3>
+            <p>Beim Schließen von DevTools setzt <code>reset-proxy-state</code> alle Blockierungen sofort auf <code>false</code> zurück.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Keine globalen Debug-Hooks auf <code>window</code></h3>
+            <p><code>window.websocketProxyDebug</code> und <code>ws._proxyControl</code> wurden vollständig entfernt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction cœur #3 · Isolé par onglet · Réinitialisation auto</span>
+        </div>
+        <h1>Contrôle & Blocage du Trafic en Temps Réel</h1>
+        <p class="sec-hero-sub">Activez le blocage du trafic sortant (Client → Serveur) et/ou entrant (Serveur → Client) en un clic pour valider vos délais d'attente et reconnexions.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Contrôle indépendant par direction</h3>
+            <p>Bloquez uniquement l'envoi, la réception ou les deux — les trames bloquées restent visibles dans DevTools avec un badge dédié.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Synchronisé entre DevTools & Popup</h3>
+            <p>Pilotez le blocage depuis le panneau DevTools ou la popup d'extension avec état synchronisé.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Déni de service Cross-Origin :</strong> Un écouteur <code>postMessage</code> non authentifié permettrait à une iframe externe de bloquer les WebSockets d'une page.</li>
+          <li><strong>Blocage oublié ou multi-onglets :</strong> Un blocage global pourrait perturber d'autres onglets sensibles.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Le blocage est sécurisé au niveau du canal, des privilèges et du cycle de vie :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Canal <code>MessageChannel</code> privé uniquement</h3>
+            <p>Les scripts de page et iframes cross-origin ne peuvent jamais activer le blocage (<code>test/securityHardening.test.js</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Refusé aux Content Scripts</h3>
+            <p><code>background.js</code> rejette ces commandes dès que <code>sender.tab</code> est présent.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Isolé par <code>tabId</code> &amp; réinitialisation auto</h3>
+            <p>À la fermeture de DevTools, <code>reset-proxy-state</code> remet immédiatement le blocage à <code>false</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Zéro contrôle global sur <code>window</code></h3>
+            <p><code>window.websocketProxyDebug</code> et <code>ws._proxyControl</code> ont été totalement supprimés.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Trafikstyring & Blokering i Realtid — WebSocket Værktøj",
+            "description": "Blokér udgående og/eller indgående WebSocket-beskeder øjeblikkeligt fra DevTools eller popup for at teste netværksudfald og fejlhåndtering."
+      },
+      "en": {
+            "title": "Real-Time Traffic Control & Blocking — WebSocket Værktøj",
+            "description": "Block outgoing and/or incoming WebSocket frames live from DevTools or the toolbar popup to test network drops and error handling."
+      },
+      "de": {
+            "title": "Echtzeit-Traffic-Steuerung & Blockierung — WebSocket Værktøj",
+            "description": "Blockieren Sie ausgehende und/oder eingehende WebSocket-Frames live aus DevTools oder dem Popup zum Testen von Netzwerkausfällen."
+      },
+      "fr": {
+            "title": "Contrôle & Blocage du Trafic en Temps Réel — WebSocket Værktøj",
+            "description": "Bloquez instantanément les trames WebSocket sortantes et/ou entrantes depuis DevTools ou la popup pour tester les coupures réseau."
+      }
+},
+    });
+  </script>
+</body>
+</html>

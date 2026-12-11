@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systemhændelser, Gruppering &amp; Skemaløs Protobuf — WebSocket Værktøj</title>
+  <meta name="description" content="Simulér klient-/serverlukninger (kode 1000–4999) og fejl, gruppér beskeder på JSON-felter, og dekodér binære Protobuf-beskeder uden skema." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernefunktion #5 · Tidsbegrænset Protobuf · Sikre systemhændelser</span>
+        </div>
+        <h1>Systemhændelser, Gruppering & Skemaløs Protobuf</h1>
+        <p class="sec-hero-sub">Test lukkekoder og fejlhændelser uden at genstarte backend, gruppér relaterede beskeder efter vilkårlige JSON-felter, og inspicér binære Protobuf-rammer uden <code>.proto</code>-filer.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Systemhændelser & JSON-gruppering</h3>
+            <p>Simulér <code>client-close</code>, <code>server-close</code> (koder 1000–4999) og <code>error</code>-events, samt gruppér og sortér beskeder efter felter som <code>requestID</code>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Skemaløs Protobuf-dekoder</h3>
+            <p>Afkoder automatisk binære <code>ArrayBuffer</code>/<code>Uint8Array</code>-rammer til læsbare felter med rå hex-visning som fallback.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>CPU-frys på vilkårlig binær trafik (lyd/billeder):</strong> Uden dybde- og tidsgrænser kan skemaløs Protobuf-dekodning fortolke binær støj som tusindvis af indlejrede beskeder og fryse websiden.</li>
+          <li><strong>Forfalskede lukkehændelser:</strong> En fremmed iframe må aldrig kunne sende <code>simulate-system-event</code> for at lukke sidens sockets.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Beskyttet med strenge budgetter i <code>src/content/injected.js</code> og verificeret i <code>test/protobufDecodeBounds.test.js</code> og <code>test/closeConnection.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 4-dobbelt Protobuf-budget (DoS-sikret)</h3>
+            <p>Håndhæver <code>MAX_PROTOBUF_DEPTH = 5</code>, <code>MAX_PROTOBUF_FIELD_BYTES = 64 KB</code>, <code>MAX_PROTOBUF_NODES = 20.000</code>, <code>MAX_PROTOBUF_DECODE_MS = 20 ms</code> og <code>100 KB</code> preview-loft.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Isoleret callback-fejlhåndtering</h3>
+            <p>Hvis en sides egen <code>onmessage</code>/<code>onclose</code> kaster en fejl under simulering, fanges den via <code>reportUserCallbackError()</code> uden at stoppe øvrige lyttere.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Privat kanal &amp; afvisning af content scripts</h3>
+            <p><code>simulate-system-event</code> er blokeret fra content scripts i <code>background.js</code> og leveres kun over den private <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 5s timeout-failsafe ved klient-lukning</h3>
+            <p>Hvis peer aldrig besvarer lukkehåndtrykket, rydder en 5-sekunders failsafe forbindelsen sikkert op uden lækkede timere.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Core Feature #5 · Bounded Protobuf · Safe System Events</span>
+        </div>
+        <h1>System Events, Grouping & Schema-less Protobuf</h1>
+        <p class="sec-hero-sub">Simulate close handshakes and errors without restarting your server, group related messages by JSON fields, and decode binary Protobuf payloads without <code>.proto</code> files.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>System Events & JSON Field Grouping</h3>
+            <p>Trigger <code>client-close</code>, <code>server-close</code> (codes 1000–4999), and <code>error</code> events, and group/sort streams by fields such as <code>requestID</code>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Schema-less Protobuf Decoder</h3>
+            <p>Reflectively decodes binary <code>ArrayBuffer</code>/<code>Uint8Array</code> frames into structured fields with raw hex fallback.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Page Freeze on Arbitrary Binary Traffic (Audio/Video):</strong> Unbounded schema-less Protobuf decoding can interpret random binary frames as deeply nested messages and stall the page.</li>
+          <li><strong>Spoofed Disconnect Attacks:</strong> Cross-origin frames must never be able to trigger <code>simulate-system-event</code> to kill a page's sockets.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Protected by strict decode budgets in <code>src/content/injected.js</code> and verified in <code>test/protobufDecodeBounds.test.js</code> and <code>test/closeConnection.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Quadruple Protobuf Decode Budget</h3>
+            <p>Enforces <code>MAX_PROTOBUF_DEPTH = 5</code>, <code>MAX_PROTOBUF_FIELD_BYTES = 64 KB</code>, <code>MAX_PROTOBUF_NODES = 20,000</code>, <code>MAX_PROTOBUF_DECODE_MS = 20 ms</code>, and a <code>100 KB</code> preview cap.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Isolated Callback Error Handling</h3>
+            <p>Exceptions thrown by page callbacks during event dispatch are isolated via <code>reportUserCallbackError()</code> without interrupting other listeners.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Private Port &amp; Content-Script Blocking</h3>
+            <p><code>simulate-system-event</code> is blocked from content scripts in <code>background.js</code> and travels exclusively over the private <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 5-Second Client-Close Fallback</h3>
+            <p>Unresponsive peers cannot leave sockets stuck in <code>closing</code> state; a bounded 5s timer cleans up safely.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernfunktion #5 · Begrenztes Protobuf · Sichere Systemereignisse</span>
+        </div>
+        <h1>Systemereignisse, Gruppierung & Schemaloses Protobuf</h1>
+        <p class="sec-hero-sub">Testen Sie Schließcodes und Fehlerereignisse ohne Server-Neustart, gruppieren Sie Nachrichten nach JSON-Feldern und dekodieren Sie binäre Protobuf-Frames ohne <code>.proto</code>-Dateien.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Systemereignisse & JSON-Gruppierung</h3>
+            <p>Simulieren Sie <code>client-close</code>, <code>server-close</code> (Codes 1000–4999) und <code>error</code>-Events und gruppieren Sie Ströme nach Feldern wie <code>requestID</code>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Schemaloser Protobuf-Decoder</h3>
+            <p>Dekodiert binäre <code>ArrayBuffer</code>/<code>Uint8Array</code>-Frames reflektierend mit Hex-Ansicht als Fallback.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>CPU-Blockade bei beliebigen Binärdaten:</strong> Unbegrenzte schemalose Protobuf-Dekodierung könnte Audio-/Video-Frames als tausendfach verschachtelt fehlinterpretieren.</li>
+          <li><strong>Gefälschte Verbindungsabbrüche:</strong> Fremde Iframes dürfen niemals <code>simulate-system-event</code> auslösen können.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Durch strenge Budgets in <code>src/content/injected.js</code> geschützt und in <code>test/protobufDecodeBounds.test.js</code> geprüft:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Vierfaches Protobuf-Budget</h3>
+            <p>Erzwingt <code>MAX_PROTOBUF_DEPTH = 5</code>, <code>64 KB</code> Feldlimit, <code>20.000</code> Knoten, <code>20 ms</code> Zeitbudget und <code>100 KB</code> Vorschau-Cap.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Isolierte Callback-Fehlerbehandlung</h3>
+            <p>Fehler in Seiten-Callbacks werden über <code>reportUserCallbackError()</code> isoliert, ohne weitere Listener zu stören.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Privater Kanal &amp; Content-Script-Sperre</h3>
+            <p><code>simulate-system-event</code> ist für Content Scripts gesperrt und nutzt ausschließlich den privaten <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 5-Sekunden-Fallback bei Client-Close</h3>
+            <p>Antwortet ein Peer nicht, bereinigt ein 5s-Timer die Verbindung zuverlässig.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction cœur #5 · Protobuf borné · Événements système sûrs</span>
+        </div>
+        <h1>Événements Système, Groupement & Protobuf sans Schéma</h1>
+        <p class="sec-hero-sub">Simulez codes de fermeture et erreurs sans redémarrer le serveur, groupez les flux par champ JSON et décodez les trames Protobuf binaires sans schéma.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Événements système & groupement JSON</h3>
+            <p>Déclenchez <code>client-close</code>, <code>server-close</code> (1000–4999) et <code>error</code>, et regroupez les messages par champs tels que <code>requestID</code>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Décodeur Protobuf sans schéma</h3>
+            <p>Décode les trames binaires <code>ArrayBuffer</code>/<code>Uint8Array</code> en champs structurés avec repli hexadécimal.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Gel CPU sur trafic binaire arbitraire :</strong> Sans plafond de profondeur/temps, le décodage Protobuf sans schéma pourrait interpréter de l'audio/vidéo comme des messages infiniment imbriqués.</li>
+          <li><strong>Déconnexions falsifiées :</strong> Une iframe cross-origin ne doit jamais pouvoir déclencher <code>simulate-system-event</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Protégé par des budgets stricts dans <code>src/content/injected.js</code> et validé dans <code>test/protobufDecodeBounds.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Quadruple budget Protobuf</h3>
+            <p>Impose <code>MAX_PROTOBUF_DEPTH = 5</code>, <code>64 Ko</code>/champ, <code>20 000</code> nœuds, <code>20 ms</code> max et un aperçu plafonné à <code>100 Ko</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Isolation des erreurs de callbacks</h3>
+            <p>Les exceptions des écouteurs de la page sont isolées via <code>reportUserCallbackError()</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Port privé &amp; blocage Content Script</h3>
+            <p><code>simulate-system-event</code> est bloqué depuis <code>sender.tab</code> et passe uniquement par le <code>MessagePort</code> privé.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Délai de sécurité de 5 s sur fermeture</h3>
+            <p>Un minuteur borné de 5 s nettoie proprement la connexion si le pair ne répond pas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Systemhændelser, Gruppering & Skemaløs Protobuf — WebSocket Værktøj",
+            "description": "Simulér klient-/serverlukninger (kode 1000–4999) og fejl, gruppér beskeder på JSON-felter, og dekodér binære Protobuf-beskeder uden skema."
+      },
+      "en": {
+            "title": "System Events, Grouping & Schema-less Protobuf — WebSocket Værktøj",
+            "description": "Simulate client/server closes (codes 1000–4999) and errors, group messages by JSON fields, and decode binary Protobuf frames without schemas."
+      },
+      "de": {
+            "title": "Systemereignisse, Gruppierung & Schemaloses Protobuf — WebSocket Værktøj",
+            "description": "Simulieren Sie Client-/Server-Schließungen (1000–4999) und Fehler, gruppieren Sie nach JSON-Feldern und dekodieren Sie binäres Protobuf ohne Schema."
+      },
+      "fr": {
+            "title": "Événements Système, Groupement & Protobuf sans Schéma — WebSocket Værktøj",
+            "description": "Simulez des fermetures client/serveur (1000–4999) et erreurs, groupez par champ JSON et décodez le Protobuf binaire sans fichier .proto."
+      }
+},
+    });
+  </script>
+</body>
+</html>

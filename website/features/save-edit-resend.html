@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gem, redigér &amp; gensend (Favoritter &amp; Simulator) — WebSocket Værktøj</title>
+  <meta name="description" content="Gem enhver besked som favorit med ét klik, redigér felterne i editoren, simulér indgående/udgående beskeder og opret manuelle WebSocket-forbindelser." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernefunktion #2 · Privat MessageChannel · Renset URL-historik</span>
+        </div>
+        <h1>Gem, redigér & gensend (Favoritter & Simulator)</h1>
+        <p class="sec-hero-sub">Gem afsendte eller modtagne beskeder, redigér dem i CodeMirror-editoren, gensend dem som udgående eller simulerede indgående beskeder, og åbn manuelle WebSocket-forbindelser.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Favoritter & flydende simulator</h3>
+            <p>Stjernemarkér beskeder direkte fra listen, redigér JSON med syntaksfremhævning og afsend til serveren eller injicér lokalt som <code>Server → Klient</code>-besked.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Manuelle WebSocket-forbindelser</h3>
+            <p>Opret testforbindelser direkte fra DevTools med URL-validering (kun <code>ws://</code> og <code>wss://</code>) og lokal historik over de 3 seneste værter.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Forfalskede simuleringskommandoer fra websider:</strong> Hvis <code>simulate-message</code> eller <code>create-manual-websocket</code> kunne udløses fra en cross-origin iframe via <code>window.postMessage</code>, kunne en angriber sende beskeder eller åbne sockets.</li>
+          <li><strong>Lækage af tokens i URL-historik:</strong> Manuelle WebSocket-URL'er med <code>?token=...</code> eller <code>user:pass@</code> gemt i <code>localStorage</code> kunne efterlade hemmeligheder på disken.</li>
+          <li><strong>Lokal lagring af følsomme favoritter:</strong> Gemte favoritter opbevares lokalt i browserens <code>localStorage</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Alle transport-, tilladelses- og lagringsgrænser er hærdet og dækket af <code>test/securityHardening.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Kun via privat <code>MessageChannel</code></h3>
+            <p><code>simulate-message</code> og <code>create-manual-websocket</code> sendes kun over den token-autentificerede <code>MessagePort</code> — aldrig via åben <code>window.postMessage</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Blokeret fra content scripts i <code>background.js</code></h3>
+            <p>Privilegerede kommandoer afvises øjeblikkeligt, hvis <code>sender.tab</code> er sat, og må kun stamme fra DevTools-panelet.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Automatisk rensning af URL-tokens</h3>
+            <p><code>wsHistoryService.sanitizeUrlForStorage()</code> fjerner <code>user:pass@</code> og følsomme query-parametre (<code>token</code>, <code>api_key</code>, <code>jwt</code>, <code>secret</code> m.fl.) før lagring.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Streng protokol-validering &amp; brugerstyret lagring</h3>
+            <p>Kun gyldige <code>ws:</code>/<code>wss:</code>-URL'er tillades, og favoritter gemmes kun når du selv aktivt klikker på stjernen (nul cloud-synkronisering).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Core Feature #2 · Private MessageChannel · Sanitized URL History</span>
+        </div>
+        <h1>Save, Edit & Resend (Favorites & Simulator)</h1>
+        <p class="sec-hero-sub">Save captured messages as favorites, modify payloads in the CodeMirror JSON editor, replay them outgoing or as simulated incoming frames, and open manual WebSocket connections.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Favorites & Floating Simulator</h3>
+            <p>Star any frame from the list, edit JSON with syntax highlighting, and replay outgoing to the server or inject locally as a <code>Server → Client</code> event.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Manual WebSocket Connections</h3>
+            <p>Open test sockets directly from DevTools with strict <code>ws://</code> / <code>wss://</code> validation and a compact 3-item recent history.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Spoofed Simulation Commands from Web Pages:</strong> If <code>simulate-message</code> or <code>create-manual-websocket</code> accepted untrusted <code>window.postMessage</code> calls, a cross-origin iframe could hijack sockets or probe internal endpoints.</li>
+          <li><strong>Token Leakage in URL History:</strong> Persisting manual WebSocket URLs containing <code>?token=...</code> or <code>user:pass@</code> verbatim to <code>localStorage</code> could leave secrets on disk.</li>
+          <li><strong>Local Storage of Favorites:</strong> Explicitly saved favorites persist locally in browser <code>localStorage</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Every transport, privilege, and persistence boundary is hardened and verified in <code>test/securityHardening.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Private <code>MessageChannel</code> Exclusively</h3>
+            <p><code>simulate-message</code> and <code>create-manual-websocket</code> travel solely over the 128-bit token-authenticated <code>MessagePort</code> — unreachable by page scripts or cross-origin iframes.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Rejected from Content Scripts</h3>
+            <p><code>background.js</code> rejects privileged simulation and manual-connect commands whenever <code>sender.tab</code> is present.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Automatic URL Credential Stripping</h3>
+            <p><code>wsHistoryService.sanitizeUrlForStorage()</code> strips <code>user:pass@</code> and sensitive query params (<code>token</code>, <code>api_key</code>, <code>jwt</code>, <code>secret</code>, etc.) before saving.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Strict Protocol Check &amp; Explicit Opt-In</h3>
+            <p>Only valid <code>ws:</code>/<code>wss:</code> URLs are accepted, and favorites are stored locally only when explicitly starred by the user (zero cloud sync).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernfunktion #2 · Privater MessageChannel · Bereinigte URL-Historie</span>
+        </div>
+        <h1>Speichern, Bearbeiten & Neu senden (Favoriten & Simulator)</h1>
+        <p class="sec-hero-sub">Speichern Sie aufgezeichnete Nachrichten als Favoriten, bearbeiten Sie Payloads im CodeMirror-Editor, senden Sie sie erneut oder simulieren Sie eingehende Frames und manuelle Verbindungen.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Favoriten & Schwebender Simulator</h3>
+            <p>Markieren Sie Nachrichten direkt in der Liste, bearbeiten Sie JSON mit Syntax-Highlighting und senden Sie sie an den Server oder lokal als <code>Server → Client</code>-Ereignis.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Manuelle WebSocket-Verbindungen</h3>
+            <p>Öffnen Sie Test-Sockets direkt aus DevTools mit strikter <code>ws://</code>/<code>wss://</code>-Prüfung und 3-Einträge-Historie.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Gefälschte Simulationsbefehle von Webseiten:</strong> Über ein ungesichertes <code>window.postMessage</code> könnten Cross-Origin-Iframes Nachrichten injizieren oder interne Sockets öffnen.</li>
+          <li><strong>Token-Leck in der URL-Historie:</strong> Manuelle URLs mit <code>?token=...</code> oder <code>user:pass@</code> im <code>localStorage</code> könnten Zugangsdaten auf der Festplatte hinterlassen.</li>
+          <li><strong>Lokale Favoriten-Speicherung:</strong> Bewusst gespeicherte Favoriten verbleiben lokal im <code>localStorage</code> des Browsers.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Alle Transport-, Berechtigungs- und Speichergrenzen sind gehärtet und in <code>test/securityHardening.test.js</code> getestet:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Nur über privaten <code>MessageChannel</code></h3>
+            <p><code>simulate-message</code> und <code>create-manual-websocket</code> laufen ausschließlich über den token-geschützten <code>MessagePort</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Blockiert für Content Scripts</h3>
+            <p><code>background.js</code> lehnt privilegierte Befehle strikt ab, sobald <code>sender.tab</code> gesetzt ist.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Automatische URL-Bereinigung</h3>
+            <p><code>wsHistoryService.sanitizeUrlForStorage()</code> entfernt <code>user:pass@</code> und sensible Query-Parameter (<code>token</code>, <code>api_key</code>, <code>jwt</code>, <code>secret</code>) vor dem Speichern.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Strikte Protokollprüfung &amp; Null Cloud-Sync</h3>
+            <p>Nur <code>ws:</code>/<code>wss:</code> sind erlaubt; Favoriten werden nur nach explizitem Klick lokal gespeichert.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction cœur #2 · MessageChannel privé · Historique URL nettoyé</span>
+        </div>
+        <h1>Enregistrer, Modifier & Renvoyer (Favoris & Simulateur)</h1>
+        <p class="sec-hero-sub">Sauvegardez vos messages en favoris, modifiez les charges utiles dans l'éditeur CodeMirror, rejouez-les ou simulez des réceptions et ouvrez des connexions WebSocket manuelles.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Favoris & Simulateur flottant</h3>
+            <p>Ajoutez des messages aux favoris en 1 clic, éditez le JSON et renvoyez-le vers le serveur ou injectez-le localement en <code>Serveur → Client</code>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Connexions WebSocket manuelles</h3>
+            <p>Ouvrez des sockets de test depuis DevTools avec validation stricte <code>ws://</code> / <code>wss://</code> et historique limité aux 3 derniers hôtes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Commandes de simulation falsifiées :</strong> Sans canal authentifié, une iframe cross-origin pourrait forger <code>simulate-message</code> ou <code>create-manual-websocket</code>.</li>
+          <li><strong>Fuite de jetons dans l'historique d'URL :</strong> Enregistrer des URL contenant <code>?token=...</code> ou <code>user:pass@</code> dans <code>localStorage</code> exposerait des secrets sur le disque.</li>
+          <li><strong>Persistance locale des favoris :</strong> Les favoris enregistrés sont stockés localement dans <code>localStorage</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Chaque frontière de transport, de privilège et de stockage est durcie et vérifiée par <code>test/securityHardening.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Canal <code>MessageChannel</code> privé uniquement</h3>
+            <p>Les commandes transitent exclusivement par le <code>MessagePort</code> authentifié par jeton 128 bits, inaccessible aux scripts de la page.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Rejet des Content Scripts</h3>
+            <p><code>background.js</code> refuse toute commande privilégiée provenant d'un onglet (<code>sender.tab</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Nettoyage automatique des URL</h3>
+            <p><code>wsHistoryService.sanitizeUrlForStorage()</code> supprime <code>user:pass@</code> et les paramètres sensibles (<code>token</code>, <code>api_key</code>, <code>jwt</code>, <code>secret</code>) avant sauvegarde.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Validation <code>ws:</code>/<code>wss:</code> &amp; zéro cloud</h3>
+            <p>Seuls les schémas WebSocket valides sont acceptés et aucune donnée n'est jamais synchronisée en ligne.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Gem, redigér & gensend (Favoritter & Simulator) — WebSocket Værktøj",
+            "description": "Gem enhver besked som favorit med ét klik, redigér felterne i editoren, simulér indgående/udgående beskeder og opret manuelle WebSocket-forbindelser."
+      },
+      "en": {
+            "title": "Save, Edit & Resend (Favorites & Simulator) — WebSocket Værktøj",
+            "description": "Star any message in one click, edit payloads in CodeMirror, simulate incoming/outgoing frames, and open manual WebSocket connections."
+      },
+      "de": {
+            "title": "Speichern, Bearbeiten & Neu senden (Favoriten & Simulator) — WebSocket Værktøj",
+            "description": "Nachrichten mit einem Klick als Favorit speichern, im CodeMirror-Editor bearbeiten, eingehend/ausgehend simulieren und manuelle WebSockets öffnen."
+      },
+      "fr": {
+            "title": "Enregistrer, Modifier & Renvoyer (Favoris & Simulateur) — WebSocket Værktøj",
+            "description": "Enregistrez tout message en favori en 1 clic, modifiez le JSON dans CodeMirror, simulez des trames entrantes/sortantes et ouvrez des WebSockets manuels."
+      }
+},
+    });
+  </script>
+</body>
+</html>

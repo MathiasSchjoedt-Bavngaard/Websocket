@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interaktivt JSON-objekttræ — WebSocket Værktøj</title>
+  <meta name="description" content="Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernefunktion #1 · 100% DevTools-lokal · Nul XSS</span>
+        </div>
+        <h1>Interaktivt JSON-objekttræ</h1>
+        <p class="sec-hero-sub">Inspicér rå WebSocket-rammer som rigtige, foldbare JSON-objekter med automatisk udpakning af dobbelt-enkodede og indlejrede JSON-strenge, SignalR- og Socket.IO-rammer.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Foldbart træ & automatisk JSON-udpakning</h3>
+            <p><code>jsonObjectUtils.js</code> genkender automatisk almindelig JSON, dobbelt-enkodede JSON-strenge (<code>"{\"a\":1}"</code>), indlejrede JSON-felter, SignalR <code>\x1e</code>-rammer og Socket.IO-præfikser.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Hurtig kopiering & rå tekstvisning</h3>
+            <p>Skift frit mellem interaktivt objekttræ og rå CodeMirror-visning med søgning (Ctrl+F), linjebrydning og 1-klik kopiering.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>XSS ved visning af ukendt JSON:</strong> Hvis JSON-nøgler eller værdier med <code>&lt;script&gt;</code> eller HTML blev indsat via <code>innerHTML</code>, kunne en ondsindet server afvikle kode i DevTools.</li>
+          <li><strong>Stack overflow / CPU-frys ved dyb rekursion:</strong> Dybt indlejrede JSON-strenge kunne låse parseren ved uendelig rekursiv udpakning.</li>
+          <li><strong>Usikker <code>eval()</code>-parsing:</strong> Brug af <code>eval</code> eller <code>new Function</code> til at parse JSON-lignende strenge ville bryde CSP og skabe kodeudførelse.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Implementeringen i <code>src/utils/jsonObjectUtils.js</code>, <code>JsonTreeViewer.jsx</code> og <code>JsonViewer.jsx</code> eliminerer disse risici fuldstændigt:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Kun ren <code>JSON.parse()</code> (nul <code>eval</code>)</h3>
+            <p>Al parsing bruger browserens native <code>JSON.parse()</code> under streng MV3 CSP (<code>script-src 'self'</code>). Der køres aldrig dynamisk kode.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Hårdt rekursionsloft (<code>depth &gt; 20</code>)</h3>
+            <p><code>parseNestedJson()</code> stopper automatisk ved dybde 20, så dybt indlejrede strenge aldrig kan forårsage stack overflow.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 100% XSS-sikker React-rendering</h3>
+            <p>Alle nøgler og værdier renderes udelukkende som React-tekstnoder (nul <code>dangerouslySetInnerHTML</code> i hele kodebasen).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% lokal &amp; flygtig RAM</h3>
+            <p>Ingen netværkskald, ingen eksterne skemaer og ingen lagring af rå beskeder på disken.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Core Feature #1 · 100% DevTools-Only · Zero XSS</span>
+        </div>
+        <h1>Interactive JSON Object Tree</h1>
+        <p class="sec-hero-sub">Inspect raw WebSocket frames as real collapsible JSON trees with automatic unwrapping of double-encoded and nested stringified JSON, SignalR, and Socket.IO payloads.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Collapsible Tree & Nested JSON Unwrapping</h3>
+            <p><code>jsonObjectUtils.js</code> automatically handles standard JSON, double-encoded JSON strings, nested stringified JSON fields, SignalR <code>\x1e</code> frames, and Socket.IO prefixes.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Instant Copy & Raw CodeMirror View</h3>
+            <p>Toggle effortlessly between the interactive object tree and raw CodeMirror view with search (Ctrl+F), line wrap, and 1-click copy.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>XSS via Untrusted JSON Rendering:</strong> Inserting JSON keys or values containing HTML/<code>&lt;script&gt;</code> tags via <code>innerHTML</code> could execute scripts inside DevTools.</li>
+          <li><strong>Stack Overflow on Deep Nesting:</strong> Deeply nested stringified JSON payloads could crash or freeze an unbounded recursive parser.</li>
+          <li><strong>Unsafe <code>eval()</code> Parsing:</strong> Evaluating JSON-like text with <code>eval</code> or <code>new Function</code> would enable remote code execution.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Our implementation in <code>src/utils/jsonObjectUtils.js</code>, <code>JsonTreeViewer.jsx</code>, and <code>JsonViewer.jsx</code> neutralizes every risk:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Native <code>JSON.parse()</code> Only (Zero <code>eval</code>)</h3>
+            <p>Strictly uses native <code>JSON.parse()</code> under MV3 CSP (<code>script-src 'self'</code>). Zero dynamic code evaluation anywhere.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Hard Recursion Cap (<code>depth &gt; 20</code>)</h3>
+            <p><code>parseNestedJson()</code> stops recursion at depth 20, preventing stack overflows on crafted nested strings.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strict React Text Nodes (Zero XSS)</h3>
+            <p>All keys and values render strictly as escaped React text nodes with zero <code>dangerouslySetInnerHTML</code> across the codebase.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% Local &amp; Ephemeral</h3>
+            <p>Runs exclusively inside DevTools RAM with zero external network calls and zero automatic disk writes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernfunktion #1 · 100% DevTools-lokal · Kein XSS</span>
+        </div>
+        <h1>Interaktiver JSON-Objektbaum</h1>
+        <p class="sec-hero-sub">Untersuchen Sie rohe WebSocket-Frames als echte, aufklappbare JSON-Bäume mit automatischer Entpackung doppelt kodierter und verschachtelter JSON-Strings sowie SignalR- und Socket.IO-Payloads.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Aufklappbarer Baum & automatisches Entpacken</h3>
+            <p><code>jsonObjectUtils.js</code> verarbeitet Standard-JSON, doppelt kodierte JSON-Strings, verschachtelte JSON-Felder, SignalR-<code>\x1e</code>-Frames und Socket.IO-Präfixe.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Schnellkopie & CodeMirror-Rohansicht</h3>
+            <p>Wechseln Sie sofort zwischen interaktivem Objektbaum und CodeMirror-Rohansicht mit Suche (Strg+F), Zeilenumbruch und 1-Klick-Kopie.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>XSS bei der JSON-Darstellung:</strong> Ungefilterte HTML-/<code>&lt;script&gt;</code>-Tags in JSON-Schlüsseln oder -Werten über <code>innerHTML</code> könnten Code in DevTools ausführen.</li>
+          <li><strong>Stack-Overflow bei tiefer Verschachtelung:</strong> Extrem verschachtelte JSON-Strings könnten einen unbegrenzten rekursiven Parser zum Absturz bringen.</li>
+          <li><strong>Unsicheres Parsen mit <code>eval()</code>:</strong> Dynamische Codeausführung beim Parsen würde die CSP verletzen und RCE ermöglichen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Die Umsetzung in <code>src/utils/jsonObjectUtils.js</code>, <code>JsonTreeViewer.jsx</code> und <code>JsonViewer.jsx</code> schließt jedes Risiko aus:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Ausschließlich natives <code>JSON.parse()</code></h3>
+            <p>Verwendet strikt <code>JSON.parse()</code> unter MV3-CSP (<code>script-src 'self'</code>) — kein <code>eval</code> oder <code>new Function</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Harte Rekursionsgrenze (<code>depth &gt; 20</code>)</h3>
+            <p><code>parseNestedJson()</code> beendet die Rekursion sicher ab Tiefe 20.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 100% XSS-sicheres React-Rendering</h3>
+            <p>Alle Schlüssel und Werte werden als sichere React-Textknoten gerendert (kein <code>dangerouslySetInnerHTML</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% lokal im DevTools-RAM</h3>
+            <p>Keine externen Anfragen, keine Telemetrie und keine automatische Festplattenspeicherung.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction cœur #1 · 100% local DevTools · Zéro XSS</span>
+        </div>
+        <h1>Arbre d'objets JSON interactif</h1>
+        <p class="sec-hero-sub">Inspectez les trames WebSocket brutes sous forme d'arbres JSON pliables avec dépliage automatique des chaînes JSON doublement encodées, SignalR et Socket.IO.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Arbre pliable & dépliage JSON imbriqué</h3>
+            <p><code>jsonObjectUtils.js</code> prend en charge le JSON standard, le JSON doublement encodé, les champs JSON imbriqués, les trames SignalR <code>\x1e</code> et les préfixes Socket.IO.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Copie rapide & vue brute CodeMirror</h3>
+            <p>Basculez entre l'arbre d'objets interactif et la vue brute CodeMirror avec recherche (Ctrl+F), retour à la ligne et copie en 1 clic.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>XSS lors du rendu JSON :</strong> Insérer des clés ou valeurs contenant du HTML/<code>&lt;script&gt;</code> via <code>innerHTML</code> permettrait d'exécuter du code dans DevTools.</li>
+          <li><strong>Débordement de pile (Stack Overflow) :</strong> Un JSON profondément imbriqué pourrait bloquer un analyseur récursif non borné.</li>
+          <li><strong>Analyse non sûre via <code>eval()</code> :</strong> Évaluer des chaînes via <code>eval</code> violerait la CSP et ouvrirait une exécution de code.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Notre implémentation dans <code>src/utils/jsonObjectUtils.js</code>, <code>JsonTreeViewer.jsx</code> et <code>JsonViewer.jsx</code> élimine tous ces risques :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Uniquement <code>JSON.parse()</code> natif</h3>
+            <p>Aucun <code>eval</code> ni <code>new Function</code>, sous CSP MV3 stricte (<code>script-src 'self'</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Plafond de récursion (<code>depth &gt; 20</code>)</h3>
+            <p><code>parseNestedJson()</code> s'arrête proprement au-delà de 20 niveaux d'imbrication.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Rendu texte React pur (zéro XSS)</h3>
+            <p>Toutes les clés et valeurs sont rendues comme nœuds texte React échappés (zéro <code>dangerouslySetInnerHTML</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% local &amp; en RAM éphémère</h3>
+            <p>Zéro appel réseau externe et zéro écriture automatique des messages sur le disque.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Interaktivt JSON-objekttræ — WebSocket Værktøj",
+            "description": "Viser WebSocket-beskeder som foldbare JSON-objekter — inkl. automatisk fortolkning af indlejrede JSON-strenge, SignalR og Socket.IO."
+      },
+      "en": {
+            "title": "Interactive JSON Object Tree — WebSocket Værktøj",
+            "description": "View WebSocket messages as collapsible JSON objects — with automatic parsing of nested stringified JSON, SignalR, and Socket.IO frames."
+      },
+      "de": {
+            "title": "Interaktiver JSON-Objektbaum — WebSocket Værktøj",
+            "description": "Zeigt WebSocket-Nachrichten als aufklappbare JSON-Objekte — inkl. automatischem Parsen verschachtelter JSON-Strings, SignalR und Socket.IO."
+      },
+      "fr": {
+            "title": "Arbre d'objets JSON interactif — WebSocket Værktøj",
+            "description": "Affiche les messages WebSocket comme des objets JSON pliables — avec décodage automatique du JSON imbriqué, SignalR et Socket.IO."
+      }
+},
+    });
+  </script>
+</body>
+</html>

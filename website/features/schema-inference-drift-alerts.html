@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" data-active-lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skema-inferens &amp; Drift-advarsler — WebSocket Værktøj</title>
-  <meta name="description" content="Generér TypeScript-interfaces og JSON Schema (Draft 2020-12) fra live WebSocket-beskeder med 1 klik og opdag skema-drift i realtid — uden nogensinde at lække rå data." />
+  <title>TypeScript / JSON Schema-inferens &amp; Drift-advarsler — WebSocket Værktøj</title>
+  <meta name="description" content="Generér TypeScript-interfaces og JSON Schema (Draft 2020-12) fra live beskeder med 1 klik og opdag skema-drift — garanteret uden rå payload-værdier." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -16,14 +16,17 @@
         <span>WebSocket Værktøj</span>
         <span class="brand-badge">DK · EU</span>
       </a>
+
       <nav class="nav-links">
-        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
-        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
-        <div class="lang-toggle" role="group" aria-label="Sprog">
-          <button type="button" class="lang-btn active" data-lang="da">DA</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
         </div>
       </nav>
     </div>
@@ -37,22 +40,20 @@
           <span class="eyebrow-dot"></span>
           <span>Funktion #09 · Introduceret i v2.9.0 · Kun typer, nul rå værdier</span>
         </div>
-        <h1>TypeScript / JSON Schema-inferens &amp; Drift-advarsler</h1>
-        <p class="sec-hero-sub">
-          Udled automatisk <strong>TypeScript-interfaces</strong> og <strong>JSON Schema (Draft 2020-12)</strong> direkte fra indfangede WebSocket-beskeder (grupperet pr. event-type), kopiér med ét klik, og lås en baseline for at opdage live skema-drift ved backend-ændringer.
-        </p>
+        <h1>TypeScript / JSON Schema-inferens & Drift-advarsler</h1>
+        <p class="sec-hero-sub">Udled automatisk <strong>TypeScript-interfaces</strong> og <strong>JSON Schema (Draft 2020-12)</strong> direkte fra indfangede WebSocket-beskeder, kopiér med 1 klik, og lås baselines for live drift-advarsler.</p>
       </section>
 
       <section class="sec-section">
         <h2>Hvad funktionen gør</h2>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
-            <h3>Inkrementel TypeScript &amp; JSON Schema</h3>
-            <p>Fletter flere eksempler af samme event-type til præcise typer med valgfrie felter (<code>extra?: boolean</code>) og nullable unions (<code>string | null</code>) — plus en hurtig <strong>Copy TS</strong>-knap direkte på hver besked.</p>
+            <h3>Inkrementel TypeScript & JSON Schema</h3>
+            <p>Fletter flere eksempler til præcise typer med valgfrie felter (<code>extra?: boolean</code>) og nullable unions (<code>string | null</code>), plus hurtig <strong>Copy TS</strong>-knap.</p>
           </div>
           <div class="sec-arch-card">
             <h3>Live Schema Drift-advarsler</h3>
-            <p>Klik <strong>Lock Baseline</strong> på en event-type, og få øjeblikkelig besked ved breaking changes (manglende påkrævede felter, typeændring som <code>number → null</code>) eller nye ukendte felter.</p>
+            <p>Lås en baseline for en event-type og opdag øjeblikkeligt breaking changes (manglende felter, typeændringer) eller nye felter.</p>
           </div>
         </div>
       </section>
@@ -60,34 +61,31 @@
       <section class="sec-section">
         <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
         <ul class="sec-checklist">
-          <li><strong>Kodeinjektion i genereret TypeScript:</strong> Hvis ondsindede JSON-nøgler som <code>"a; alert(1)//"</code> eller event-navne blev indsat rå i TypeScript-syntaks, kunne det injicere uønsket kode i udviklerens editor.</li>
-          <li><strong>Lækage af hemmeligheder/PII i kopierede skemaer:</strong> Hvis skema-generatoren medtog rå eksempel-værdier (f.eks. tokens eller e-mails), kunne kopiering til git lække fortrolige data.</li>
-          <li><strong>CPU/RAM DoS på kæmpe arrays og dybe objekter:</strong> At scanne arrays med 50.000 elementer eller dybe træer på tværs af hundredvis af events kunne låse DevTools.</li>
-          <li><strong>Prototype Pollution:</strong> Lagring af egenskaber i almindelige JS-objekter indekseret efter <code>__proto__</code> eller <code>constructor</code>.</li>
+          <li><strong>Kodeinjektion i genereret TypeScript:</strong> Ondsindede JSON-nøgler som <code>"a; alert(1)//"</code> indsat rå i TS-syntaks.</li>
+          <li><strong>Lækage af PII/hemmeligheder i kildekode:</strong> Hvis skemaer medtog faktiske eksempel-værdier.</li>
+          <li><strong>CPU/RAM DoS & Prototype Pollution:</strong> Kæmpe arrays på 50.000 elementer eller nøgler som <code>__proto__</code>.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
-        <p>
-          Implementeret i <code>src/utils/schemaInference.js</code> og <code>src/utils/schemaDrift.js</code> med regressionstests i <code>test/schemaInference.test.js</code>:
-        </p>
+        <p>Implementeret i <code>schemaInference.js</code> og <code>schemaDrift.js</code> — testet i <code>test/schemaInference.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
             <h3>1. 100% sikret mod TypeScript-kodeinjektion</h3>
-            <p>Interface-navne renses til ren ASCII PascalCase (<code>/^[A-Za-z_][A-Za-z0-9_]*$/</code>), og enhver egenskabsnøgle med specialtegn pakkes sikkert i <code>JSON.stringify(key)</code>.</p>
+            <p>Interface-navne renses til ren ASCII PascalCase, og ikke-identifikator-nøgler pakkes sikkert i <code>JSON.stringify(key)</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Nul rå dataværdier i output (kun struktur)</h3>
-            <p>Skemaerne indeholder udelukkende primitive typer (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>) — <strong>aldrig</strong> faktiske brugerværdier, så kopi til kildekode eller PR'er kan aldrig lække PII eller tokens.</p>
+            <h3>2. Nul rå dataværdier i output (kun typer)</h3>
+            <p>Udsender udelukkende strukturelle typer (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>) — aldrig tokens eller PII.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>3. Strenge lofter &amp; array-sampling</h3>
-            <p>Håndhæver <code>MAX_SCHEMA_BUCKETS = 100</code>, <code>MAX_SCHEMA_DEPTH = 12</code>, <code>MAX_PROPERTIES_PER_OBJECT = 200</code>, <code>MAX_UNION_VARIANTS = 8</code> og sampler maks. de første <code>20</code> elementer i et array.</p>
+            <h3>3. Strenge lofter &amp; 20-elementers array-sampling</h3>
+            <p>Maks. <code>100</code> buckets, dybde <code>12</code>, <code>200</code> egenskaber, <code>8</code> union-varianter og maks. <code>20</code> array-elementer.</p>
           </div>
           <div class="feat-reason-card">
             <h3>4. ES <code>Map</code>-AST'er &amp; 100% DevTools-lokal</h3>
-            <p>Alle objekter i AST'en gemmes i ES <code>Map</code> (og springer <code>__proto__</code>/<code>constructor</code>/<code>prototype</code> over). Ingen ændringer i sidekontekst, nul netværkskald og nul disklagring.</p>
+            <p>Spring over <code>__proto__</code>/<code>constructor</code>/<code>prototype</code>; nul sidekontekst-kode, nul netværk og nul disklagring.</p>
           </div>
         </div>
       </div>
@@ -100,22 +98,20 @@
           <span class="eyebrow-dot"></span>
           <span>Feature #09 · Introduced in v2.9.0 · Types Only, Zero Raw Values</span>
         </div>
-        <h1>TypeScript / JSON Schema Inference &amp; Drift Alerts</h1>
-        <p class="sec-hero-sub">
-          Automatically infer <strong>TypeScript interfaces</strong> and <strong>JSON Schemas (Draft 2020-12)</strong> from captured WebSocket frames grouped by event type, copy in one click, and lock baselines to catch live schema drift.
-        </p>
+        <h1>TypeScript / JSON Schema Inference & Drift Alerts</h1>
+        <p class="sec-hero-sub">Automatically infer <strong>TypeScript interfaces</strong> and <strong>JSON Schemas (Draft 2020-12)</strong> from captured WebSocket frames, copy in one click, and lock baselines to catch live schema drift.</p>
       </section>
 
       <section class="sec-section">
         <h2>What This Feature Does</h2>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
-            <h3>Incremental TypeScript &amp; JSON Schema</h3>
-            <p>Merges multiple samples per event type into accurate optional fields (<code>extra?: boolean</code>) and nullable unions (<code>string | null</code>) — plus a 1-click <strong>Copy TS</strong> button right on every message.</p>
+            <h3>Incremental TypeScript & JSON Schema</h3>
+            <p>Merges multiple samples into accurate optional fields (<code>extra?: boolean</code>) and nullable unions (<code>string | null</code>), plus a 1-click <strong>Copy TS</strong> button.</p>
           </div>
           <div class="sec-arch-card">
             <h3>Live Schema Drift Detection</h3>
-            <p>Click <strong>Lock Baseline</strong> on any event type to flag breaking changes (missing required fields, type mismatches like <code>number → null</code>) or newly added fields in real time.</p>
+            <p>Lock a baseline on any event type to flag breaking changes (missing required fields, type mismatches) or newly added fields live.</p>
           </div>
         </div>
       </section>
@@ -123,34 +119,147 @@
       <section class="sec-section">
         <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
         <ul class="sec-checklist">
-          <li><strong>Code Injection in Generated TypeScript:</strong> Interpolating raw untrusted JSON keys like <code>"a; alert(1)//"</code> directly into TS syntax could inject arbitrary code when pasted into source files.</li>
-          <li><strong>Secret / PII Leakage into Source Code:</strong> Emitting raw sample values (tokens, emails) inside generated schemas could leak sensitive data into pull requests.</li>
-          <li><strong>CPU / Memory DoS on Huge Arrays &amp; Deep Trees:</strong> Scanning 50,000-element arrays or deep payloads across hundreds of event types could freeze DevTools.</li>
-          <li><strong>Prototype Pollution:</strong> Storing inferred properties in plain JS objects keyed by <code>__proto__</code> or <code>constructor</code>.</li>
+          <li><strong>Code Injection in Generated TypeScript:</strong> Interpolating raw keys like <code>"a; alert(1)//"</code> directly into TS output.</li>
+          <li><strong>Secret / PII Leakage into Source Code:</strong> Including raw payload values inside copied schemas.</li>
+          <li><strong>CPU / Memory DoS & Prototype Pollution:</strong> Scanning 50,000-item arrays or storing properties in plain objects keyed by <code>__proto__</code>.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
-        <p>
-          Implemented in <code>src/utils/schemaInference.js</code> and <code>src/utils/schemaDrift.js</code> with automated verification in <code>test/schemaInference.test.js</code>:
-        </p>
+        <p>Built in <code>schemaInference.js</code> and <code>schemaDrift.js</code> — verified in <code>test/schemaInference.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
             <h3>1. Immune to TypeScript Code Injection</h3>
-            <p>Interface names are sanitized strictly to ASCII PascalCase (<code>/^[A-Za-z_][A-Za-z0-9_]*$/</code>), and any non-identifier property key is safely quoted via <code>JSON.stringify(key)</code>.</p>
+            <p>Interface names are sanitized strictly to ASCII PascalCase, and non-identifier property keys are safely quoted via <code>JSON.stringify(key)</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Zero Raw Values in Output (Structural Types Only)</h3>
-            <p>Generated TypeScript and JSON Schemas contain strictly primitive types (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>) — <strong>never</strong> actual payload values, preventing PII or token leakage into codebases.</p>
+            <h3>2. Zero Raw Values in Output (Types Only)</h3>
+            <p>Emits strictly primitive structural types (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>) — never tokens or PII.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>3. Hard Structural Caps &amp; 20-Item Array Sampling</h3>
-            <p>Enforces <code>MAX_SCHEMA_BUCKETS = 100</code>, <code>MAX_SCHEMA_DEPTH = 12</code>, <code>MAX_PROPERTIES_PER_OBJECT = 200</code>, <code>MAX_UNION_VARIANTS = 8</code>, and samples at most the first <code>20</code> items of any array.</p>
+            <h3>3. Hard Structural Caps &amp; 20-Item Sampling</h3>
+            <p>Caps at <code>100</code> buckets, depth <code>12</code>, <code>200</code> properties, <code>8</code> union variants, and samples at most <code>20</code> array items.</p>
           </div>
           <div class="feat-reason-card">
             <h3>4. ES <code>Map</code> ASTs &amp; 100% DevTools-Only</h3>
-            <p>All AST property maps use ES <code>Map</code> and skip <code>__proto__</code>/<code>constructor</code>/<code>prototype</code>. Zero page-context code, zero network calls, and zero disk storage.</p>
+            <p>Skips <code>__proto__</code>/<code>constructor</code>/<code>prototype</code>; zero page-context code, zero network calls, zero disk writes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #09 · Eingeführt in v2.9.0 · Nur Typen, keine Rohwerte</span>
+        </div>
+        <h1>TypeScript- / JSON-Schema-Inferenz & Drift-Warnungen</h1>
+        <p class="sec-hero-sub">Leiten Sie automatisch <strong>TypeScript-Interfaces</strong> und <strong>JSON-Schemas (Draft 2020-12)</strong> aus Live-WebSocket-Frames ab und erkennen Sie Breaking Schema-Drift in Echtzeit.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Inkrementelles TypeScript & JSON-Schema</h3>
+            <p>Führt mehrere Samples zu optionalen Feldern (<code>extra?: boolean</code>) und Nullable-Unions (<code>string | null</code>) zusammen — inkl. <strong>Copy TS</strong>-Button.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Live-Schema-Drift-Erkennung</h3>
+            <p>Sperren Sie eine Baseline pro Event-Typ, um fehlende Pflichtfelder, Typänderungen oder neue Felder sofort zu erkennen.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Code-Injektion in generiertem TypeScript:</strong> Rohe Schlüssel wie <code>"a; alert(1)//"</code> in TS-Syntax.</li>
+          <li><strong>Datenleck in den Quellcode:</strong> Einbetten echter Payload-Werte in kopierte Schemas.</li>
+          <li><strong>CPU-/RAM-DoS & Prototype Pollution:</strong> Riesige Arrays oder Plain-Object-ASTs mit <code>__proto__</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Umgesetzt in <code>schemaInference.js</code> und <code>schemaDrift.js</code> — getestet in <code>test/schemaInference.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Immun gegen TypeScript-Code-Injektion</h3>
+            <p>Interface-Namen werden auf reines ASCII-PascalCase bereinigt; Sonderzeichen-Schlüssel werden per <code>JSON.stringify(key)</code> gekapselt.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Keine Rohwerte in der Ausgabe (nur Strukturtypen)</h3>
+            <p>Gibt ausschließlich Typen (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>) aus — niemals Tokens oder PII.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Harte Limits &amp; 20-Elemente-Array-Sampling</h3>
+            <p>Max. <code>100</code> Buckets, Tiefe <code>12</code>, <code>200</code> Felder, <code>8</code> Union-Varianten und max. <code>20</code> Array-Elemente.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. ES-<code>Map</code>-ASTs &amp; 100% DevTools-lokal</h3>
+            <p>Ignoriert <code>__proto__</code>/<code>constructor</code>/<code>prototype</code>; kein Seitencode, kein Netzwerk, kein Disk-Write.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction #09 · Introduite en v2.9.0 · Types uniquement, zéro valeur brute</span>
+        </div>
+        <h1>Inférence de Schéma TypeScript / JSON & Alertes de Dérive</h1>
+        <p class="sec-hero-sub">Inférez automatiquement des <strong>interfaces TypeScript</strong> et <strong>schémas JSON (Draft 2020-12)</strong> depuis les trames capturées et verrouillez une référence pour détecter les dérives en direct.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>TypeScript & JSON Schema incrémentaux</h3>
+            <p>Fusionne plusieurs échantillons en champs optionnels (<code>extra?: boolean</code>) et unions nullables (<code>string | null</code>), avec bouton <strong>Copy TS</strong>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Détection de dérive de schéma en direct</h3>
+            <p>Verrouillez une baseline sur un type d'événement pour repérer champs manquants, changements de type ou nouveaux champs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Injection de code dans le TypeScript généré :</strong> Clés JSON comme <code>"a; alert(1)//"</code> injectées brutes.</li>
+          <li><strong>Fuite de secrets/PII dans le code source :</strong> Inclure des valeurs réelles dans les schémas copiés.</li>
+          <li><strong>Déni de service & Pollution de prototype :</strong> Tableaux de 50 000 éléments ou objets indexés par <code>__proto__</code>.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Implémenté dans <code>schemaInference.js</code> et <code>schemaDrift.js</code> — prouvé par <code>test/schemaInference.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Immunisé contre l'injection de code TypeScript</h3>
+            <p>Les noms d'interfaces sont nettoyés en PascalCase ASCII strict et toute clé spéciale est encodée par <code>JSON.stringify(key)</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Zéro valeur brute en sortie (types seuls)</h3>
+            <p>N'émet que des types structurels (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>) — jamais de jetons ni de données personnelles.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Plafonds stricts &amp; échantillonnage à 20 éléments</h3>
+            <p>Borné à <code>100</code> types d'événements, profondeur <code>12</code>, <code>200</code> propriétés, <code>8</code> variantes d'union et <code>20</code> éléments de tableau max.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. AST en ES <code>Map</code> &amp; 100% DevTools</h3>
+            <p>Ignore <code>__proto__</code>/<code>constructor</code>/<code>prototype</code> ; zéro code dans la page, zéro réseau et zéro disque.</p>
           </div>
         </div>
       </div>
@@ -161,14 +270,36 @@
     <div class="container footer-inner">
       <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
       <div class="footer-links">
-        <a href="/" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
-        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
       </div>
     </div>
   </footer>
 
-  <script src="/lang-toggle.js"></script>
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "TypeScript / JSON Schema-inferens & Drift-advarsler — WebSocket Værktøj",
+            "description": "Generér TypeScript-interfaces og JSON Schema (Draft 2020-12) fra live beskeder med 1 klik og opdag skema-drift — garanteret uden rå payload-værdier."
+      },
+      "en": {
+            "title": "TypeScript / JSON Schema Inference & Drift Alerts — WebSocket Værktøj",
+            "description": "Generate TypeScript interfaces and JSON Schemas (Draft 2020-12) from live frames in one click and detect breaking schema drift — emitting zero raw payload values."
+      },
+      "de": {
+            "title": "TypeScript- / JSON-Schema-Inferenz & Drift-Warnungen — WebSocket Værktøj",
+            "description": "Generieren Sie TypeScript-Interfaces und JSON-Schemas (Draft 2020-12) mit 1 Klick aus Live-Frames und erkennen Sie Schema-Drift — garantiert ohne Rohdaten."
+      },
+      "fr": {
+            "title": "Inférence de Schéma TypeScript / JSON & Alertes de Dérive — WebSocket Værktøj",
+            "description": "Générez des interfaces TypeScript et schémas JSON (Draft 2020-12) en 1 clic et détectez les dérives de schéma — sans jamais exposer aucune valeur brute."
+      }
+},
+    });
+  </script>
 </body>
 </html>

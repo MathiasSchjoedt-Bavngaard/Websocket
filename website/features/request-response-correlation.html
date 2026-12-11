@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" data-active-lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Request ↔ Response Korrelation &amp; RTT — WebSocket Værktøj</title>
-  <meta name="description" content="Automatisk parring af WebSocket-forespørgsler og svar med realtids-RTT (ms), timeout-markering og fuld sikkerhedsanalyse." />
+  <meta name="description" content="Kobler automatisk udgående forespørgsler med indgående svar via id, requestId, correlationId eller Socket.IO acks, viser RTT i ms og markerer timeouts." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -16,14 +16,17 @@
         <span>WebSocket Værktøj</span>
         <span class="brand-badge">DK · EU</span>
       </a>
+
       <nav class="nav-links">
-        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
-        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
-        <div class="lang-toggle" role="group" aria-label="Sprog">
-          <button type="button" class="lang-btn active" data-lang="da">DA</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
         </div>
       </nav>
     </div>
@@ -37,71 +40,53 @@
           <span class="eyebrow-dot"></span>
           <span>Funktion #01 · Introduceret i v2.1.0 · 100% DevTools-lokal</span>
         </div>
-        <h1>Request ↔ Response Korrelation &amp; RTT</h1>
-        <p class="sec-hero-sub">
-          Kobler asynkrone WebSocket-forespørgsler sammen med deres tilhørende svar på tværs af støjende realtidsstrømme, beregner præcis round-trip-latens (RTT i ms), og fremhæver ubesvarede eller langsomme kald med ét klik til at hoppe mellem parrene.
-        </p>
+        <h1>Request ↔ Response Korrelation & RTT</h1>
+        <p class="sec-hero-sub">Kobler asynkrone WebSocket-forespørgsler sammen med deres tilhørende svar på tværs af støjende realtidsstrømme, beregner præcis round-trip-latens (RTT i ms), og fremhæver ubesvarede eller langsomme kald med 1-klik hop.</p>
       </section>
 
       <section class="sec-section">
         <h2>Hvad funktionen gør</h2>
-        <p>
-          I modsætning til HTTP har WebSockets ikke indbygget request/response-parring. I JSON-RPC, GraphQL-WS, SignalR, Socket.IO og egne RPC-protokoller ankommer svaret ofte 10–50 beskeder senere mellem server-broadcasts.
-        </p>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
             <h3>Automatisk nøgle-genkendelse</h3>
-            <p>Genkender <code>id</code>, <code>requestId</code>, <code>request_id</code>, <code>correlationId</code>, <code>msgId</code>, <code>seq</code>, <code>invocationId</code> (SignalR) og Socket.IO ack-ID'er (<code>4217[...]</code> ↔ <code>4317[...]</code>), plus dit eget valgfrie dot-path felt (f.eks. <code>meta.correlationId</code>).</p>
+            <p>Genkender <code>id</code>, <code>requestId</code>, <code>request_id</code>, <code>correlationId</code>, <code>msgId</code>, <code>seq</code>, <code>invocationId</code> (SignalR) og Socket.IO ack-ID'er (<code>4217[...]</code> ↔ <code>4317[...]</code>), plus dit eget valgfrie dot-path felt.</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Inline RTT-badge, filtre &amp; 1-klik hop</h3>
-            <p>Hver besked får en farvekodet RTT-pill (grøn <code>&lt;100ms</code>, gul <code>100–500ms</code>, rød <code>&gt;500ms</code>), ventende <code>⏳</code> eller timeout <code>⚠ &gt;10s</code>. Klik for at hoppe direkte til modsvaret eller filtrér efter kun ubesvarede/langsomme kald.</p>
+            <h3>Inline RTT-badge, filtre & 1-klik hop</h3>
+            <p>Farvekodet RTT-pill (grøn <code>&lt;100ms</code>, gul <code>100–500ms</code>, rød <code>&gt;500ms</code>), ventende <code>⏳</code> eller timeout <code>⚠ &gt;10s</code>. Klik for at hoppe direkte til modsvaret.</p>
           </div>
         </div>
       </section>
 
       <section class="sec-section">
         <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
-        <p>
-          Enhver funktion, der parser ukendt netværkstrafik og bruger brugerindtastede nøglestier, indebærer bestemte teoretiske angrebsflader, hvis den ikke bygges korrekt:
-        </p>
         <ul class="sec-checklist">
-          <li><strong>Prototype Pollution via brugerdefineret sti eller payload-nøgler:</strong> Hvis en sti som <code>__proto__.polluted</code> eller en JSON-nøgle som <code>constructor</code> opslås usikkert på almindelige JS-objekter, kan det manipulere objekters prototype eller få DevTools til at fejle.</li>
-          <li><strong>Hukommelses- og timer-udmattelse (DoS):</strong> En højfrekvent strøm med tusindvis af ubesvarede forespørgsler kunne få interne maps til at vokse uendeligt eller oprette tusindvis af <code>setTimeout</code>-timere.</li>
-          <li><strong>CPU-låsning på kæmpe payloads:</strong> At JSON-parse megabyte-store eller dybt indlejrede beskeder på hver eneste frame kan fryse DevTools-brugerfladen.</li>
-          <li><strong>Krydsforbindelses-lækage:</strong> Hvis to forskellige faner eller sockets begge bruger <code>id: 1</code>, må de aldrig kobles på tværs af forbindelser.</li>
+          <li><strong>Prototype Pollution via brugerdefineret sti eller payload-nøgler:</strong> Usikker gennemgang af stier som <code>__proto__.polluted</code> eller opslag i almindelige objekter kan forurene prototyper.</li>
+          <li><strong>Hukommelses- og timer-udmattelse (DoS):</strong> Tusindvis af ubesvarede forespørgsler kunne få interne maps til at vokse uendeligt eller oprette tusindvis af timere.</li>
+          <li><strong>CPU-låsning på kæmpe payloads:</strong> JSON-parsing af megabyte-store rammer på hver frame kan fryse DevTools.</li>
+          <li><strong>Krydsforbindelses-lækage:</strong> To forskellige sockets eller faner med <code>id: 1</code> må aldrig kobles sammen.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
-        <p>
-          Vores implementering i <code>src/utils/correlationEngine.js</code> eliminerer samtlige ovenstående risici ved design — verificeret med automatiserede tests i <code>test/correlationEngine.test.js</code>:
-        </p>
+        <p>Implementeringen i <code>src/utils/correlationEngine.js</code> eliminerer samtlige risici — testet i <code>test/correlationEngine.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
             <h3>1. 100% isoleret i DevTools-panelet</h3>
-            <p>Funktionen rører <strong>ikke</strong> <code>injected.js</code>, <code>content.js</code> eller <code>background.js</code>. Den kræver nul nye browsertilladelser og tilføjer absolut ingen angrebsflade i selve websiden.</p>
+            <p>Nul ændringer i <code>injected.js</code>, <code>content.js</code> eller <code>background.js</code>; nul nye tilladelser.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Nul eksterne netværkskald &amp; nul disklagring</h3>
-            <p>Al korrelation beregnes lokalt i flygtig RAM i DevTools-panelet. Ingen besked-ID'er, tidsstempler eller payloads sendes ud af browseren eller gemmes på disken.</p>
+            <h3>2. Nul netværkskald &amp; nul disklagring</h3>
+            <p>Al korrelation sker lokalt i flygtig RAM. Ingen ID'er eller payloads sendes ud eller gemmes på disk.</p>
           </div>
           <div class="feat-reason-card">
             <h3>3. Fuldt beskyttet mod Prototype Pollution</h3>
-            <p><code>safeGetByPath()</code> afviser eksplicit <code>__proto__</code>, <code>constructor</code> og <code>prototype</code>, kræver <code>Object.prototype.hasOwnProperty.call</code> i hvert led, begrænser stidybden til <code>MAX_PATH_DEPTH = 6</code>, og gemmer alle opslag i ES <code>Map</code> (aldrig almindelige objekter).</p>
+            <p><code>safeGetByPath()</code> afviser <code>__proto__</code>, <code>constructor</code> og <code>prototype</code>, kræver <code>hasOwnProperty</code>, loft på dybde <code>6</code> og ES <code>Map</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>4. Hårde hukommelsesgrænser (FIFO)</h3>
-            <p>Indekset er hårdt begrænset til <code>MAX_PENDING = 500</code> ventende forespørgsler og <code>MAX_PAIRS = 2000</code> par pr. forbindelse med automatisk FIFO-rydning. Hukommelsesforbruget kan aldrig løbe løbsk.</p>
-          </div>
-          <div class="feat-reason-card">
-            <h3>5. Nul timere pr. besked</h3>
-            <p>Timeout-status beregnes rent matematisk ud fra eksisterende tidsstempler på ét delt 1-sekunds UI-tick, der ryddes op ved unmount. Der oprettes aldrig per-request <code>setTimeout</code>-timere.</p>
-          </div>
-          <div class="feat-reason-card">
-            <h3>6. Streng forbindelses-isolation &amp; 512 KB-loft</h3>
-            <p>Hver nøgle er navnerums-isoleret med <code>connectionId</code> (bundet til én fane og én socket), og payloads over <code>MAX_PARSE_BYTES = 512 KB</code> springes sikkert over uden CPU-belastning. Al UI-rendering sker gennem React-tekstnoder (nul XSS).</p>
+            <h3>4. Hårde FIFO-lofter &amp; nul per-request timere</h3>
+            <p>Loft på <code>500</code> ventende og <code>2000</code> par pr. socket, <code>512 KB</code> parse-loft, og nul per-besked <code>setTimeout</code>-timere.</p>
           </div>
         </div>
       </div>
@@ -114,71 +99,171 @@
           <span class="eyebrow-dot"></span>
           <span>Feature #01 · Introduced in v2.1.0 · 100% DevTools-Only</span>
         </div>
-        <h1>Request ↔ Response Correlation &amp; RTT</h1>
-        <p class="sec-hero-sub">
-          Automatically pairs asynchronous outbound WebSocket requests with their matching inbound responses across noisy streams, calculates exact round-trip latency (RTT in ms), and highlights pending or timed-out calls with 1-click jump navigation.
-        </p>
+        <h1>Request ↔ Response Correlation & RTT</h1>
+        <p class="sec-hero-sub">Automatically pairs asynchronous outbound WebSocket requests with matching inbound responses, computes exact round-trip latency (RTT in ms), and flags pending or timed-out calls with 1-click jump navigation.</p>
       </section>
 
       <section class="sec-section">
         <h2>What This Feature Does</h2>
-        <p>
-          Unlike HTTP, WebSockets are full-duplex and asynchronous. In JSON-RPC, GraphQL-WS, SignalR, Socket.IO, and custom RPC-over-WS APIs, responses often arrive 10–50 frames later interleaved with unrelated broadcasts.
-        </p>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
             <h3>Automatic Key Detection</h3>
-            <p>Automatically extracts <code>id</code>, <code>requestId</code>, <code>request_id</code>, <code>correlationId</code>, <code>msgId</code>, <code>seq</code>, <code>invocationId</code> (SignalR), and Socket.IO ack IDs (<code>4217[...]</code> ↔ <code>4317[...]</code>), plus an optional custom dot-path (e.g. <code>meta.correlationId</code>).</p>
+            <p>Extracts <code>id</code>, <code>requestId</code>, <code>request_id</code>, <code>correlationId</code>, <code>msgId</code>, <code>seq</code>, <code>invocationId</code> (SignalR), and Socket.IO ack IDs (<code>4217[...]</code> ↔ <code>4317[...]</code>), plus optional custom dot-path.</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Inline RTT Pills, Filters &amp; 1-Click Jump</h3>
-            <p>Every paired message gets a color-coded RTT pill (green <code>&lt;100ms</code>, amber <code>100–500ms</code>, red <code>&gt;500ms</code>), pending <code>⏳</code>, or timeout <code>⚠ &gt;10s</code>. Click any pill to jump directly to its paired frame, or filter for unanswered/slow calls.</p>
+            <h3>Inline RTT Pills, Filters & 1-Click Jump</h3>
+            <p>Color-coded RTT pill (green <code>&lt;100ms</code>, amber <code>100–500ms</code>, red <code>&gt;500ms</code>), pending <code>⏳</code>, or timeout <code>⚠ &gt;10s</code>. Click to jump straight to the paired frame.</p>
           </div>
         </div>
       </section>
 
       <section class="sec-section">
         <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
-        <p>
-          Any feature that parses untrusted network frames and accepts user-entered key paths introduces theoretical attack vectors if implemented carelessly:
-        </p>
         <ul class="sec-checklist">
-          <li><strong>Prototype Pollution via custom key path or payload keys:</strong> Unsafe dot-path traversal on keys like <code>__proto__</code> or <code>constructor</code>, or indexing into plain JS objects with untrusted IDs, could corrupt prototypes or break DevTools.</li>
-          <li><strong>Memory &amp; Timer Exhaustion (DoS):</strong> High-volume streams with thousands of unanswered requests could grow maps infinitely or spawn thousands of leaked <code>setTimeout</code> timers.</li>
-          <li><strong>CPU Freeze on Huge Payloads:</strong> Running <code>JSON.parse</code> on multi-megabyte frames on every render could stall the DevTools UI.</li>
-          <li><strong>Cross-Connection Data Bleed:</strong> Two separate sockets or tabs using <code>id: 1</code> must never be cross-linked.</li>
+          <li><strong>Prototype Pollution via Custom Key Path:</strong> Unsafe traversal of paths like <code>__proto__.polluted</code> or indexing into plain objects could corrupt prototypes.</li>
+          <li><strong>Memory & Timer Exhaustion (DoS):</strong> High-volume streams with unanswered requests could grow maps infinitely or leak per-request timers.</li>
+          <li><strong>CPU Freeze on Huge Payloads:</strong> Parsing multi-megabyte frames on every render could stall DevTools.</li>
+          <li><strong>Cross-Connection Data Bleed:</strong> Two sockets using <code>id: 1</code> must never cross-link.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
-        <p>
-          Our implementation in <code>src/utils/correlationEngine.js</code> neutralizes every single risk above by construction — proven by automated tests in <code>test/correlationEngine.test.js</code>:
-        </p>
+        <p>Engineered in <code>src/utils/correlationEngine.js</code> and verified in <code>test/correlationEngine.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
-            <h3>1. 100% Isolated Inside DevTools Panel</h3>
-            <p>Zero changes to <code>injected.js</code>, <code>content.js</code>, or <code>background.js</code>. Requires zero new browser permissions and adds zero attack surface to the inspected web page.</p>
+            <h3>1. 100% Isolated Inside DevTools</h3>
+            <p>Zero changes to <code>injected.js</code>, <code>content.js</code>, or <code>background.js</code>; zero extra browser permissions.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Zero Network Egress &amp; Zero Disk Persistence</h3>
-            <p>All correlation runs purely in ephemeral DevTools RAM. No message IDs, latencies, or payloads ever leave the browser or touch disk storage.</p>
+            <h3>2. Zero Egress &amp; Zero Disk Persistence</h3>
+            <p>Runs purely in ephemeral DevTools RAM. No message IDs or payloads ever leave the browser or touch disk.</p>
           </div>
           <div class="feat-reason-card">
             <h3>3. Prototype-Pollution-Proof Traversal</h3>
-            <p><code>safeGetByPath()</code> explicitly rejects <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code> segments, enforces <code>Object.prototype.hasOwnProperty.call</code> at every step, caps path depth at <code>MAX_PATH_DEPTH = 6</code>, and stores all lookups in ES <code>Map</code> instances.</p>
+            <p><code>safeGetByPath()</code> blocks <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code>, uses <code>hasOwnProperty</code>, caps depth at <code>6</code>, and stores lookups in ES <code>Map</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>4. Hard FIFO Memory Caps</h3>
-            <p>Strictly bounded to <code>MAX_PENDING = 500</code> pending requests and <code>MAX_PAIRS = 2000</code> paired records per connection with automatic FIFO eviction. Memory growth is mathematically capped.</p>
+            <h3>4. Hard FIFO Caps &amp; Zero Per-Request Timers</h3>
+            <p>Capped at <code>500</code> pending and <code>2000</code> pairs per connection, <code>512 KB</code> parse guard, and lazy timeout math with zero per-frame timers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #01 · Eingeführt in v2.1.0 · 100% DevTools-lokal</span>
+        </div>
+        <h1>Request ↔ Response Korrelation & RTT</h1>
+        <p class="sec-hero-sub">Ordnet asynchrone WebSocket-Anfragen automatisch den passenden Antworten zu, berechnet die exakte Round-Trip-Latenz (RTT in ms) und markiert ausstehende oder abgelaufene Aufrufe mit 1-Klick-Sprung.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Automatische Schlüsselerkennung</h3>
+            <p>Erkennt <code>id</code>, <code>requestId</code>, <code>request_id</code>, <code>correlationId</code>, <code>msgId</code>, <code>seq</code>, <code>invocationId</code> (SignalR), Socket.IO-Ack-IDs sowie benutzerdefinierte Dot-Pfade.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Inline-RTT-Badges, Filter & 1-Klick-Sprung</h3>
+            <p>Farbcodierte RTT-Pille (grün <code>&lt;100ms</code>, gelb <code>100–500ms</code>, rot <code>&gt;500ms</code>), wartend <code>⏳</code> oder Timeout <code>⚠ &gt;10s</code> mit direktem Sprung zum Gegenstück.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Prototype Pollution durch benutzerdefinierte Pfade:</strong> Unsichere Pfadauflösung wie <code>__proto__.polluted</code> könnte Prototypen manipulieren.</li>
+          <li><strong>Speicher- und Timer-Erschöpfung (DoS):</strong> Unbegrenzte Maps oder ein Timer pro Anfrage könnten bei hohem Traffic den Browser auslasten.</li>
+          <li><strong>CPU-Blockade bei riesigen Payloads:</strong> Das Parsen von Multi-MB-Frames kann DevTools einfrieren.</li>
+          <li><strong>Verbindungsübergreifende Vermischung:</strong> Zwei Sockets mit <code>id: 1</code> dürfen sich niemals kreuzen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Umgesetzt in <code>src/utils/correlationEngine.js</code> und getestet in <code>test/correlationEngine.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% isoliert im DevTools-Panel</h3>
+            <p>Keine Änderungen an <code>injected.js</code>, <code>content.js</code> oder <code>background.js</code>; keine neuen Berechtigungen.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>5. Zero Per-Request Timers</h3>
-            <p>Timeouts are evaluated lazily from existing frame timestamps using a single shared 1-second UI tick that cleans up on unmount — zero per-message <code>setTimeout</code> timers are ever created.</p>
+            <h3>2. Kein Netzwerkverkehr &amp; keine Festplattenspeicherung</h3>
+            <p>Alle Indizes existieren ausschließlich im flüchtigen DevTools-RAM.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>6. Strict Connection Isolation &amp; 512 KB Guard</h3>
-            <p>Every correlation key is namespaced by <code>connectionId</code> (bound to one tab and one socket), and frames exceeding <code>MAX_PARSE_BYTES = 512 KB</code> are safely skipped. All UI badges render through React text nodes (zero XSS).</p>
+            <h3>3. Sicher gegen Prototype Pollution</h3>
+            <p><code>safeGetByPath()</code> blockiert <code>__proto__</code>, <code>constructor</code> und <code>prototype</code>, nutzt <code>hasOwnProperty</code>, Tiefe ≤ <code>6</code> und ES <code>Map</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Harte FIFO-Grenzen &amp; keine Einzel-Timer</h3>
+            <p>Begrenzt auf <code>500</code> offene und <code>2000</code> gepaarte Einträge, <code>512 KB</code> Limit und faule Timeout-Berechnung ohne Einzel-Timer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction #01 · Introduite en v2.1.0 · 100% local DevTools</span>
+        </div>
+        <h1>Corrélation Requête ↔ Réponse & RTT</h1>
+        <p class="sec-hero-sub">Relie automatiquement vos requêtes WebSocket asynchrones à leurs réponses dans les flux denses, calcule la latence aller-retour (RTT en ms) et signale les délais dépassés avec saut en 1 clic.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Détection automatique des clés</h3>
+            <p>Extrait <code>id</code>, <code>requestId</code>, <code>request_id</code>, <code>correlationId</code>, <code>msgId</code>, <code>seq</code>, <code>invocationId</code> (SignalR), les acks Socket.IO et tout chemin pointé personnalisé.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Pastilles RTT, filtres & saut en 1 clic</h3>
+            <p>Pastille RTT colorée (vert <code>&lt;100ms</code>, ambre <code>100–500ms</code>, rouge <code>&gt;500ms</code>), attente <code>⏳</code> ou timeout <code>⚠ &gt;10s</code> avec navigation directe.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Pollution de prototype via chemin personnalisé :</strong> Traverser <code>__proto__.polluted</code> sans filtre pourrait corrompre <code>Object.prototype</code>.</li>
+          <li><strong>Épuisement mémoire / minuteurs (DoS) :</strong> Des milliers de requêtes sans réponse pourraient faire croître les tables ou créer des milliers de <code>setTimeout</code>.</li>
+          <li><strong>Gel CPU sur trames massives :</strong> Parser des messages de plusieurs mégaoctets pourrait figer DevTools.</li>
+          <li><strong>Fuite inter-connexions :</strong> Deux sockets utilisant <code>id: 1</code> ne doivent jamais se croiser.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Implémenté dans <code>src/utils/correlationEngine.js</code> et validé par <code>test/correlationEngine.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% isolé dans le panneau DevTools</h3>
+            <p>Zéro modification de <code>injected.js</code>, <code>content.js</code> ou <code>background.js</code> ; aucune nouvelle permission.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Zéro flux externe &amp; zéro écriture disque</h3>
+            <p>Tout calcul reste dans la RAM éphémère de DevTools.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Protection complète anti-Prototype Pollution</h3>
+            <p><code>safeGetByPath()</code> rejette <code>__proto__</code>, <code>constructor</code> et <code>prototype</code>, utilise <code>hasOwnProperty</code>, profondeur ≤ <code>6</code> et ES <code>Map</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Plafonds FIFO stricts &amp; zéro minuteur par requête</h3>
+            <p>Borné à <code>500</code> requêtes en attente et <code>2000</code> paires par connexion, garde <code>512 Ko</code> et évaluation paresseuse des timeouts.</p>
           </div>
         </div>
       </div>
@@ -189,14 +274,36 @@
     <div class="container footer-inner">
       <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
       <div class="footer-links">
-        <a href="/" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
-        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
       </div>
     </div>
   </footer>
 
-  <script src="/lang-toggle.js"></script>
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Request ↔ Response Korrelation & RTT — WebSocket Værktøj",
+            "description": "Kobler automatisk udgående forespørgsler med indgående svar via id, requestId, correlationId eller Socket.IO acks, viser RTT i ms og markerer timeouts."
+      },
+      "en": {
+            "title": "Request ↔ Response Correlation & RTT — WebSocket Værktøj",
+            "description": "Automatically pairs outbound requests with inbound responses by id, requestId, correlationId, or Socket.IO acks, showing live RTT (ms) and timeouts."
+      },
+      "de": {
+            "title": "Request ↔ Response Korrelation & RTT — WebSocket Værktøj",
+            "description": "Verknüpft ausgehende Anfragen automatisch mit eingehenden Antworten über id, requestId, correlationId oder Socket.IO-Acks und zeigt RTT (ms) sowie Timeouts."
+      },
+      "fr": {
+            "title": "Corrélation Requête ↔ Réponse & RTT — WebSocket Værktøj",
+            "description": "Associe automatiquement requêtes sortantes et réponses entrantes via id, requestId, correlationId ou acks Socket.IO avec latence RTT (ms) et timeouts."
+      }
+},
+    });
+  </script>
 </body>
 </html>

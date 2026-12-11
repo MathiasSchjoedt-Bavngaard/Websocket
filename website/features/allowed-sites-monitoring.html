@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tilladte Sider &amp; Fail-Closed Overvågning — WebSocket Værktøj</title>
+  <meta name="description" content="Slået FRA som standard på alle websider. Injicerer udelukkende WebSocket-proxyen på domæner og porte, du selv tilføjer i popup-listen." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernefunktion #4 · Fail-Closed · Eksplicit Allowlist</span>
+        </div>
+        <h1>Tilladte Sider & Fail-Closed Overvågning</h1>
+        <p class="sec-hero-sub">Fuld overvågning fra <code>document_start</code> (inkl. iframes) — men <strong>kun</strong> når du aktivt har slået udvidelsen TIL og tilføjet sidens domæne til <strong>Tilladte sider</strong>.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>1-klik allowlist & wildcards</h3>
+            <p>Tilføj den aktive fane med ét klik i popup'en eller indtast specifikke værter (<code>localhost:3000</code>, <code>api.eksempel.dk</code>, <code>*.dev.intern</code>).</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Circuit breaker & øjeblikkelig RAM-sletning</h3>
+            <p>Indbygget circuit breaker stopper overvågning ved >800 msg/s for at beskytte browseren, og lukkede faner slettes øjeblikkeligt fra RAM via <code>chrome.tabs.onRemoved</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Bred manifest-tilladelse (<code>http://*/*</code>, <code>https://*/*</code>):</strong> Udvidelsen beder om bred adgang for at kunne fejlfinde vilkårlige udviklingsdomæner, hvilket ville være en risiko hvis den var aktiv overalt som standard.</li>
+          <li><strong>Klartekst-data i baggrunds-RAM:</strong> Opsnappede beskeder i service workeren kunne ellers blive liggende i RAM efter lukning af følsomme faner.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Arkitekturen er designet specifikt til høj-sikkerhedsmiljøer og bevist i <code>test/allowedSites.test.js</code> og <code>test/securityHardening.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. FRA som standard + tom allowlist</h3>
+            <p>Ny installation sætter <code>websocket-proxy-enabled: false</code> og <code>websocket-allowed-sites: []</code>. Intet injiceres på nogen side før du selv vælger det.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Streng værts- &amp; portmatching</h3>
+            <p><code>allowedSites.js</code> skelner præcist mellem <code>localhost:3000</code> og andre porte og afviser falske præfiks-matches som <code>evil-api.eksempel.dk</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Øjeblikkelig sletning ved fanelukning &amp; 10.000-loft</h3>
+            <p><code>chrome.tabs.onRemoved</code> rydder fanens trafik straks ved lukning, ringbufferen har loft på <code>10.000</code> hændelser, og det tidligere 15s keep-alive ping er fjernet.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Privat <code>MessageChannel</code> &amp; fane-isolation</h3>
+            <p>WebSocket-payloads sendes aldrig over <code>window.postMessage(..., "*")</code>, og <code>background.js</code> isolerer al trafik pr. <code>tabId</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Core Feature #4 · Fail-Closed · Explicit Allowlist</span>
+        </div>
+        <h1>Allowed Sites & Fail-Closed Monitoring</h1>
+        <p class="sec-hero-sub">Captures WebSockets from <code>document_start</code> (including iframes) — but <strong>only</strong> when explicitly toggled ON and the page host matches your <strong>Allowed Sites</strong> list.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>1-Click Allowlist & Wildcards</h3>
+            <p>Allow or remove the current tab in one click from the popup, or add exact hosts/ports/wildcards (<code>localhost:3000</code>, <code>api.example.com</code>, <code>*.dev.internal</code>).</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Circuit Breaker & Immediate RAM Purge</h3>
+            <p>Built-in circuit breaker pauses capture above 800 msg/s to protect page responsiveness, and closing any tab immediately wipes its events from RAM via <code>chrome.tabs.onRemoved</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Broad Host Permissions (<code>http://*/*</code>, <code>https://*/*</code>):</strong> Declared so developers can debug any custom host, which would be risky if capture ran unconditionally everywhere.</li>
+          <li><strong>Plaintext RAM Retention:</strong> Background service worker memory could otherwise retain captured frames after closing sensitive tabs.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Built for zero-leak operation and verified in <code>test/allowedSites.test.js</code> and <code>test/securityHardening.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. OFF by Default + Empty Allowlist</h3>
+            <p>Fresh installs set <code>websocket-proxy-enabled: false</code> and <code>websocket-allowed-sites: []</code>. Nothing is injected anywhere until you opt in.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Exact Host, Port &amp; Subdomain Matching</h3>
+            <p><code>allowedSites.js</code> enforces exact port matches (<code>localhost:3000</code>) and rejects prefix spoofing like <code>evil-example.com</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Immediate Purge on Tab Close &amp; 10,000-Event Cap</h3>
+            <p><code>chrome.tabs.onRemoved</code> immediately purges closed tabs from RAM, storage caps at <code>10,000</code> events, and the idle 15s keep-alive has been removed.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Private <code>MessageChannel</code> &amp; Tab Isolation</h3>
+            <p>Payloads never touch <code>window.postMessage(..., "*")</code>, and <code>background.js</code> scopes every event strictly by <code>tabId</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernfunktion #4 · Fail-Closed · Explizite Allowlist</span>
+        </div>
+        <h1>Erlaubte Seiten & Fail-Closed-Überwachung</h1>
+        <p class="sec-hero-sub">Erfasst WebSockets ab <code>document_start</code> (inkl. Iframes) — jedoch <strong>nur</strong>, wenn die Erweiterung aktiv eingeschaltet ist und der Host in <strong>Erlaubte Seiten</strong> steht.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>1-Klick-Allowlist & Wildcards</h3>
+            <p>Erlauben oder entfernen Sie den aktuellen Tab mit einem Klick im Popup oder fügen Sie Muster wie <code>localhost:3000</code> oder <code>*.dev.intern</code> hinzu.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Circuit Breaker & sofortige RAM-Löschung</h3>
+            <p>Der integrierte Circuit Breaker stoppt bei >800 Msg/s, und <code>chrome.tabs.onRemoved</code> löscht geschlossene Tabs sofort aus dem Arbeitsspeicher.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Breite Host-Berechtigungen (<code>http://*/*</code>, <code>https://*/*</code>):</strong> Ermöglicht Debugging beliebiger Entwicklungs-Hosts, wäre aber riskant bei dauerhafter Aktivierung.</li>
+          <li><strong>Klartext im Service-Worker-RAM:</strong> Ohne Bereinigung könnten erfasste Frames nach dem Schließen sensibler Tabs im RAM verbleiben.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Für höchste Sicherheitsanforderungen gehärtet und in <code>test/allowedSites.test.js</code> sowie <code>test/securityHardening.test.js</code> verifiziert:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Standardmäßig AUS + leere Allowlist</h3>
+            <p>Bei Neuinstallation sind <code>websocket-proxy-enabled: false</code> und <code>websocket-allowed-sites: []</code> gesetzt. Auf fremden Seiten wird nichts injiziert.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Exakte Host-, Port- &amp; Subdomain-Prüfung</h3>
+            <p><code>allowedSites.js</code> trennt Ports präzise und weist Präfix-Täuschungen wie <code>evil-example.com</code> ab.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Sofortige Löschung bei Tab-Schließung &amp; 10.000-Limit</h3>
+            <p><code>chrome.tabs.onRemoved</code> leert den Tab-Speicher sofort, der Puffer ist auf <code>10.000</code> Events begrenzt und der Leerlauf-Keep-Alive wurde entfernt.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Privater <code>MessageChannel</code> &amp; Tab-Isolation</h3>
+            <p>Keine Payloads über <code>window.postMessage(..., "*")</code>; strikte <code>tabId</code>-Isolation im Hintergrund.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction cœur #4 · Fail-Closed · Liste blanche explicite</span>
+        </div>
+        <h1>Sites Autorisés & Surveillance Fail-Closed</h1>
+        <p class="sec-hero-sub">Capture les WebSockets dès <code>document_start</code> (iframes incluses) — mais <strong>uniquement</strong> lorsque l'extension est activée et que l'hôte figure dans vos <strong>Sites autorisés</strong>.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Liste blanche en 1 clic & jokers</h3>
+            <p>Autorisez ou retirez l'onglet actif en un clic depuis la popup, ou ajoutez des hôtes précis (<code>localhost:3000</code>, <code>*.dev.interne</code>).</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Disjoncteur & purge RAM immédiate</h3>
+            <p>Un disjoncteur coupe la capture au-delà de 800 msg/s et <code>chrome.tabs.onRemoved</code> efface immédiatement les données des onglets fermés.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Permissions d'hôtes larges (<code>http://*/*</code>, <code>https://*/*</code>) :</strong> Nécessaires pour déboguer n'importe quel domaine de dev, risquées si actives par défaut.</li>
+          <li><strong>Rétention en RAM en clair :</strong> Sans purge, le trafic d'onglets fermés pourrait subsister dans le Service Worker.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Conçu pour les environnements sensibles et prouvé dans <code>test/allowedSites.test.js</code> et <code>test/securityHardening.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. DÉSACTIVÉ par défaut + liste vide</h3>
+            <p>Une nouvelle installation démarre avec <code>websocket-proxy-enabled: false</code> et <code>websocket-allowed-sites: []</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Correspondance stricte hôte/port/sous-domaine</h3>
+            <p><code>allowedSites.js</code> distingue les ports et bloque les faux préfixes comme <code>evil-example.com</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Purge à la fermeture d'onglet &amp; plafond à 10 000</h3>
+            <p><code>chrome.tabs.onRemoved</code> vide instantanément la RAM, le tampon est plafonné à <code>10 000</code> événements et le ping 15s inutile a été retiré.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. <code>MessageChannel</code> privé &amp; isolation par <code>tabId</code></h3>
+            <p>Zéro diffusion via <code>window.postMessage(..., "*")</code> et filtrage strict côté service worker.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Tilladte Sider & Fail-Closed Overvågning — WebSocket Værktøj",
+            "description": "Slået FRA som standard på alle websider. Injicerer udelukkende WebSocket-proxyen på domæner og porte, du selv tilføjer i popup-listen."
+      },
+      "en": {
+            "title": "Allowed Sites & Fail-Closed Monitoring — WebSocket Værktøj",
+            "description": "OFF by default on every website. Injects the WebSocket proxy exclusively on hosts, ports, or wildcards you explicitly add to Allowed Sites."
+      },
+      "de": {
+            "title": "Erlaubte Seiten & Fail-Closed-Überwachung — WebSocket Værktøj",
+            "description": "Standardmäßig auf allen Websites AUS. Injiziert den WebSocket-Proxy ausschließlich auf explizit freigegebenen Hosts, Ports oder Wildcards."
+      },
+      "fr": {
+            "title": "Sites Autorisés & Surveillance Fail-Closed — WebSocket Værktøj",
+            "description": "DÉSACTIVÉ par défaut sur tous les sites. N'injecte le proxy WebSocket que sur les hôtes, ports ou sous-domaines explicitement autorisés."
+      }
+},
+    });
+  </script>
+</body>
+</html>

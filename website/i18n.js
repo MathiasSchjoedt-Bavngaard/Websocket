@@ -118,6 +118,8 @@
     const internalPaths = new Set([
       "/",
       "/index.html",
+      "/features",
+      "/features.html",
       "/privacy",
       "/privacy.html",
       "/security",
@@ -133,7 +135,8 @@
       try {
         const parsed = new URL(rawHref, window.location.origin);
         if (parsed.origin !== window.location.origin) return;
-        if (!internalPaths.has(parsed.pathname)) return;
+        const isFeatureSubpage = parsed.pathname.startsWith("/features/");
+        if (!internalPaths.has(parsed.pathname) && !isFeatureSubpage) return;
         parsed.searchParams.set("lang", lang);
         anchor.setAttribute("href", parsed.pathname + parsed.search + parsed.hash);
       } catch (_) {

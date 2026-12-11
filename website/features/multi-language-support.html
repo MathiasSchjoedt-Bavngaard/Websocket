@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="da" data-active-lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dansk, Engelsk, Tysk &amp; Fransk (Lokal i18n) — WebSocket Værktøj</title>
+  <meta name="description" content="Fuld understøttelse af dansk, engelsk, tysk og fransk i både udvidelsen og hjemmesiden — 100% lokalt bundlet uden eksterne oversættelses-API'er." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernefunktion #6 · DA / EN / DE / FR · Nul eksterne API-kald</span>
+        </div>
+        <h1>Dansk, Engelsk, Tysk & Fransk (Lokal i18n)</h1>
+        <p class="sec-hero-sub">Automatisk genkendelse af browsersprog med 1-klik sprogskift mellem dansk, engelsk, tysk og fransk — leveret udelukkende fra lokale JSON-filer i udvidelsespakken.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>4 komplette sprogpakker</h3>
+            <p>Alle knapper, fejlmeddelelser, statusbjælker og dokumentationssider er oversat til <strong>DA</strong>, <strong>EN</strong>, <strong>DE</strong> og <strong>FR</strong>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Offline sproggenkendelse</h3>
+            <p>Genkender automatisk brugerens browsersprog og gemmer kun en 2-bogstavs sprogkode (f.eks. <code>"da"</code>) lokalt i browseren.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Eksterne sprog-CDN'er eller sporing:</strong> Nogle udvidelser henter oversættelser fra eksterne servere, hvilket kan lække IP-adresser eller muliggøre supply-chain-angreb.</li>
+          <li><strong>XSS via oversættelsesstrenge:</strong> Indsættelse af oversættelser via <code>innerHTML</code> kunne skabe DOM-XSS.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>Vores i18n-system i <code>src/utils/i18n.js</code> og <code>website/i18n.js</code> er helt offline og verificeret af <code>test/websiteI18n.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% bundlet lokalt</h3>
+            <p>Det eneste <code>fetch()</code>-kald i hele udvidelsen indlæser den lokale pakke-fil via <code>chrome.runtime.getURL('utils/i18n-key-mapping.json')</code> — nul internetadgang.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Kun <code>textContent</code> / React-tekstnoder</h3>
+            <p>Både udvidelsen og hjemmesidens <code>i18n.js</code> indsætter oversættelser udelukkende med <code>el.textContent</code> (nul <code>innerHTML</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Streng allowlist af sprogkoder</h3>
+            <p><code>normalizeLang()</code> accepterer udelukkende <code>['da', 'en', 'de', 'fr']</code> og afviser alle ukendte værdier.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Automatisk testet i CI</h3>
+            <p><code>test/websiteI18n.test.js</code> verificerer automatisk, at alle sider indeholder samtlige 4 sprog og gyldige nøgler.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Core Feature #6 · DA / EN / DE / FR · Zero External APIs</span>
+        </div>
+        <h1>Danish, English, German & French (Local i18n)</h1>
+        <p class="sec-hero-sub">Automatic browser language detection and instant switching between Danish, English, German, and French — served exclusively from local bundled JSON files.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>4 Complete Language Packs</h3>
+            <p>Every control, diagnostic message, and website documentation page is available in <strong>DA</strong>, <strong>EN</strong>, <strong>DE</strong>, and <strong>FR</strong>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Offline Detection & Preference</h3>
+            <p>Detects browser locale locally and persists only a 2-letter language code (e.g. <code>"en"</code>) in local browser storage.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>External CDN / Translation API Leaks:</strong> Fetching language packs from remote CDNs could leak user metadata or introduce supply-chain risks.</li>
+          <li><strong>DOM-XSS via Localized Strings:</strong> Writing translations with <code>innerHTML</code> could introduce injection bugs.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>Our i18n layer in <code>src/utils/i18n.js</code> and <code>website/i18n.js</code> is completely offline and verified by <code>test/websiteI18n.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% Locally Bundled Assets</h3>
+            <p>The single <code>fetch()</code> in the extension loads a local packaged file via <code>chrome.runtime.getURL('utils/i18n-key-mapping.json')</code> — zero remote requests.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Strict <code>textContent</code> / React Text Rendering</h3>
+            <p>Translations are applied exclusively via <code>el.textContent</code> and React text nodes (zero <code>innerHTML</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strict Language Allowlist</h3>
+            <p><code>normalizeLang()</code> only accepts <code>['da', 'en', 'de', 'fr']</code> and safely rejects arbitrary query inputs.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Automated 4-Language Test Coverage</h3>
+            <p><code>test/websiteI18n.test.js</code> verifies every page includes all 4 language toggles and content blocks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kernfunktion #6 · DA / EN / DE / FR · Keine externen APIs</span>
+        </div>
+        <h1>Dänisch, Englisch, Deutsch & Französisch (Lokale i18n)</h1>
+        <p class="sec-hero-sub">Automatische Erkennung der Browsersprache und sofortiger Wechsel zwischen Dänisch, Englisch, Deutsch und Französisch — rein aus lokal gebündelten JSON-Dateien.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>4 vollständige Sprachpakete</h3>
+            <p>Alle Bedienelemente, Diagnosen und Dokumentationsseiten stehen auf <strong>DA</strong>, <strong>EN</strong>, <strong>DE</strong> und <strong>FR</strong> bereit.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Offline-Spracherkennung</h3>
+            <p>Erkennt die Browsersprache lokal und speichert lediglich einen 2-Buchstaben-Code (z. B. <code>"de"</code>) lokal im Browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Externe Sprach-CDNs / Tracking:</strong> Das Nachladen von Übersetzungen von Remote-Servern könnte Metadaten preisgeben oder Supply-Chain-Risiken schaffen.</li>
+          <li><strong>DOM-XSS über Übersetzungen:</strong> Einsetzen über <code>innerHTML</code> könnte XSS ermöglichen.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Unsere i18n-Schicht in <code>src/utils/i18n.js</code> und <code>website/i18n.js</code> läuft vollständig offline und wird durch <code>test/websiteI18n.test.js</code> geprüft:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% lokal im Paket enthalten</h3>
+            <p>Der einzige <code>fetch()</code>-Aufruf lädt die lokale Datei über <code>chrome.runtime.getURL('utils/i18n-key-mapping.json')</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Ausschließlich <code>textContent</code> &amp; React-Text</h3>
+            <p>Alle Übersetzungen werden sicher via <code>el.textContent</code> gerendert (kein <code>innerHTML</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strikte Sprach-Allowlist</h3>
+            <p><code>normalizeLang()</code> akzeptiert nur <code>['da', 'en', 'de', 'fr']</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Automatisierte 4-Sprachen-Tests</h3>
+            <p><code>test/websiteI18n.test.js</code> überprüft alle Seiten automatisch auf vollständige DA/EN/DE/FR-Abdeckung.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction cœur #6 · DA / EN / DE / FR · Zéro API externe</span>
+        </div>
+        <h1>Danois, Anglais, Allemand & Français (i18n locale)</h1>
+        <p class="sec-hero-sub">Détection automatique de la langue du navigateur et bascule instantanée entre danois, anglais, allemand et français — uniquement depuis des fichiers JSON locaux.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>4 packs de langues complets</h3>
+            <p>Chaque interface, diagnostic et page de documentation est traduit en <strong>DA</strong>, <strong>EN</strong>, <strong>DE</strong> et <strong>FR</strong>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Détection hors ligne</h3>
+            <p>Détecte la langue du navigateur localement et n'enregistre qu'un code de 2 lettres (ex. <code>"fr"</code>) dans le stockage local.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Fuites via CDN de traduction :</strong> Charger des fichiers de langue distants pourrait divulguer des métadonnées réseau.</li>
+          <li><strong>DOM-XSS via chaînes traduites :</strong> Injecter des traductions avec <code>innerHTML</code> créerait une surface XSS.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Notre couche i18n dans <code>src/utils/i18n.js</code> et <code>website/i18n.js</code> est 100% hors ligne et validée par <code>test/websiteI18n.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% embarqué localement</h3>
+            <p>Le seul <code>fetch()</code> charge le fichier local via <code>chrome.runtime.getURL('utils/i18n-key-mapping.json')</code> — zéro trafic externe.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Rendu strict via <code>textContent</code></h3>
+            <p>Toutes les chaînes sont appliquées par <code>el.textContent</code> et nœuds texte React (zéro <code>innerHTML</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Liste blanche stricte des codes langue</h3>
+            <p><code>normalizeLang()</code> n'accepte que <code>['da', 'en', 'de', 'fr']</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Tests automatisés sur les 4 langues</h3>
+            <p><code>test/websiteI18n.test.js</code> vérifie la présence des 4 langues sur chaque page du site.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "Dansk, Engelsk, Tysk & Fransk (Lokal i18n) — WebSocket Værktøj",
+            "description": "Fuld understøttelse af dansk, engelsk, tysk og fransk i både udvidelsen og hjemmesiden — 100% lokalt bundlet uden eksterne oversættelses-API'er."
+      },
+      "en": {
+            "title": "Danish, English, German & French (Local i18n) — WebSocket Værktøj",
+            "description": "Full support for Danish, English, German, and French across both the extension and website — 100% locally bundled with zero external translation APIs."
+      },
+      "de": {
+            "title": "Dänisch, Englisch, Deutsch & Französisch (Lokale i18n) — WebSocket Værktøj",
+            "description": "Volle Unterstützung für Dänisch, Englisch, Deutsch und Französisch in Erweiterung und Website — 100% lokal gebündelt ohne externe Übersetzungs-APIs."
+      },
+      "fr": {
+            "title": "Danois, Anglais, Allemand & Français (i18n locale) — WebSocket Værktøj",
+            "description": "Prise en charge complète du danois, de l'anglais, de l'allemand et du français dans l'extension et le site — 100% embarquée sans API externe."
+      }
+},
+    });
+  </script>
+</body>
+</html>

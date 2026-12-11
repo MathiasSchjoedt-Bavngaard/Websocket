@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" data-active-lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JSON State Diffing — WebSocket Værktøj</title>
-  <meta name="description" content="Sammenlign to WebSocket JSON-beskeder eller auto-diff mod forrige besked med RFC 6902 patch-eksport og fuld sikkerhedsdokumentation." />
+  <title>JSON State Diffing (Sammenlign beskeder) — WebSocket Værktøj</title>
+  <meta name="description" content="Sammenligner to vilkårlige JSON-beskeder — eller auto-differ mod forrige besked af samme type — og fremhæver kun tilføjede, ændrede og fjernede felter med RFC 6902 patch-kopi." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -16,14 +16,17 @@
         <span>WebSocket Værktøj</span>
         <span class="brand-badge">DK · EU</span>
       </a>
+
       <nav class="nav-links">
-        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
-        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
-        <div class="lang-toggle" role="group" aria-label="Sprog">
-          <button type="button" class="lang-btn active" data-lang="da">DA</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <a href="/" class="hide-mobile" data-i18n="nav.home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.security">Sikkerhed</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Vælg sprog">
+          <button type="button" class="lang-btn active" data-lang="da" aria-pressed="true" title="Dansk">DA</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
         </div>
       </nav>
     </div>
@@ -38,24 +41,19 @@
           <span>Funktion #02 · Introduceret i v2.2.0 · 100% DevTools-lokal</span>
         </div>
         <h1>JSON State Diffing (Sammenlign beskeder)</h1>
-        <p class="sec-hero-sub">
-          Sammenlign enhver JSON-besked automatisk med den forrige besked af samme hændelsestype — eller fastgør en vilkårlig Base (A) for at se præcis hvilke felter der er tilføjet (<code>+</code>), ændret (<code>~</code>) eller fjernet (<code>-</code>).
-        </p>
+        <p class="sec-hero-sub">Sammenlign enhver JSON-besked automatisk med den forrige besked af samme hændelsestype — eller fastgør en Base (A) for at se præcis hvilke felter der er tilføjet (+), ændret (~) eller fjernet (-).</p>
       </section>
 
       <section class="sec-section">
         <h2>Hvad funktionen gør</h2>
-        <p>
-          I realtids-dashboards, spil og samarbejdsapps sender servere ofte store 100–500 linjers JSON-snapshots hvert sekund, hvor kun 1–2 felter har ændret sig. JSON State Diffing fjerner alt støj og viser kun selve ændringerne.
-        </p>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
-            <h3>1-klik Auto-Diff &amp; Manuel Base (A → B)</h3>
-            <p>Vælg fanen <strong>Diff vs Previous</strong> for automatisk at sammenligne med den seneste besked med samme <code>type</code>/<code>event</code>/<code>action</code> — eller klik <strong>Pin as Base (A)</strong> for at sammenligne to vilkårlige frames.</p>
+            <h3>1-klik Auto-Diff & Manuel Base (A → B)</h3>
+            <p>Vælg <strong>Diff vs Previous</strong> for automatisk sammenligning med forrige ramme af samme <code>type</code>/<code>event</code> — eller klik <strong>Pin as Base (A)</strong> for vilkårlig A/B-sammenligning.</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Nøglebaseret array-diff &amp; RFC 6902 Patch</h3>
-            <p>Arrays af objekter med <code>id</code>/<code>key</code>/<code>uuid</code> matches på nøgle i stedet for indeks. Med ét klik kan du kopiere hele diffen som en standard <strong>RFC 6902 JSON Patch</strong>.</p>
+            <h3>Nøglebaseret array-diff & RFC 6902 Patch</h3>
+            <p>Objekt-arrays med <code>id</code>/<code>key</code>/<code>uuid</code> matches på nøgle i stedet for indeks, og hele diffen kan kopieres som standard <strong>RFC 6902 JSON Patch</strong>.</p>
           </div>
         </div>
       </section>
@@ -63,42 +61,32 @@
       <section class="sec-section">
         <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
         <ul class="sec-checklist">
-          <li><strong>CPU- og stack-overflow DoS:</strong> En rekursiv diff-motor uden loft på dybde, noder eller array-størrelse kan låse browseren eller sprænge call-stacken på dybt indlejrede eller massive payloads.</li>
-          <li><strong>Prototype Pollution:</strong> Opslagstabeller bygget med almindelige JS-objekter (<code>{}</code>) indekseret efter ukendte JSON-nøgler som <code>__proto__</code> eller <code>constructor</code> kan forurene objekters prototype.</li>
-          <li><strong>XSS i diff-visningen:</strong> Hvis tilføjede/ændrede JSON-værdier med HTML/script-tags blev indsat med <code>innerHTML</code>, ville en ondsindet WebSocket-server kunne afvikle kode i DevTools.</li>
-          <li><strong>Hukommelseslækage fra fastgjorte beskeder:</strong> Hvis en hel besked blev klonet ind i React-state som Base (A), ville data blive hængende i RAM efter brugeren ryddede loggen.</li>
+          <li><strong>CPU- og stack-overflow DoS:</strong> Rekursiv diff uden loft kan låse DevTools på dybt indlejrede eller massive payloads.</li>
+          <li><strong>Prototype Pollution:</strong> Opslagstabeller med almindelige objekter indekseret på <code>__proto__</code> eller <code>constructor</code>.</li>
+          <li><strong>XSS i diff-visningen:</strong> Usikker HTML-rendering af JSON-strenge kunne tillade script-afvikling.</li>
+          <li><strong>Hukommelseslækage fra fastgjorte kloner:</strong> Kloning af hele Base-beskeden i state kunne holde data i RAM efter rydning.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
-        <p>
-          Implementeringen i <code>src/utils/jsonDiff.js</code> og <code>src/components/JsonDiffViewer.jsx</code> fjerner hver eneste risiko ved design — verificeret i <code>test/jsonDiff.test.js</code>:
-        </p>
+        <p>Implementeringen i <code>src/utils/jsonDiff.js</code> og <code>JsonDiffViewer.jsx</code> fjerner hver eneste risiko — bevist i <code>test/jsonDiff.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
             <h3>1. 100% isoleret i DevTools-panelet</h3>
-            <p>Nul ændringer i <code>injected.js</code>, <code>content.js</code> eller <code>background.js</code>. Ingen nye tilladelser og ingen kode i den inspicerede webside.</p>
+            <p>Nul ændringer i <code>injected.js</code>, <code>content.js</code> eller <code>background.js</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Strenge budgetter for dybde, noder og størrelse</h3>
-            <p>Hårde grænser: <code>MAX_DIFF_DEPTH = 20</code>, <code>MAX_DIFF_NODES = 10.000</code>, <code>MAX_ARRAY_ITEMS = 500</code> og <code>MAX_PAYLOAD_BYTES = 1 MB</code>. Overskrides en grænse, afbrydes gennemløbet sikkert med en tydelig advarsel.</p>
+            <h3>2. Hårde budgetter for dybde, noder &amp; størrelse</h3>
+            <p><code>MAX_DIFF_DEPTH = 20</code>, <code>10.000</code> noder, <code>500</code> array-elementer og <code>1 MB</code> loft med sikker afbrydelse.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>3. Prototype-Pollution-sikker via <code>Map</code> &amp; <code>Object.keys()</code></h3>
-            <p>Alle nøgler gennemløbes udelukkende via <code>Object.keys()</code> og <code>Object.prototype.hasOwnProperty.call</code>, og array-opslag bruger ES <code>Map</code>. Nøgler som <code>__proto__</code> kan aldrig forurene <code>Object.prototype</code>.</p>
+            <h3>3. Prototype-Pollution-sikker &amp; XSS-fri</h3>
+            <p>Bruger <code>Object.keys()</code> og ES <code>Map</code> samt rene React-tekstnoder (nul <code>dangerouslySetInnerHTML</code>).</p>
           </div>
           <div class="feat-reason-card">
-            <h3>4. 100% XSS-sikker React-rendering</h3>
-            <p>Alle nøgler og værdier renderes udelukkende som sikre React-tekstnoder (nul <code>dangerouslySetInnerHTML</code>) med automatisk afkortning af ekstremt lange strenge.</p>
-          </div>
-          <div class="feat-reason-card">
-            <h3>5. Kun streng-ID i state (nul lækkede kloner)</h3>
-            <p>Fastgørelse af Base (A) gemmer kun beskedens <code>messageId</code>-streng. Så snart beskeder ryddes eller skifter forbindelse, nulstilles referencen automatisk til <code>null</code>.</p>
-          </div>
-          <div class="feat-reason-card">
-            <h3>6. Nul disklagring &amp; nul netværkstrafik</h3>
-            <p>Ingen diff-snapshots skrives til <code>localStorage</code> eller <code>chrome.storage.local</code>, og intet sendes over netværket.</p>
+            <h3>4. Kun streng-ID i state &amp; nul disklagring</h3>
+            <p>Gemmer kun <code>baseMessageId</code> (nulstilles automatisk ved rydning). Nul data skrives til disk eller sendes eksternt.</p>
           </div>
         </div>
       </div>
@@ -112,24 +100,19 @@
           <span>Feature #02 · Introduced in v2.2.0 · 100% DevTools-Only</span>
         </div>
         <h1>JSON State Diffing (Compare Frames)</h1>
-        <p class="sec-hero-sub">
-          Automatically compare any JSON frame against the previous frame of the same event type — or pin any message as Base (A) to highlight only added (<code>+</code>), changed (<code>~</code>), and removed (<code>-</code>) fields.
-        </p>
+        <p class="sec-hero-sub">Automatically compare any JSON frame against the previous frame of the same event type — or pin any message as Base (A) to highlight only added (+), changed (~), and removed (-) fields.</p>
       </section>
 
       <section class="sec-section">
         <h2>What This Feature Does</h2>
-        <p>
-          Real-time dashboards, games, and collaborative apps routinely push 100–500 line JSON state snapshots every second where only one or two fields changed. JSON State Diffing strips away unchanged noise so you immediately see what mutated.
-        </p>
         <div class="sec-arch-grid">
           <div class="sec-arch-card">
-            <h3>1-Click Auto-Diff &amp; Manual Base (A → B)</h3>
-            <p>Switch to the <strong>Diff vs Previous</strong> tab to auto-compare against the last frame sharing the same <code>type</code>/<code>event</code>/<code>action</code> — or click <strong>Pin as Base (A)</strong> to compare any two frames.</p>
+            <h3>1-Click Auto-Diff & Manual Base (A → B)</h3>
+            <p>Open <strong>Diff vs Previous</strong> to auto-compare against the last frame sharing the same <code>type</code>/<code>event</code> — or click <strong>Pin as Base (A)</strong> for arbitrary A/B comparison.</p>
           </div>
           <div class="sec-arch-card">
-            <h3>Keyed Array Matching &amp; RFC 6902 Patch</h3>
-            <p>Object arrays sharing <code>id</code>/<code>key</code>/<code>uuid</code> are matched by identity instead of raw index. Copy any diff as a standard <strong>RFC 6902 JSON Patch</strong> in one click.</p>
+            <h3>Keyed Array Matching & RFC 6902 Patch</h3>
+            <p>Object arrays sharing <code>id</code>/<code>key</code>/<code>uuid</code> match by identity instead of index, with 1-click export as standard <strong>RFC 6902 JSON Patch</strong>.</p>
           </div>
         </div>
       </section>
@@ -137,42 +120,150 @@
       <section class="sec-section">
         <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
         <ul class="sec-checklist">
-          <li><strong>CPU / Stack Overflow DoS:</strong> Unbounded recursive diffing on deeply nested or huge JSON payloads could overflow the call stack or freeze DevTools.</li>
-          <li><strong>Prototype Pollution:</strong> Lookup maps built with plain JS objects keyed by untrusted JSON keys like <code>__proto__</code> or <code>constructor</code> could pollute prototypes.</li>
-          <li><strong>XSS via Diff Rendering:</strong> Injecting untrusted JSON strings into HTML diff markup via <code>innerHTML</code> could allow script execution inside DevTools.</li>
-          <li><strong>Pinned Memory Leaks:</strong> Cloning full message payloads into React state for Base (A) could retain sensitive data in RAM after clearing logs.</li>
+          <li><strong>CPU / Stack Overflow DoS:</strong> Unbounded recursive diffing on deeply nested or huge JSON payloads could freeze DevTools.</li>
+          <li><strong>Prototype Pollution:</strong> Plain-object lookup tables indexed by untrusted keys like <code>__proto__</code> or <code>constructor</code>.</li>
+          <li><strong>XSS via Diff Rendering:</strong> Injecting untrusted strings via <code>innerHTML</code> could execute scripts inside DevTools.</li>
+          <li><strong>Pinned Memory Leaks:</strong> Cloning entire base messages into React state could retain sensitive payloads after clearing logs.</li>
         </ul>
       </section>
 
       <div class="feat-safe-callout">
         <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
-        <p>
-          Our implementation in <code>src/utils/jsonDiff.js</code> and <code>src/components/JsonDiffViewer.jsx</code> neutralizes every risk by design — proven in <code>test/jsonDiff.test.js</code>:
-        </p>
+        <p>Built in <code>src/utils/jsonDiff.js</code> and <code>JsonDiffViewer.jsx</code> and verified in <code>test/jsonDiff.test.js</code>:</p>
         <div class="feat-reasons-grid">
           <div class="feat-reason-card">
             <h3>1. 100% Isolated Inside DevTools</h3>
-            <p>Zero changes to <code>injected.js</code>, <code>content.js</code>, or <code>background.js</code>. Zero new permissions and zero code added to the web page.</p>
+            <p>Zero changes to <code>injected.js</code>, <code>content.js</code>, or <code>background.js</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>2. Hard Depth, Node, Array &amp; Size Budgets</h3>
-            <p>Enforces <code>MAX_DIFF_DEPTH = 20</code>, <code>MAX_DIFF_NODES = 10,000</code>, <code>MAX_ARRAY_ITEMS = 500</code>, and <code>MAX_PAYLOAD_BYTES = 1 MB</code>. Exceeding any cap stops gracefully and displays a truncation notice.</p>
+            <h3>2. Strict Traversal Budgets</h3>
+            <p>Enforces <code>MAX_DIFF_DEPTH = 20</code>, <code>10,000</code> nodes, <code>500</code> array items, and <code>1 MB</code> payload limit with graceful truncation.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>3. Prototype-Pollution-Safe (<code>Map</code> + <code>Object.keys</code>)</h3>
-            <p>Traverses own enumerable properties only and uses ES <code>Map</code> for all keyed array matching — untrusted keys like <code>__proto__</code> can never pollute <code>Object.prototype</code>.</p>
+            <h3>3. Prototype-Pollution-Safe &amp; Zero XSS</h3>
+            <p>Uses <code>Object.keys()</code> + ES <code>Map</code> and renders strictly via React text nodes (zero <code>dangerouslySetInnerHTML</code>).</p>
           </div>
           <div class="feat-reason-card">
-            <h3>4. Strict React Text Rendering (Zero XSS)</h3>
-            <p>All diff keys and values render strictly through React text nodes (zero <code>dangerouslySetInnerHTML</code>) with safe inline truncation of huge values.</p>
+            <h3>4. ID-Only Pinning &amp; Zero Disk Storage</h3>
+            <p>Stores only <code>baseMessageId</code> (auto-cleared on log clear). Zero persistence and zero network egress.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="de">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Zurück zu allen Funktionen</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #02 · Eingeführt in v2.2.0 · 100% DevTools-lokal</span>
+        </div>
+        <h1>JSON State Diffing (Frames vergleichen)</h1>
+        <p class="sec-hero-sub">Vergleichen Sie jede JSON-Nachricht automatisch mit dem vorherigen Frame desselben Ereignistyps — oder pinnen Sie eine Basis (A), um nur hinzugefügte (+), geänderte (~) und entfernte (-) Felder zu sehen.</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Was diese Funktion leistet</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>1-Klick Auto-Diff & Manuelle Basis (A → B)</h3>
+            <p>Wechseln Sie zu <strong>Diff vs Previous</strong> für den automatischen Vergleich desselben <code>type</code>/<code>event</code> — oder pinnen Sie eine beliebige Nachricht als <strong>Base (A)</strong>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Schlüsselbasiertes Array-Diff & RFC 6902 Patch</h3>
+            <p>Objekt-Arrays mit <code>id</code>/<code>key</code>/<code>uuid</code> werden per Schlüssel statt Index verglichen; 1-Klick-Export als <strong>RFC 6902 JSON Patch</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potenzielle Sicherheitsrisiken (Warum eine Prüfung nötig ist)</h2>
+        <ul class="sec-checklist">
+          <li><strong>CPU-/Stack-Overflow-DoS:</strong> Unbegrenzte Rekursion auf riesigen JSON-Snapshots könnte DevTools blockieren.</li>
+          <li><strong>Prototype Pollution:</strong> Lookup-Objekte mit Schlüsseln wie <code>__proto__</code> oder <code>constructor</code>.</li>
+          <li><strong>XSS in der Diff-Ansicht:</strong> Unsichere HTML-Ausgabe nicht vertrauenswürdiger Strings.</li>
+          <li><strong>Speicherleck durch gepinnte Klone:</strong> Vollständige Kopien im React-State könnten nach dem Leeren im RAM bleiben.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Warum diese Funktion KEIN Sicherheitsrisiko ist (Alle Schutzmaßnahmen)</h2>
+        <p>Implementiert in <code>src/utils/jsonDiff.js</code> und <code>JsonDiffViewer.jsx</code> — geprüft in <code>test/jsonDiff.test.js</code>:</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% isoliert im DevTools-Panel</h3>
+            <p>Keine Änderungen an <code>injected.js</code>, <code>content.js</code> oder <code>background.js</code>.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>5. ID-Only Pinning (Zero Retained Clones)</h3>
-            <p>Pinning Base (A) stores only the string <code>messageId</code>. If logs are cleared or evicted, the reference automatically resets to <code>null</code>.</p>
+            <h3>2. Harte Tiefen-, Knoten- &amp; Größenlimits</h3>
+            <p><code>MAX_DIFF_DEPTH = 20</code>, <code>10.000</code> Knoten, <code>500</code> Array-Elemente und <code>1 MB</code> Limit mit sauberem Abbruch.</p>
           </div>
           <div class="feat-reason-card">
-            <h3>6. Zero Disk Storage &amp; Zero Egress</h3>
-            <p>No diff snapshots are ever written to disk or transmitted externally; computation runs 100% locally in ephemeral panel RAM.</p>
+            <h3>3. Prototype-Pollution-sicher &amp; XSS-frei</h3>
+            <p>Nutzt <code>Object.keys()</code> + ES <code>Map</code> und rendert ausschließlich React-Textknoten.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Nur String-ID gepinnt &amp; kein Disk-Speicher</h3>
+            <p>Speichert nur <code>baseMessageId</code> (wird beim Leeren automatisch zurückgesetzt). Kein Netzwerkverkehr.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="fr">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Retour à toutes les fonctionnalités</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Fonction #02 · Introduite en v2.2.0 · 100% local DevTools</span>
+        </div>
+        <h1>Diff d'état JSON (Comparer des trames)</h1>
+        <p class="sec-hero-sub">Comparez automatiquement tout message JSON avec le précédent du même type — ou épinglez une Base (A) pour n'afficher que les champs ajoutés (+), modifiés (~) et supprimés (-).</p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Ce que fait cette fonctionnalité</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Auto-Diff en 1 clic & Base manuelle (A → B)</h3>
+            <p>Ouvrez <strong>Diff vs Previous</strong> pour comparer au dernier message de même <code>type</code>/<code>event</code> — ou cliquez <strong>Pin as Base (A)</strong>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Diff de tableaux par clé & Patch RFC 6902</h3>
+            <p>Les tableaux d'objets partageant <code>id</code>/<code>key</code>/<code>uuid</code> sont appariés par clé, avec copie en <strong>RFC 6902 JSON Patch</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Risques de sécurité potentiels (Pourquoi l'analyser)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Déni de service CPU / Pile :</strong> Un diff récursif non borné sur un énorme JSON pourrait figer DevTools.</li>
+          <li><strong>Pollution de prototype :</strong> Des tables indexées par des clés non fiables comme <code>__proto__</code>.</li>
+          <li><strong>XSS dans le rendu diff :</strong> Injecter du HTML brut depuis les valeurs JSON.</li>
+          <li><strong>Fuites mémoire par clones épinglés :</strong> Conserver un clone complet en mémoire après effacement.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Pourquoi cette fonctionnalité N'EST PAS un risque (Toutes nos garanties)</h2>
+        <p>Implémenté dans <code>src/utils/jsonDiff.js</code> et <code>JsonDiffViewer.jsx</code> — testé dans <code>test/jsonDiff.test.js</code> :</p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. 100% isolé dans DevTools</h3>
+            <p>Aucune modification de <code>injected.js</code>, <code>content.js</code> ou <code>background.js</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Budgets stricts de profondeur et de nœuds</h3>
+            <p><code>MAX_DIFF_DEPTH = 20</code>, <code>10 000</code> nœuds, <code>500</code> éléments de tableau et plafond <code>1 Mo</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Anti-Prototype Pollution &amp; zéro XSS</h3>
+            <p>Utilise <code>Object.keys()</code> + ES <code>Map</code> et des nœuds texte React purs.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Épinglage par ID seul &amp; zéro écriture disque</h3>
+            <p>Ne stocke que la chaîne <code>baseMessageId</code> (réinitialisée à l'effacement). Zéro envoi réseau.</p>
           </div>
         </div>
       </div>
@@ -183,14 +274,36 @@
     <div class="container footer-inner">
       <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
       <div class="footer-links">
-        <a href="/" data-da="Forside" data-en="Home">Forside</a>
-        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
-        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
-        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+        <a href="/" data-i18n="nav.home">Forside</a>
+        <a href="/features" data-i18n="nav.features">Funktioner</a>
+        <a href="/security" data-i18n="nav.securityReport">Sikkerhedsrapport</a>
+        <a href="/privacy" data-i18n="nav.privacyPolicy">Privatlivspolitik</a>
       </div>
     </div>
   </footer>
 
-  <script src="/lang-toggle.js"></script>
+  <script src="/i18n.js"></script>
+  <script>
+    window.SiteI18n.init({
+      meta: {
+      "da": {
+            "title": "JSON State Diffing (Sammenlign beskeder) — WebSocket Værktøj",
+            "description": "Sammenligner to vilkårlige JSON-beskeder — eller auto-differ mod forrige besked af samme type — og fremhæver kun tilføjede, ændrede og fjernede felter med RFC 6902 patch-kopi."
+      },
+      "en": {
+            "title": "JSON State Diffing (Compare Frames) — WebSocket Værktøj",
+            "description": "Compares any two JSON messages — or auto-diffs against the previous frame of the same event type — highlighting only added, changed, and removed fields with RFC 6902 patch export."
+      },
+      "de": {
+            "title": "JSON State Diffing (Frames vergleichen) — WebSocket Værktøj",
+            "description": "Vergleicht beliebige zwei JSON-Nachrichten — oder auto-difft mit der vorherigen Nachricht desselben Typs — inkl. RFC-6902-JSON-Patch-Kopie."
+      },
+      "fr": {
+            "title": "Diff d'état JSON (Comparer des trames) — WebSocket Værktøj",
+            "description": "Compare deux messages JSON — ou diff automatique avec la trame précédente du même type — en mettant en évidence ajouts, modifications, suppressions et patch RFC 6902."
+      }
+},
+    });
+  </script>
 </body>
 </html>
