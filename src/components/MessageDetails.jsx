@@ -22,6 +22,8 @@ import {
   createMessageGroupingCache,
 } from "../utils/messageGrouping.js";
 import ProtobufIcon from "../Icons/Protobuf.jsx";
+import { buildCorrelationIndex } from "../utils/correlationEngine.js";
+import CorrelationBadge from "./CorrelationBadge.jsx";
 
 // SVG icon components
 const Icons = {
@@ -106,13 +108,56 @@ const MessageDetails = ({
   const [groupDisplayField, setGroupDisplayField] = useState("");
   const [groupSortMode, setGroupSortMode] = useState("firstOutgoing");
   const [collapsedGroups, setCollapsedGroups] = useState({});
+  const [correlationKeyPath, setCorrelationKeyPath] = useState("");
+  const [correlationFilter, setCorrelationFilter] = useState("all"); // 'all' | 'unanswered' | 'slow'
+  const [correlationTick, setCorrelationTick] = useState(() => Date.now());
   const groupingCacheRef = useRef(createMessageGroupingCache());
+
+  // Shared 1-second tick for lazy timeout evaluation (zero per-message timers)
+  useEffect(() => {
+    const id = setInterval(() => setCorrelationTick(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const correlationIndex = useMemo(
+    () =>
+      buildCorrelationIndex(connection?.messages || [], {
+        connectionId: selectedConnectionId || "default",
+        customPath: correlationKeyPath,
+        now: correlationTick,
+      }),
+    [connection?.messages, selectedConnectionId, correlationKeyPath, correlationTick]
+  );
+
+  const jumpToMessage = (targetMessageId) => {
+    if (!targetMessageId) return;
+    setSelectedMessageKey(targetMessageId);
+    setTimeout(() => {
+      const row = document.querySelector(`tr[data-message-id="${targetMessageId}"]`);
+      if (row) {
+        row.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+      }
+    }, 0);
+  };
+
   const sortedMessages = useMemo(() => {
-    const filteredMessages = filterMessages(connection?.messages || [], {
+    let filteredMessages = filterMessages(connection?.messages || [], {
       direction: filterDirection,
       text: filterText,
       invert: filterInvert,
     });
+
+    if (correlationFilter === "unanswered") {
+      filteredMessages = filteredMessages.filter((msg) => {
+        const info = correlationIndex.byMessageId.get(msg.messageId);
+        return info && (info.status === "pending" || info.status === "timeout");
+      });
+    } else if (correlationFilter === "slow") {
+      filteredMessages = filteredMessages.filter((msg) => {
+        const info = correlationIndex.byMessageId.get(msg.messageId);
+        return info && info.status === "matched" && info.rttMs > 500;
+      });
+    }
 
     return [...filteredMessages].sort((a, b) => {
       return sortOrder === "desc"
@@ -125,6 +170,8 @@ const MessageDetails = ({
     filterText,
     filterInvert,
     sortOrder,
+    correlationFilter,
+    correlationIndex,
   ]);
 
   const groupOtherTitle = t("messageDetails.grouping.other");
@@ -549,7 +596,13 @@ const MessageDetails = ({
           </div>
         </td>
         <td className="col-length">{getMessageLength(message)}</td>
-        <td className="col-time">{formatTimestamp(message.timestamp)}</td>
+        <td className="col-time">
+          <span>{formatTimestamp(message.timestamp)}</span>
+          <CorrelationBadge
+            info={correlationIndex.byMessageId.get(messageKey)}
+            onJumpToMessage={jumpToMessage}
+          />
+        </td>
       </tr>
     );
   };
@@ -600,6 +653,25 @@ const MessageDetails = ({
                         <option value="outgoing">{t("messageDetails.controls.send")}</option>
                         <option value="incoming">{t("messageDetails.controls.receive")}</option>
                       </select>
+                    </div>
+                    <div className="filter-controls direction-filter" title="Correlation & RTT filter">
+                      <select
+                        value={correlationFilter}
+                        onChange={(e) => setCorrelationFilter(e.target.value)}
+                      >
+                        <option value="all">RTT: All</option>
+                        <option value="unanswered">RTT: Unanswered ({correlationIndex.stats.pending + correlationIndex.stats.timedOut})</option>
+                        <option value="slow">RTT: Slow (&gt;500ms)</option>
+                      </select>
+                    </div>
+                    <div className="filter-controls group-field-filter" title="Custom correlation key dot-path (e.g. meta.requestId)">
+                      <input
+                        type="text"
+                        value={correlationKeyPath}
+                        onChange={(e) => setCorrelationKeyPath(e.target.value)}
+                        placeholder="RTT key (auto)"
+                        style={{ width: "105px" }}
+                      />
                     </div>
                     <div className="filter-controls search-filter">
                       <div className="filter-input-container">
@@ -770,17 +842,53 @@ const MessageDetails = ({
                     <div className="detail-content">
                       {(() => {
                         const messageKey = selectedMessageKey;
+                        const corrInfo = correlationIndex.byMessageId.get(messageKey);
                         return (
-                          // <div className="detail-body">
                           <>
-                            {/* <div className="detail-actions">
-                              <button
-                                className="close-btn"
-                                onClick={() => setSelectedMessageKey(null)}
+                            {corrInfo && (
+                              <div
+                                className="correlation-detail-bar"
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "space-between",
+                                  gap: "8px",
+                                  padding: "6px 12px",
+                                  marginBottom: "6px",
+                                  borderRadius: "8px",
+                                  background: "rgba(30, 41, 59, 0.7)",
+                                  border: "1px solid rgba(148, 163, 184, 0.2)",
+                                  fontSize: "12px",
+                                  color: "#e2e8f0",
+                                }}
                               >
-                                ✕
-                              </button>
-                            </div> */}
+                                <span>
+                                  <strong>{corrInfo.role === "request" ? "Request" : "Response"}</strong>
+                                  {" · key: "}
+                                  <code>{corrInfo.key}</code>
+                                  {corrInfo.status === "matched" && ` · RTT: ${Math.round(corrInfo.rttMs)}ms`}
+                                  {corrInfo.status === "pending" && " · Waiting for response…"}
+                                  {corrInfo.status === "timeout" && ` · Timed out (>${Math.floor((corrInfo.elapsedMs || 0) / 1000)}s)`}
+                                </span>
+                                {corrInfo.status === "matched" && corrInfo.pairedMessageId && (
+                                  <button
+                                    type="button"
+                                    onClick={() => jumpToMessage(corrInfo.pairedMessageId)}
+                                    style={{
+                                      padding: "3px 8px",
+                                      borderRadius: "6px",
+                                      border: "1px solid rgba(56, 189, 248, 0.45)",
+                                      background: "rgba(56, 189, 248, 0.16)",
+                                      color: "#7dd3fc",
+                                      fontSize: "11px",
+                                      cursor: "pointer",
+                                    }}
+                                  >
+                                    Jump to {corrInfo.role === "request" ? "Response" : "Request"} →
+                                  </button>
+                                )}
+                              </div>
+                            )}
                             <JsonViewer
                               data={selectedMessage.data}
                               message={selectedMessage}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — WebSocket Værktøj</title>
+  <meta name="description" content="Udforsk alle funktioner i WebSocket Værktøj med dybdegående sikkerhedsvurdering og dokumentation for hver eneste funktion." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
+        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Sprog">
+          <button type="button" class="lang-btn active" data-lang="da">DA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Sikkerhedsgodkendte udviklerfunktioner · 100% lokal</span>
+        </div>
+        <h1>Funktioner &amp; Sikkerhedsdokumentation</h1>
+        <p class="sec-hero-sub">
+          Hver enkelt funktion i <strong>WebSocket Værktøj</strong> har sin egen side med fuld teknisk forklaring, gennemsigtig risikovurdering og alle grundene til, at funktionen er helt sikker i både udviklings- og høj-sikkerhedsmiljøer.
+        </p>
+
+        <div class="feat-grid">
+          <!-- FEATURE_CARDS_DA_START -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.1.0 · #01</span>
+                <span class="feat-safe-pill">✓ 100% DevTools-lokal</span>
+              </div>
+              <h3 style="margin-top: 12px;">Request ↔ Response Korrelation &amp; RTT</h3>
+              <p style="margin-top: 8px;">Kobler automatisk udgående forespørgsler med indgående svar via <code>id</code>, <code>requestId</code>, <code>correlationId</code> eller Socket.IO acks, viser svartid i ms og markerer timeouts.</p>
+            </div>
+            <a class="feat-card-link" href="/features/request-response-correlation">Læs funktion &amp; sikkerhedsbevis →</a>
+          </article>
+          <!-- FEATURE_CARDS_DA_END -->
+        </div>
+      </section>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Security-Audited Developer Features · 100% Local</span>
+        </div>
+        <h1>Features &amp; Security Documentation</h1>
+        <p class="sec-hero-sub">
+          Every feature in <strong>WebSocket Værktøj</strong> has its own dedicated page with a technical walkthrough, honest risk analysis, and every reason why the implementation is safe for both everyday development and high-security environments.
+        </p>
+
+        <div class="feat-grid">
+          <!-- FEATURE_CARDS_EN_START -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-card-top">
+                <span class="feat-version-pill">v2.1.0 · #01</span>
+                <span class="feat-safe-pill">✓ 100% DevTools-Only</span>
+              </div>
+              <h3 style="margin-top: 12px;">Request ↔ Response Correlation &amp; RTT</h3>
+              <p style="margin-top: 8px;">Automatically pairs outbound requests with inbound responses by <code>id</code>, <code>requestId</code>, <code>correlationId</code>, or Socket.IO acks, showing live round-trip latency (ms) and timeouts.</p>
+            </div>
+            <a class="feat-card-link" href="/features/request-response-correlation">Read feature &amp; safety proof →</a>
+          </article>
+          <!-- FEATURE_CARDS_EN_END -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
+        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/lang-toggle.js"></script>
+</body>
+</html>
