@@ -19,6 +19,7 @@ import { DEFAULT_CHAOS_CONFIG } from "../utils/chaosProfiles.js";
 import MetricsBar from "../components/MetricsBar.jsx";
 import LeakWarningBanner from "../components/LeakWarningBanner.jsx";
 import { computeLiveMetrics } from "../utils/metricsTracker.js";
+import ExportImportModal from "../components/ExportImportModal.jsx";
 
 // Performance configuration
 const MAX_MESSAGES_PER_CONNECTION = 5000; // Max messages retained per connection
@@ -44,6 +45,7 @@ const WebSocketPanel = () => {
   const [chaosConfig, setChaosConfig] = useState(DEFAULT_CHAOS_CONFIG);
   const [isChaosModalOpen, setIsChaosModalOpen] = useState(false);
   const [metricsTick, setMetricsTick] = useState(() => Date.now());
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => setMetricsTick(Date.now()), 1000);
@@ -831,6 +833,23 @@ const WebSocketPanel = () => {
             >
               ⚡ Chaos{chaosConfig.enabled ? " ON" : ""}
             </button>
+            <button
+              type="button"
+              onClick={() => setIsExportModalOpen(true)}
+              style={{
+                padding: "3px 10px",
+                marginRight: "8px",
+                borderRadius: "6px",
+                fontSize: "11.5px",
+                fontWeight: 600,
+                cursor: "pointer",
+                background: "rgba(30, 41, 59, 0.75)",
+                border: "1px solid rgba(148, 163, 184, 0.3)",
+                color: "#cbd5e1",
+              }}
+            >
+              ⬇ Export / Replay
+            </button>
             <LanguageSelector />
             <div
               className="extension-icon-panel"
@@ -983,6 +1002,12 @@ const WebSocketPanel = () => {
           onClose={() => setIsChaosModalOpen(false)}
           config={chaosConfig}
           onChangeConfig={handleUpdateChaosConfig}
+        />
+        <ExportImportModal
+          opened={isExportModalOpen}
+          onClose={() => setIsExportModalOpen(false)}
+          connection={selectedConnection}
+          onSimulateMessage={handleSimulateMessage}
         />
     </MantineProvider>
   );
