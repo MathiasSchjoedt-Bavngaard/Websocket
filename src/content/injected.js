@@ -502,6 +502,144 @@
   // Deep copy of initial state
   const proxyStateInitial = JSON.parse(JSON.stringify(proxyState));
 
+  // Private closure state for Live Breakpoints & Rewrite Rules (never exposed on window)
+  let activeInterceptRules = [];
+  const pausedFrames = new Map(); // pauseId -> { connectionId, timer, deliver, drop }
+  const MAX_PAUSED_PER_SOCKET = 50;
+  const BREAKPOINT_TTL_MS = 60_000;
+  const FORBIDDEN_RULE_SEGMENTS = new Set(["__proto__", "constructor", "prototype"]);
+  let pauseIdCounter = 0;
+
+  function isSafeRulePath(dotPath) {
+    if (typeof dotPath !== "string" || !dotPath.trim()) return false;
+    const parts = dotPath.trim().split(".");
+    if (parts.length > 6) return false;
+    return parts.every((seg) => seg.length > 0 && !FORBIDDEN_RULE_SEGMENTS.has(seg));
+  }
+
+  function ruleMatchesFrame(rule, direction, url, payload) {
+    if (!rule || !rule.enabled) return false;
+    if (rule.direction && rule.direction !== "both" && rule.direction !== direction) return false;
+    if (rule.urlContains && typeof url === "string" && !url.includes(rule.urlContains)) return false;
+    if (typeof payload !== "string") return false;
+    const match = rule.match || {};
+    if (match.kind === "contains") {
+      return !match.value || payload.includes(String(match.value));
+    }
+    if (match.kind === "jsonPathEquals" && isSafeRulePath(match.path)) {
+      try {
+        let cur = JSON.parse(payload);
+        for (const seg of match.path.trim().split(".")) {
+          if (!cur || typeof cur !== "object" || !Object.prototype.hasOwnProperty.call(cur, seg)) return false;
+          cur = cur[seg];
+        }
+        return String(cur) === String(match.value ?? "");
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function applyRuleRewrite(payload, rewrite) {
+    if (typeof payload !== "string" || !rewrite) return null;
+    if (rewrite.kind === "replaceSubstring") {
+      const search = String(rewrite.search ?? "");
+      if (!search || !payload.includes(search)) return null;
+      return payload.split(search).join(String(rewrite.value ?? ""));
+    }
+    if (rewrite.kind === "setJsonPath" && isSafeRulePath(rewrite.path)) {
+      try {
+        const clone = JSON.parse(payload);
+        if (!clone || typeof clone !== "object" || Array.isArray(clone)) return null;
+        let nextVal = rewrite.value;
+        if (typeof rewrite.value === "string") {
+          try { nextVal = JSON.parse(rewrite.value); } catch { nextVal = rewrite.value; }
+        }
+        const segs = rewrite.path.trim().split(".");
+        let cur = clone;
+        for (let i = 0; i < segs.length - 1; i += 1) {
+          const s = segs[i];
+          if (!Object.prototype.hasOwnProperty.call(cur, s) || typeof cur[s] !== "object" || cur[s] === null) {
+            cur[s] = {};
+          }
+          cur = cur[s];
+        }
+        Object.defineProperty(cur, segs[segs.length - 1], {
+          value: nextVal,
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
+        return JSON.stringify(clone);
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  function releaseAllPausedFrames(filterConnectionId = null) {
+    for (const [pid, entry] of Array.from(pausedFrames.entries())) {
+      if (filterConnectionId && entry.connectionId !== filterConnectionId) continue;
+      pausedFrames.delete(pid);
+      if (entry.timer) clearTimeout(entry.timer);
+      try {
+        entry.deliver(entry.originalPayload);
+      } catch {
+        // Ignore delivery errors on closing sockets
+      }
+    }
+  }
+
+  function pauseFrameForBreakpoint(connectionId, url, direction, payload, deliver, drop) {
+    // Enforce per-socket queue cap (auto-resume oldest if exceeded)
+    const socketPaused = [];
+    for (const [pid, entry] of pausedFrames.entries()) {
+      if (entry.connectionId === connectionId) socketPaused.push(pid);
+    }
+    while (socketPaused.length >= MAX_PAUSED_PER_SOCKET) {
+      const oldestId = socketPaused.shift();
+      const oldest = pausedFrames.get(oldestId);
+      if (oldest) {
+        pausedFrames.delete(oldestId);
+        if (oldest.timer) clearTimeout(oldest.timer);
+        try { oldest.deliver(oldest.originalPayload); } catch {}
+      }
+    }
+
+    const pauseId = `pause_${Date.now()}_${++pauseIdCounter}`;
+    const timer = setTimeout(() => {
+      const entry = pausedFrames.get(pauseId);
+      if (!entry) return;
+      pausedFrames.delete(pauseId);
+      try { entry.deliver(entry.originalPayload); } catch {}
+    }, BREAKPOINT_TTL_MS);
+
+    pausedFrames.set(pauseId, {
+      connectionId,
+      originalPayload: payload,
+      timer,
+      deliver,
+      drop,
+    });
+
+    postToContent({
+      source: "websocket-proxy-injected",
+      type: "websocket-event",
+      payload: {
+        id: connectionId,
+        url,
+        type: "ws-breakpoint-hit",
+        pauseId,
+        direction,
+        data: payload,
+        timestamp: Date.now(),
+        messageId: generateMessageId(),
+      },
+    });
+  }
+
   // Generate unique connection ID with frame context
   function generateConnectionId() {
     const frameContext = window !== window.top ? 'iframe' : 'main';
@@ -1031,16 +1169,78 @@
         return;
       }
 
-      // Message not blocked, normal processing
-      
+      // Message not blocked, apply active rewrite/breakpoint rules if configured
+      let effectiveEvent = event;
+      let effectiveData = event.data;
+      let wasRewritten = false;
+
+      if (activeInterceptRules.length > 0 && typeof event.data === "string") {
+        for (const rule of activeInterceptRules) {
+          if (rule.mode === "rewrite" && ruleMatchesFrame(rule, "incoming", url, effectiveData)) {
+            const rewritten = applyRuleRewrite(effectiveData, rule.rewrite);
+            if (rewritten !== null) {
+              effectiveData = rewritten;
+              wasRewritten = true;
+            }
+          }
+        }
+
+        const deliverIncoming = (finalPayload) => {
+          let evToDispatch = event;
+          if (finalPayload !== event.data) {
+            evToDispatch = new MessageEvent("message", {
+              data: finalPayload,
+              origin: event.origin || url,
+              lastEventId: event.lastEventId || "",
+              source: event.source || null,
+              ports: event.ports ? Array.from(event.ports) : [],
+            });
+          }
+          if (proxyState.isMonitoring) {
+            const binaryInfo = processMessageWithBinary(finalPayload);
+            sendEvent({
+              id: connectionId,
+              url: url,
+              type: "message",
+              data: finalPayload,
+              direction: "incoming",
+              timestamp: Date.now(),
+              status: connectionInfo.status,
+              rewritten: finalPayload !== event.data,
+              messageId: generateMessageId(),
+              ...binaryInfo,
+            });
+          }
+          if (connectionInfo.userOnMessage) {
+            try { connectionInfo.userOnMessage.call(ws, evToDispatch); } catch (error) { reportUserCallbackError(error); }
+          }
+          connectionInfo.userEventListeners.forEach(listener => {
+            try { listener.call(ws, evToDispatch); } catch (error) { reportUserCallbackError(error); }
+          });
+        };
+
+        const bpRule = activeInterceptRules.find(
+          (r) => r.mode === "breakpoint" && ruleMatchesFrame(r, "incoming", url, effectiveData)
+        );
+        if (bpRule) {
+          pauseFrameForBreakpoint(connectionId, url, "incoming", effectiveData, deliverIncoming, () => {});
+          return;
+        }
+
+        if (wasRewritten) {
+          deliverIncoming(effectiveData);
+          return;
+        }
+      }
+
       // Log to extension (only when monitoring is enabled)
       if (proxyState.isMonitoring) {
-        const binaryInfo = processMessageWithBinary(event.data);
+        const binaryInfo = processMessageWithBinary(effectiveData);
         sendEvent({
           id: connectionId,
           url: url,
           type: "message",
-          data: event.data,
+          data: effectiveData,
           direction: "incoming",
           timestamp: Date.now(),
           status: connectionInfo.status,
@@ -1053,7 +1253,7 @@
       // Forward to user's listeners
       if (connectionInfo.userOnMessage) {
         try {
-          connectionInfo.userOnMessage.call(ws, event);
+          connectionInfo.userOnMessage.call(ws, effectiveEvent);
         } catch (error) {
           reportUserCallbackError(error);
         }
@@ -1061,7 +1261,7 @@
       
       connectionInfo.userEventListeners.forEach(listener => {
         try {
-          listener.call(ws, event);
+          listener.call(ws, effectiveEvent);
         } catch (error) {
           reportUserCallbackError(error);
         }
@@ -1110,13 +1310,65 @@
         return;
       }
 
+      // Apply active rewrite/breakpoint rules on outgoing frames (fast path when no rules)
+      let payloadToSend = data;
+      let wasRewritten = false;
+      if (activeInterceptRules.length > 0 && typeof payloadToSend === "string") {
+        for (const rule of activeInterceptRules) {
+          if (rule.mode === "rewrite" && ruleMatchesFrame(rule, "outgoing", url, payloadToSend)) {
+            const rewritten = applyRuleRewrite(payloadToSend, rule.rewrite);
+            if (rewritten !== null) {
+              payloadToSend = rewritten;
+              wasRewritten = true;
+            }
+          }
+        }
+
+        const bpRule = activeInterceptRules.find(
+          (r) => r.mode === "breakpoint" && ruleMatchesFrame(r, "outgoing", url, payloadToSend)
+        );
+        if (bpRule) {
+          pauseFrameForBreakpoint(
+            connectionId,
+            url,
+            "outgoing",
+            payloadToSend,
+            (finalPayload) => {
+              if (proxyState.isMonitoring) {
+                const binInfo = processMessageWithBinary(finalPayload);
+                sendEvent({
+                  id: connectionId,
+                  url,
+                  type: "message",
+                  data: finalPayload,
+                  direction: "outgoing",
+                  timestamp: Date.now(),
+                  status: connectionInfo.status,
+                  rewritten: finalPayload !== data,
+                  messageId: generateMessageId(),
+                  ...binInfo,
+                });
+              }
+              try { originalSend(finalPayload); } catch {}
+            },
+            () => {}
+          );
+          return;
+        }
+      }
+
+      if (wasRewritten) {
+        eventData.data = payloadToSend;
+        eventData.rewritten = true;
+      }
+
       // Normal send message
       if (proxyState.isMonitoring) {
         sendEvent(eventData);
       }
 
       try {
-        return originalSend(data);
+        return originalSend(payloadToSend);
       } catch (error) {
         throw error;
       }
@@ -1233,6 +1485,7 @@
         sendEvent(payload, forceEvent);
 
         if (eventType === "close") {
+          releaseAllPausedFrames(connectionId);
           connections.delete(connectionId);
         }
       });
@@ -1453,8 +1706,36 @@
         }
         break;
 
+      case "set-intercept-rules":
+        activeInterceptRules = Array.isArray(data.rules) ? data.rules.slice(0, 100) : [];
+        break;
+
+      case "resolve-breakpoint": {
+        const entry = pausedFrames.get(data.pauseId);
+        if (entry) {
+          pausedFrames.delete(data.pauseId);
+          if (entry.timer) clearTimeout(entry.timer);
+          if (data.action === "drop") {
+            entry.drop();
+          } else {
+            const finalPayload =
+              data.action === "modify" && typeof data.newPayload === "string"
+                ? data.newPayload
+                : entry.originalPayload;
+            entry.deliver(finalPayload);
+          }
+        }
+        break;
+      }
+
+      case "release-all-breakpoints":
+        releaseAllPausedFrames();
+        break;
+
       case "reset-proxy-state":
         Object.assign(proxyState, JSON.parse(JSON.stringify(proxyStateInitial)));
+        activeInterceptRules = [];
+        releaseAllPausedFrames();
         break;
 
       case "keep-alive":

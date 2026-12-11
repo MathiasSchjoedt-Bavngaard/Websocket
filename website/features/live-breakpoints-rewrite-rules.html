@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Breakpoints &amp; Omskrivningsregler — WebSocket Værktøj</title>
+  <meta name="description" content="Sæt matchende WebSocket-rammer på pause i realtid, redigér JSON før videresendelse, eller brug automatiske omskrivningsregler med fuld sikkerhedsdokumentation." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
+        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Sprog">
+          <button type="button" class="lang-btn active" data-lang="da">DA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #05 · Introduceret i v2.5.0 · Privat MessageChannel &amp; Auto-Release</span>
+        </div>
+        <h1>Live Breakpoints &amp; Omskrivningsregler</h1>
+        <p class="sec-hero-sub">
+          Sæt matchende udgående eller indgående WebSocket-rammer på pause i realtid, redigér payloaden i DevTools før du genoptager eller dropper den — eller opsæt automatiske omskrivningsregler (JSON-sti eller tekst) pr. fane.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Betingede Live Breakpoints</h3>
+            <p>Matcher på retning, URL-filter, delstreng eller JSON-felt (f.eks. <code>meta.type === "checkout"</code>). Når et breakpoint rammes, kan du redigere rammen live og trykke <strong>Resume</strong>, <strong>Drop</strong> eller <strong>Resume All</strong>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Automatiske Omskrivningsregler</h3>
+            <p>Omskriver matchende JSON-felter (<code>setJsonPath</code>) eller delstrenge synkront på farten uden at ændre din backend-kode — og slås automatisk fra igen, så snart DevTools lukkes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Forfalskning fra websiden (<code>postMessage</code> spoofing):</strong> Fordi breakpoints styrer trafik i sidekonteksten, kunne en ondsindet side teoretisk forsøge at aflæse regler eller sende falske <code>resolve-breakpoint</code>-kommandoer.</li>
+          <li><strong>Lækage af regler og trafik på tværs af faner:</strong> Hvis omskrivningsregler gjaldt globalt på tværs af faner, kunne en testregel i én fane påvirke en følsom fane.</li>
+          <li><strong>Hængende websider &amp; ubegrænsede køer (DoS):</strong> Hvis DevTools lukkes midt i et breakpoint, eller hvis der ankommer tusindvis af rammer, kan køen låse applikationen eller opbruge RAM.</li>
+          <li><strong>Prototype Pollution i omskrivningsmotoren:</strong> En JSON-sti som <code>__proto__.isAdmin</code> kunne forurene <code>Object.prototype</code> ved omskrivning.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>
+          Implementeret i <code>src/utils/interceptRules.js</code>, <code>src/content/injected.js</code> og <code>src/background/background.js</code> med regressionstests i <code>test/interceptRules.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Privat <code>MessageChannel</code> + 128-bit engangstoken</h3>
+            <p>Alle regler og breakpoint-kommandoer sendes udelukkende over den private <code>MessagePort</code>. Scripts i websiden og cross-origin iframes kan hverken aflæse regler eller forfalske <code>resolve-breakpoint</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Skjult i privat IIFE-closure (nul globals)</h3>
+            <p><code>activeInterceptRules</code> og <code>pausedFrames</code> eksponeres aldrig på <code>window</code> eller på <code>WebSocket</code>-instanser. Websiden kan ikke se eller manipulere køen.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Streng fane-isolation &amp; afvisning af content scripts</h3>
+            <p><code>background.js</code> ruter udelukkende regler til den eksakte <code>tabId</code> og afviser blankt <code>set-intercept-rules</code> og <code>resolve-breakpoint</code>, hvis afsenderen er et content script (<code>sender.tab</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Obligatorisk Auto-Release, 60s TTL &amp; kø-loft på 50</h3>
+            <p>Hver pauset ramme har en 60 sekunders TTL-failsafe, køen er begrænset til maks. <code>50</code> rammer pr. socket, og så snart DevTools lukkes (<code>port.onDisconnect</code>) eller socket lukker, frigives alle pausede rammer og regler øjeblikkeligt.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>5. Prototype-Pollution-sikker omskrivning på JSON-kloner</h3>
+            <p><code>setJsonPath</code> blokerer <code>__proto__</code>, <code>constructor</code> og <code>prototype</code>, begrænser stidybde til 6, og arbejder udelukkende på nye <code>JSON.parse</code>-kloner — aldrig live sideobjekter.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>6. Nul overhead når slukket &amp; FRA som standard</h3>
+            <p>Uden aktive regler køres den synkrone fast-path, og udvidelsen forbliver slået FRA som standard med eksplicit side-allowlist. Ingen pausede payloads gemmes på disken.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Feature #05 · Introduced in v2.5.0 · Private MessageChannel &amp; Auto-Release</span>
+        </div>
+        <h1>Live Breakpoints &amp; Rewrite Rules</h1>
+        <p class="sec-hero-sub">
+          Pause matching outgoing or incoming WebSocket frames live, edit payloads in DevTools before resuming or dropping them — or run tab-scoped automatic JSON/substring rewrite rules without touching backend code.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Conditional Live Breakpoints</h3>
+            <p>Match by direction, URL filter, substring, or JSON dot-path (e.g. <code>meta.type === "checkout"</code>). When hit, edit the frame payload inline and click <strong>Resume</strong>, <strong>Drop</strong>, or <strong>Resume All</strong>.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Automated Rewrite Rules</h3>
+            <p>Synchronously rewrite matching JSON paths (<code>setJsonPath</code>) or substrings on the fly for repeatable testing — automatically cleared the moment DevTools closes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Page-Context Spoofing:</strong> Because breakpoints intercept traffic inside the page context, an untrusted page script could attempt to read rules or forge <code>resolve-breakpoint</code> messages if an unauthenticated channel were used.</li>
+          <li><strong>Cross-Tab Rule or Payload Bleed:</strong> Applying rules globally across tabs could accidentally mutate traffic on an unrelated sensitive tab.</li>
+          <li><strong>Deadlocks &amp; Unbounded Paused Queues:</strong> Closing DevTools mid-breakpoint or pausing thousands of frames without limits could hang web apps or leak RAM.</li>
+          <li><strong>Prototype Pollution in Rewrites:</strong> A JSON path like <code>__proto__.isAdmin</code> could pollute <code>Object.prototype</code> during payload mutation.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>
+          Engineered across <code>src/utils/interceptRules.js</code>, <code>src/content/injected.js</code>, and <code>src/background/background.js</code> with automated tests in <code>test/interceptRules.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Private <code>MessageChannel</code> + 128-Bit One-Time Token</h3>
+            <p>All rules and pause/resolve commands travel strictly over the private <code>MessagePort</code>. Page scripts and cross-origin iframes cannot observe rules or spoof commands.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Strictly Private Closure State (Zero Globals)</h3>
+            <p><code>activeInterceptRules</code> and <code>pausedFrames</code> are never exposed on <code>window</code> or <code>WebSocket</code> instances.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Strict Tab Scoping &amp; Content-Script Rejection</h3>
+            <p><code>background.js</code> routes rule and resolve commands exclusively to the single inspected <code>tabId</code> and rejects them if sent from any content script (<code>sender.tab</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Mandatory Auto-Release, 60s TTL &amp; 50-Frame Cap</h3>
+            <p>Every paused frame auto-resumes after 60s, per-socket queues cap at <code>50</code> frames, and closing DevTools (<code>port.onDisconnect</code>) or closing the socket immediately clears all rules and releases all held frames.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>5. Prototype-Pollution-Proof JSON Clones</h3>
+            <p><code>setJsonPath</code> blocks <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code>, enforces depth ≤ 6, and mutates only fresh <code>JSON.parse</code> clones — never live page objects.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>6. Zero Idle Overhead &amp; Fail-Closed Defaults</h3>
+            <p>Empty rule sets run the synchronous fast path, the extension remains OFF by default with an explicit Allowed Sites list, and paused payloads are never written to disk.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
+        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/lang-toggle.js"></script>
+</body>
+</html>

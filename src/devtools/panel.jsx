@@ -12,6 +12,8 @@ import { t, addLanguageChangeListener, getCurrentLanguage, initForPanel } from "
 import i18n from "../utils/i18n.js";
 import "../styles/main.css";
 import { Ban, AlertTriangle } from "lucide-react";
+import BreakpointBar from "../components/BreakpointBar.jsx";
+import InterceptRulesModal from "../components/InterceptRulesModal.jsx";
 
 // Performance configuration
 const MAX_MESSAGES_PER_CONNECTION = 5000; // Max messages retained per connection
@@ -31,6 +33,9 @@ const WebSocketPanel = () => {
   // Circuit breaker state - for showing banner when high traffic stops monitoring
   const [circuitBreakerTriggered, setCircuitBreakerTriggered] = useState(false);
   const [circuitBreakerRate, setCircuitBreakerRate] = useState(0);
+  const [interceptRules, setInterceptRules] = useState([]);
+  const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
+  const [pausedQueue, setPausedQueue] = useState([]);
 
   // Separate connection management and message management
   const [connectionsMap, setConnectionsMap] = useState(new Map()); // Basic info for all connections (including active and inactive)
@@ -284,6 +289,14 @@ const WebSocketPanel = () => {
           setTimeout(() => {
             setSelectedConnectionId(eventData.connectionId);
           }, 100);
+        }
+
+        if (eventData.type === "ws-breakpoint-hit") {
+          setPausedQueue((prev) => [...prev, eventData]);
+          if (hasSendResponse) {
+            sendResponse({ received: true, messageId });
+          }
+          return;
         }
 
         // Handle circuit breaker triggered - show banner and update UI
@@ -689,6 +702,40 @@ const WebSocketPanel = () => {
     });
   };
 
+  const handleUpdateInterceptRules = (nextRules) => {
+    setInterceptRules(nextRules);
+    if (currentTabId) {
+      chrome.runtime.sendMessage({
+        type: "set-intercept-rules",
+        tabId: currentTabId,
+        rules: nextRules,
+      }).catch(() => {});
+    }
+  };
+
+  const handleResolveBreakpoint = (pauseId, action, newPayload) => {
+    setPausedQueue((prev) => prev.filter((item) => item.pauseId !== pauseId));
+    if (currentTabId) {
+      chrome.runtime.sendMessage({
+        type: "resolve-breakpoint",
+        tabId: currentTabId,
+        pauseId,
+        action,
+        newPayload,
+      }).catch(() => {});
+    }
+  };
+
+  const handleReleaseAllBreakpoints = () => {
+    setPausedQueue([]);
+    if (currentTabId) {
+      chrome.runtime.sendMessage({
+        type: "release-all-breakpoints",
+        tabId: currentTabId,
+      }).catch(() => {});
+    }
+  };
+
   const selectedConnection = getSelectedConnectionData();
 
   // Show loading while i18n initializes
@@ -713,6 +760,27 @@ const WebSocketPanel = () => {
             )}
           </div>
           <div className="panel-status">
+            <button
+              type="button"
+              onClick={() => setIsRulesModalOpen(true)}
+              style={{
+                padding: "3px 10px",
+                marginRight: "8px",
+                borderRadius: "6px",
+                fontSize: "11.5px",
+                fontWeight: 600,
+                cursor: "pointer",
+                background: interceptRules.some((r) => r.enabled)
+                  ? "rgba(245, 158, 11, 0.24)"
+                  : "rgba(30, 41, 59, 0.75)",
+                border: interceptRules.some((r) => r.enabled)
+                  ? "1px solid rgba(251, 191, 36, 0.55)"
+                  : "1px solid rgba(148, 163, 184, 0.3)",
+                color: interceptRules.some((r) => r.enabled) ? "#fde68a" : "#cbd5e1",
+              }}
+            >
+              ⏸ Rules ({interceptRules.filter((r) => r.enabled).length})
+            </button>
             <LanguageSelector />
             <div
               className="extension-icon-panel"
@@ -730,6 +798,11 @@ const WebSocketPanel = () => {
           </div>
         </div>
 
+        <BreakpointBar
+          pausedQueue={pausedQueue}
+          onResolve={handleResolveBreakpoint}
+          onReleaseAll={handleReleaseAllBreakpoints}
+        />
         {/* Circuit Breaker Warning Banner */}
         {circuitBreakerTriggered && (
           <div className="traffic-pause-banner">
@@ -808,6 +881,12 @@ const WebSocketPanel = () => {
           onManualConnect={handleManualConnect}
         />
       </div>
+        <InterceptRulesModal
+          opened={isRulesModalOpen}
+          onClose={() => setIsRulesModalOpen(false)}
+          rules={interceptRules}
+          onUpdateRules={handleUpdateInterceptRules}
+        />
     </MantineProvider>
   );
 };

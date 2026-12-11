@@ -110,6 +110,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     "create-manual-websocket",
     "resume-traffic-monitoring",
     "toggle-extension",
+    "set-intercept-rules",
+    "resolve-breakpoint",
+    "release-all-breakpoints",
   ]);
   if (isFromContentScript && privilegedTypes.has(message.type)) {
     sendResponse({ success: false, error: "Forbidden from content script" });
@@ -303,6 +306,40 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         console.error("[WebSocket Proxy BG] No tabId specified");
         sendResponse({ success: false, error: "No tabId specified" });
       }
+      break;
+    }
+
+    case "set-intercept-rules": {
+      if (tabId) {
+        chrome.tabs.sendMessage(tabId, {
+          type: "set-intercept-rules",
+          rules: Array.isArray(message.rules) ? message.rules : [],
+        }).catch(() => {});
+      }
+      sendResponse({ success: true });
+      break;
+    }
+
+    case "resolve-breakpoint": {
+      if (tabId) {
+        chrome.tabs.sendMessage(tabId, {
+          type: "resolve-breakpoint",
+          pauseId: message.pauseId,
+          action: message.action,
+          newPayload: message.newPayload,
+        }).catch(() => {});
+      }
+      sendResponse({ success: true });
+      break;
+    }
+
+    case "release-all-breakpoints": {
+      if (tabId) {
+        chrome.tabs.sendMessage(tabId, {
+          type: "release-all-breakpoints",
+        }).catch(() => {});
+      }
+      sendResponse({ success: true });
       break;
     }
 

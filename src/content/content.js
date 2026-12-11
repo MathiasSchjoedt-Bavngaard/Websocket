@@ -419,6 +419,31 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         url: message.url,
       });
       break;
+    case "set-intercept-rules":
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "set-intercept-rules",
+        rules: message.rules,
+      });
+      break;
+
+    case "resolve-breakpoint":
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "resolve-breakpoint",
+        pauseId: message.pauseId,
+        action: message.action,
+        newPayload: message.newPayload,
+      });
+      break;
+
+    case "release-all-breakpoints":
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "release-all-breakpoints",
+      });
+      break;
+
     // NEW: Reset proxyState to initial value
     case "reset-proxy-state": {
       postToInjected({
