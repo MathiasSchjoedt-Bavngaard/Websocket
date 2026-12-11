@@ -510,6 +510,92 @@
   const FORBIDDEN_RULE_SEGMENTS = new Set(["__proto__", "constructor", "prototype"]);
   let pauseIdCounter = 0;
 
+  // Private closure state for Chaos & Fault Injection (tab-scoped, auto-disabled on DevTools close)
+  let chaosConfig = {
+    enabled: false,
+    urlFilter: "",
+    outgoing: { delayMs: 0, jitterMs: 0, dropPercent: 0 },
+    incoming: { delayMs: 0, jitterMs: 0, dropPercent: 0 },
+    zombieMode: false,
+    reconnectStormSec: 0,
+  };
+  const chaosTimers = new Set();
+  const MAX_DELAYED_CHAOS = 200;
+  let reconnectStormInterval = null;
+
+  function clampChaosInt(val, min, max) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return min;
+    return Math.max(min, Math.min(max, Math.round(n)));
+  }
+
+  function clearAllChaosTimers() {
+    for (const id of chaosTimers) clearTimeout(id);
+    chaosTimers.clear();
+    if (reconnectStormInterval) {
+      clearInterval(reconnectStormInterval);
+      reconnectStormInterval = null;
+    }
+  }
+
+  function applyChaosConfigUpdate(raw) {
+    clearAllChaosTimers();
+    if (!raw || typeof raw !== "object" || !raw.enabled) {
+      chaosConfig = {
+        enabled: false,
+        urlFilter: "",
+        outgoing: { delayMs: 0, jitterMs: 0, dropPercent: 0 },
+        incoming: { delayMs: 0, jitterMs: 0, dropPercent: 0 },
+        zombieMode: false,
+        reconnectStormSec: 0,
+      };
+      return;
+    }
+    const rawStorm = Number(raw.reconnectStormSec || 0);
+    const stormSec = !Number.isFinite(rawStorm) || rawStorm <= 0 ? 0 : clampChaosInt(rawStorm, 5, 300);
+    chaosConfig = {
+      enabled: true,
+      urlFilter: typeof raw.urlFilter === "string" ? raw.urlFilter.trim().slice(0, 256) : "",
+      outgoing: {
+        delayMs: clampChaosInt(raw.outgoing?.delayMs ?? 0, 0, 30000),
+        jitterMs: clampChaosInt(raw.outgoing?.jitterMs ?? 0, 0, 10000),
+        dropPercent: clampChaosInt(raw.outgoing?.dropPercent ?? 0, 0, 100),
+      },
+      incoming: {
+        delayMs: clampChaosInt(raw.incoming?.delayMs ?? 0, 0, 30000),
+        jitterMs: clampChaosInt(raw.incoming?.jitterMs ?? 0, 0, 10000),
+        dropPercent: clampChaosInt(raw.incoming?.dropPercent ?? 0, 0, 100),
+      },
+      zombieMode: Boolean(raw.zombieMode),
+      reconnectStormSec: stormSec,
+    };
+
+    if (chaosConfig.reconnectStormSec > 0) {
+      reconnectStormInterval = setInterval(() => {
+        for (const [cid, info] of Array.from(connections.entries())) {
+          if (chaosConfig.urlFilter && !String(info.url || "").includes(chaosConfig.urlFilter)) continue;
+          handleSimulateSystemEvent(cid, {
+            eventType: "server-close",
+            code: 1006,
+            reason: "Chaos Reconnect Storm",
+          });
+        }
+      }, chaosConfig.reconnectStormSec * 1000);
+    }
+  }
+
+  function chaosAppliesToUrl(wsUrl) {
+    if (!chaosConfig.enabled) return false;
+    if (!chaosConfig.urlFilter) return true;
+    return String(wsUrl || "").includes(chaosConfig.urlFilter);
+  }
+
+  function getChaosDelay(dirCfg) {
+    if (!dirCfg || (dirCfg.delayMs <= 0 && dirCfg.jitterMs <= 0)) return 0;
+    const offset = dirCfg.jitterMs > 0 ? Math.round((Math.random() * 2 - 1) * dirCfg.jitterMs) : 0;
+    return Math.max(0, Math.min(30000, dirCfg.delayMs + offset));
+  }
+
   function isSafeRulePath(dotPath) {
     if (typeof dotPath !== "string" || !dotPath.trim()) return false;
     const parts = dotPath.trim().split(".");
@@ -1169,6 +1255,76 @@
         return;
       }
 
+      // Chaos fault injection on incoming frames
+      if (chaosAppliesToUrl(url)) {
+        if (chaosConfig.zombieMode) {
+          if (proxyState.isMonitoring) {
+            sendEvent({
+              id: connectionId,
+              url,
+              type: "message",
+              data: event.data,
+              direction: "incoming",
+              timestamp: Date.now(),
+              status: connectionInfo.status,
+              blocked: true,
+              reason: "Chaos: Silent Zombie Mode",
+              chaosAction: "zombie_swallowed",
+              messageId: generateMessageId(),
+            });
+          }
+          return;
+        }
+        if (chaosConfig.incoming.dropPercent > 0 && Math.random() * 100 < chaosConfig.incoming.dropPercent) {
+          if (proxyState.isMonitoring) {
+            sendEvent({
+              id: connectionId,
+              url,
+              type: "message",
+              data: event.data,
+              direction: "incoming",
+              timestamp: Date.now(),
+              status: connectionInfo.status,
+              blocked: true,
+              reason: "Chaos: Dropped Incoming Frame",
+              chaosAction: "dropped",
+              messageId: generateMessageId(),
+            });
+          }
+          return;
+        }
+        const inDelay = getChaosDelay(chaosConfig.incoming);
+        if (inDelay > 0 && chaosTimers.size < MAX_DELAYED_CHAOS) {
+          const timerId = setTimeout(() => {
+            chaosTimers.delete(timerId);
+            if (connectionInfo.status === "closed") return;
+            if (proxyState.isMonitoring) {
+              const binInfo = processMessageWithBinary(event.data);
+              sendEvent({
+                id: connectionId,
+                url,
+                type: "message",
+                data: event.data,
+                direction: "incoming",
+                timestamp: Date.now(),
+                status: connectionInfo.status,
+                chaosAction: "delayed",
+                messageId: generateMessageId(),
+                ...binInfo,
+              });
+            }
+            if (connectionInfo.userOnMessage) {
+              try { connectionInfo.userOnMessage.call(ws, event); } catch (error) { reportUserCallbackError(error); }
+            }
+            connectionInfo.userEventListeners.forEach(listener => {
+              try { listener.call(ws, event); } catch (error) { reportUserCallbackError(error); }
+            });
+          }, inDelay);
+          chaosTimers.add(timerId);
+          return;
+        }
+      }
+
       // Message not blocked, apply active rewrite/breakpoint rules if configured
       let effectiveEvent = event;
       let effectiveData = event.data;
@@ -1308,6 +1464,36 @@
 
         // Do not call original send method, return directly
         return;
+      }
+
+      // Chaos fault injection on outgoing frames
+      if (chaosAppliesToUrl(url)) {
+        if (chaosConfig.zombieMode) {
+          eventData.blocked = true;
+          eventData.reason = "Chaos: Silent Zombie Mode";
+          eventData.chaosAction = "zombie_swallowed";
+          if (proxyState.isMonitoring) sendEvent(eventData);
+          return;
+        }
+        if (chaosConfig.outgoing.dropPercent > 0 && Math.random() * 100 < chaosConfig.outgoing.dropPercent) {
+          eventData.blocked = true;
+          eventData.reason = "Chaos: Dropped Outgoing Frame";
+          eventData.chaosAction = "dropped";
+          if (proxyState.isMonitoring) sendEvent(eventData);
+          return;
+        }
+        const outDelay = getChaosDelay(chaosConfig.outgoing);
+        if (outDelay > 0 && chaosTimers.size < MAX_DELAYED_CHAOS) {
+          const timerId = setTimeout(() => {
+            chaosTimers.delete(timerId);
+            if (ws.readyState !== OriginalWebSocket.OPEN) return;
+            eventData.chaosAction = "delayed";
+            if (proxyState.isMonitoring) sendEvent(eventData);
+            try { originalSend(data); } catch {}
+          }, outDelay);
+          chaosTimers.add(timerId);
+          return;
+        }
       }
 
       // Apply active rewrite/breakpoint rules on outgoing frames (fast path when no rules)
@@ -1732,10 +1918,15 @@
         releaseAllPausedFrames();
         break;
 
+      case "set-chaos-config":
+        applyChaosConfigUpdate(data.config);
+        break;
+
       case "reset-proxy-state":
         Object.assign(proxyState, JSON.parse(JSON.stringify(proxyStateInitial)));
         activeInterceptRules = [];
         releaseAllPausedFrames();
+        applyChaosConfigUpdate(null);
         break;
 
       case "keep-alive":

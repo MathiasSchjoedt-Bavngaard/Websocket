@@ -113,6 +113,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     "set-intercept-rules",
     "resolve-breakpoint",
     "release-all-breakpoints",
+    "set-chaos-config",
   ]);
   if (isFromContentScript && privilegedTypes.has(message.type)) {
     sendResponse({ success: false, error: "Forbidden from content script" });
@@ -337,6 +338,17 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       if (tabId) {
         chrome.tabs.sendMessage(tabId, {
           type: "release-all-breakpoints",
+        }).catch(() => {});
+      }
+      sendResponse({ success: true });
+      break;
+    }
+
+    case "set-chaos-config": {
+      if (tabId) {
+        chrome.tabs.sendMessage(tabId, {
+          type: "set-chaos-config",
+          config: message.config || { enabled: false },
         }).catch(() => {});
       }
       sendResponse({ success: true });

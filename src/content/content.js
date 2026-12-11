@@ -444,6 +444,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       });
       break;
 
+    case "set-chaos-config":
+      postToInjected({
+        source: "websocket-proxy-content",
+        type: "set-chaos-config",
+        config: message.config,
+      });
+      break;
+
     // NEW: Reset proxyState to initial value
     case "reset-proxy-state": {
       postToInjected({

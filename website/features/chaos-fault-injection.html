@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaos &amp; Netværksfejlinjektion — WebSocket Værktøj</title>
+  <meta name="description" content="Simulér WebSocket-latens, jitter, pakketab, tavse zombie-forbindelser og reconnect-storme pr. fane med fuld sikkerhedsanalyse." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
+        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Sprog">
+          <button type="button" class="lang-btn active" data-lang="da">DA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #06 · Introduceret i v2.6.0 · Fane-isoleret &amp; Auto-Reset</span>
+        </div>
+        <h1>WebSocket Chaos &amp; Netværksfejlinjektion</h1>
+        <p class="sec-hero-sub">
+          Test din apps robusthed mod virkelige netværksfejl: retningsbestemt forsinkelse &amp; jitter, tilfældigt pakketab, tavse "zombie"-forbindelser (uden <code>onclose</code>) og periodiske <code>1006</code> reconnect-storme — uden at påvirke andre faner.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>1-klik profiler &amp; præcis styring</h3>
+            <p>Indbyggede profiler (<code>Slow 3G WS</code>, <code>Packet Loss 15%</code>, <code>Silent Zombie</code>, <code>Reconnect Storm</code>) samt valgfrit URL-filter, så kun mål-socketen rammes.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Tydelig advarselsbjælke</h3>
+            <p>Når chaos er aktiv, vises en orange bjælke øverst i DevTools med 1-klik <strong>Disable Chaos</strong>, så du aldrig forveksler simulerede fejl med rigtige nedbrud.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Glemt fejl-injektion på almindelige faner:</strong> Hvis chaos-indstillinger blev gemt som aktive på tværs af sessioner eller på alle faner, kunne det ødelægge forretningskritiske webapps.</li>
+          <li><strong>Timer- og hukommelseslækage:</strong> Forsinkede rammer uden loft kunne skabe tusindvis af aktive <code>setTimeout</code>-timere eller kaste fejl på allerede lukkede sockets.</li>
+          <li><strong>Parameter-misbrug:</strong> Ekstreme værdier (f.eks. reconnect-storm hvert 1 ms eller 10 timers delay) kunne overbelaste browseren.</li>
+          <li><strong>Side-spoofing:</strong> Hvis websidens egne scripts kunne slå chaos til/fra, kunne et kompromitteret tredjepartsscript forårsage DoS.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>
+          Implementeret i <code>src/utils/chaosProfiles.js</code>, <code>src/content/injected.js</code> og <code>src/background/background.js</code> med fulde tests i <code>test/chaosProfiles.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Flygtig, fane-isoleret &amp; nulstilles ved lukning</h3>
+            <p>Chaos starter altid som <code>enabled: false</code>, gemmes <strong>aldrig</strong> som aktiv på disken, gælder kun den inspicerede <code>tabId</code>, og nulstilles automatisk i det sekund DevTools lukkes (<code>port.onDisconnect</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Strenge parameter-grænser begge steder</h3>
+            <p><code>clampChaosConfig()</code> og <code>injected.js</code> håndhæver hårdt <code>delayMs ≤ 30.000</code>, <code>jitterMs ≤ 10.000</code>, <code>dropPercent ∈ [0, 100]</code> og <code>reconnectStormSec === 0 || ∈ [5, 300]</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Maks. 200 forsinkede rammer &amp; fuld timer-oprydning</h3>
+            <p>Alle timere registreres i et privat <code>Set</code> (loft <code>200</code>), ryddes øjeblikkeligt op ved deaktivering eller DevTools-lukning, og kontrollerer <code>ws.readyState === OPEN</code> før afsendelse.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Beskyttet af privat <code>MessageChannel</code></h3>
+            <p><code>background.js</code> afviser <code>set-chaos-config</code> fra content scripts, og <code>injected.js</code> modtager kun kommandoer over den private <code>MessagePort</code>. Nul netværkstrafik, 100% lokal simulering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Feature #06 · Introduced in v2.6.0 · Tab-Scoped &amp; Auto-Reset</span>
+        </div>
+        <h1>WebSocket Chaos &amp; Network Fault Injection</h1>
+        <p class="sec-hero-sub">
+          Test your app against real-world WebSocket failures: per-direction latency &amp; jitter, random packet drops, silent "zombie" stalls (no <code>onclose</code>), and periodic <code>1006</code> reconnect storms — strictly isolated to the inspected tab.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>1-Click Presets &amp; URL Targeting</h3>
+            <p>Built-in presets (<code>Slow 3G WS</code>, <code>Packet Loss 15%</code>, <code>Silent Zombie</code>, <code>Reconnect Storm</code>) plus an optional URL substring filter so only the target socket is affected.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Unmistakable Active Safety Banner</h3>
+            <p>Whenever chaos is active, a high-visibility orange banner stays pinned at the top of DevTools with a 1-click <strong>Disable Chaos</strong> button.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Forgotten Chaos Breaking Other Tabs:</strong> Persisting chaos as active across sessions or applying it globally across tabs could disrupt unrelated sensitive apps.</li>
+          <li><strong>Timer &amp; Memory Leaks:</strong> Unbounded delayed frames could accumulate thousands of active timers or throw exceptions on already-closed sockets.</li>
+          <li><strong>Parameter Abuse / Overflow:</strong> Extreme inputs (e.g., reconnect storm every 1ms) could hang the browser tab.</li>
+          <li><strong>Page-Context Spoofing:</strong> Untrusted page scripts attempting to toggle chaos could DoS sockets on the page.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>
+          Implemented in <code>src/utils/chaosProfiles.js</code>, <code>src/content/injected.js</code>, and <code>src/background/background.js</code> with automated tests in <code>test/chaosProfiles.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Ephemeral, Tab-Scoped &amp; Auto-Reset on Close</h3>
+            <p>Defaults strictly to <code>enabled: false</code>, is <strong>never</strong> persisted as active to disk, affects only the single inspected <code>tabId</code>, and immediately resets to disabled when DevTools closes (<code>port.onDisconnect</code>).</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Strict Dual-Side Parameter Clamping</h3>
+            <p>Both <code>clampChaosConfig()</code> and <code>injected.js</code> enforce <code>delayMs ≤ 30,000</code>, <code>jitterMs ≤ 10,000</code>, <code>dropPercent ∈ [0, 100]</code>, and <code>reconnectStormSec === 0 || ∈ [5, 300]</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. 200-Frame Delay Cap &amp; Complete Timer Cleanup</h3>
+            <p>All timer IDs are tracked in a private <code>Set</code> (capped at <code>200</code>), cleared immediately on disable or disconnect, and check <code>ws.readyState === OPEN</code> before sending.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. Private <code>MessageChannel</code> &amp; 100% Local</h3>
+            <p><code>background.js</code> rejects <code>set-chaos-config</code> from content scripts, and <code>injected.js</code> accepts config only via the private <code>MessagePort</code>. Zero network calls and zero disk writes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
+        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/lang-toggle.js"></script>
+</body>
+</html>

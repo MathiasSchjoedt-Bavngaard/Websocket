@@ -14,6 +14,8 @@ import "../styles/main.css";
 import { Ban, AlertTriangle } from "lucide-react";
 import BreakpointBar from "../components/BreakpointBar.jsx";
 import InterceptRulesModal from "../components/InterceptRulesModal.jsx";
+import ChaosPanel from "../components/ChaosPanel.jsx";
+import { DEFAULT_CHAOS_CONFIG } from "../utils/chaosProfiles.js";
 
 // Performance configuration
 const MAX_MESSAGES_PER_CONNECTION = 5000; // Max messages retained per connection
@@ -36,6 +38,8 @@ const WebSocketPanel = () => {
   const [interceptRules, setInterceptRules] = useState([]);
   const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
   const [pausedQueue, setPausedQueue] = useState([]);
+  const [chaosConfig, setChaosConfig] = useState(DEFAULT_CHAOS_CONFIG);
+  const [isChaosModalOpen, setIsChaosModalOpen] = useState(false);
 
   // Separate connection management and message management
   const [connectionsMap, setConnectionsMap] = useState(new Map()); // Basic info for all connections (including active and inactive)
@@ -736,6 +740,17 @@ const WebSocketPanel = () => {
     }
   };
 
+  const handleUpdateChaosConfig = (nextConfig) => {
+    setChaosConfig(nextConfig);
+    if (currentTabId) {
+      chrome.runtime.sendMessage({
+        type: "set-chaos-config",
+        tabId: currentTabId,
+        config: nextConfig,
+      }).catch(() => {});
+    }
+  };
+
   const selectedConnection = getSelectedConnectionData();
 
   // Show loading while i18n initializes
@@ -781,6 +796,27 @@ const WebSocketPanel = () => {
             >
               ⏸ Rules ({interceptRules.filter((r) => r.enabled).length})
             </button>
+            <button
+              type="button"
+              onClick={() => setIsChaosModalOpen(true)}
+              style={{
+                padding: "3px 10px",
+                marginRight: "8px",
+                borderRadius: "6px",
+                fontSize: "11.5px",
+                fontWeight: 600,
+                cursor: "pointer",
+                background: chaosConfig.enabled
+                  ? "rgba(234, 88, 12, 0.28)"
+                  : "rgba(30, 41, 59, 0.75)",
+                border: chaosConfig.enabled
+                  ? "1px solid rgba(251, 146, 60, 0.65)"
+                  : "1px solid rgba(148, 163, 184, 0.3)",
+                color: chaosConfig.enabled ? "#fed7aa" : "#cbd5e1",
+              }}
+            >
+              ⚡ Chaos{chaosConfig.enabled ? " ON" : ""}
+            </button>
             <LanguageSelector />
             <div
               className="extension-icon-panel"
@@ -803,6 +839,41 @@ const WebSocketPanel = () => {
           onResolve={handleResolveBreakpoint}
           onReleaseAll={handleReleaseAllBreakpoints}
         />
+        {chaosConfig.enabled && (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "6px 14px",
+              background: "rgba(194, 65, 12, 0.9)",
+              color: "#fff7ed",
+              fontSize: "12px",
+              fontWeight: 600,
+            }}
+          >
+            <span>
+              ⚡ Chaos Fault Injection active on this tab
+              {chaosConfig.zombieMode ? " · Silent Zombie Mode" : ""}
+              {chaosConfig.reconnectStormSec > 0 ? ` · Reconnect Storm (${chaosConfig.reconnectStormSec}s)` : ""}
+            </span>
+            <button
+              type="button"
+              onClick={() => handleUpdateChaosConfig(DEFAULT_CHAOS_CONFIG)}
+              style={{
+                padding: "2px 10px",
+                borderRadius: "6px",
+                border: "1px solid rgba(255,255,255,0.5)",
+                background: "rgba(0,0,0,0.25)",
+                color: "#fff",
+                cursor: "pointer",
+                fontSize: "11px",
+              }}
+            >
+              Disable Chaos
+            </button>
+          </div>
+        )}
         {/* Circuit Breaker Warning Banner */}
         {circuitBreakerTriggered && (
           <div className="traffic-pause-banner">
@@ -886,6 +957,12 @@ const WebSocketPanel = () => {
           onClose={() => setIsRulesModalOpen(false)}
           rules={interceptRules}
           onUpdateRules={handleUpdateInterceptRules}
+        />
+        <ChaosPanel
+          opened={isChaosModalOpen}
+          onClose={() => setIsChaosModalOpen(false)}
+          config={chaosConfig}
+          onChangeConfig={handleUpdateChaosConfig}
         />
     </MantineProvider>
   );
