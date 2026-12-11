@@ -28,6 +28,7 @@ import JsonDiffViewer from "./JsonDiffViewer.jsx";
 import { findPreviousComparableMessage } from "../utils/jsonDiff.js";
 import { analyzeHeartbeats, isHeartbeatMessage } from "../utils/heartbeatDetector.js";
 import ConnectionHealthBar from "./ConnectionHealthBar.jsx";
+import { decodeMessage } from "../utils/decoders/index.js";
 
 // SVG icon components
 const Icons = {
@@ -118,6 +119,7 @@ const MessageDetails = ({
   const [detailTab, setDetailTab] = useState("viewer"); // 'viewer' | 'diff'
   const [diffBaseMessageId, setDiffBaseMessageId] = useState(null);
   const [foldHeartbeats, setFoldHeartbeats] = useState(true);
+  const [decoderMode, setDecoderMode] = useState("auto");
   const groupingCacheRef = useRef(createMessageGroupingCache());
 
   // Automatically clear pinned diff base if the message is cleared or evicted
@@ -722,6 +724,22 @@ const MessageDetails = ({
                         <option value="slow">RTT: Slow (&gt;500ms)</option>
                       </select>
                     </div>
+                    <div className="filter-controls direction-filter" title="Protocol decoder override">
+                      <select
+                        value={decoderMode}
+                        onChange={(e) => setDecoderMode(e.target.value)}
+                      >
+                        <option value="auto">Decode: Auto</option>
+                        <option value="socketio">Socket.IO</option>
+                        <option value="signalr">SignalR</option>
+                        <option value="graphql-ws">GraphQL-WS</option>
+                        <option value="jsonrpc">JSON-RPC</option>
+                        <option value="msgpack">MessagePack</option>
+                        <option value="cbor">CBOR</option>
+                        <option value="json">JSON</option>
+                        <option value="raw">Raw</option>
+                      </select>
+                    </div>
                     <div className="filter-controls group-field-filter" title="Custom correlation key dot-path (e.g. meta.requestId)">
                       <input
                         type="text"
@@ -908,6 +926,16 @@ const MessageDetails = ({
                       {(() => {
                         const messageKey = selectedMessageKey;
                         const corrInfo = correlationIndex.byMessageId.get(messageKey);
+                        const decodedEnvelope = decodeMessage(selectedMessage, decoderMode);
+                        const showProtocolStrip =
+                          decodedEnvelope &&
+                          decodedEnvelope.protocol !== "raw" &&
+                          decodedEnvelope.protocol !== "json" &&
+                          decodedEnvelope.summary;
+                        const viewerPayload =
+                          showProtocolStrip && decodedEnvelope.payload && typeof decodedEnvelope.payload === "object"
+                            ? JSON.stringify(decodedEnvelope.payload)
+                            : selectedMessage.data;
                         const pinnedBaseMsg = diffBaseMessageId
                           ? (connection?.messages || []).find((m) => m.messageId === diffBaseMessageId) || null
                           : null;
@@ -1031,6 +1059,28 @@ const MessageDetails = ({
                                 )}
                               </div>
                             )}
+                            {showProtocolStrip && (
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: "8px",
+                                  flexWrap: "wrap",
+                                  padding: "5px 12px",
+                                  marginBottom: "6px",
+                                  borderRadius: "8px",
+                                  background: "rgba(14, 165, 233, 0.12)",
+                                  border: "1px solid rgba(56, 189, 248, 0.35)",
+                                  fontSize: "11.5px",
+                                  color: "#bae6fd",
+                                }}
+                              >
+                                <strong style={{ textTransform: "uppercase" }}>
+                                  {decodedEnvelope.protocol}
+                                </strong>
+                                <span>{decodedEnvelope.summary}</span>
+                              </div>
+                            )}
                             {detailTab === "diff" ? (
                               <JsonDiffViewer
                                 baseMessage={diffBaseMsg}
@@ -1038,7 +1088,7 @@ const MessageDetails = ({
                               />
                             ) : (
                               <JsonViewer
-                                data={selectedMessage.data}
+                                data={viewerPayload}
                                 message={selectedMessage}
                                 className="compact"
                                 showControls={true}

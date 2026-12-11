@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protokol-bevidste Dekodere — WebSocket Værktøj</title>
+  <meta name="description" content="Automatisk dekodning af Socket.IO, SignalR, GraphQL-WS, JSON-RPC, MessagePack, CBOR og gzip/deflate med bombebeskyttelse og sikkerhedsdokumentation." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="WebSocket Værktøj logo" />
+        <span>WebSocket Værktøj</span>
+        <span class="brand-badge">DK · EU</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="hide-mobile" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" style="color: var(--text-primary); font-weight: 600;" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhed" data-en="Security">Sikkerhed</a>
+        <a href="/privacy" data-da="Privatliv" data-en="Privacy">Privatliv</a>
+        <div class="lang-toggle" role="group" aria-label="Sprog">
+          <button type="button" class="lang-btn active" data-lang="da">DA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 80px;">
+    <div data-lang-block="da">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Tilbage til alle funktioner</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Funktion #04 · Introduceret i v2.4.0 · Bombesikret &amp; 100% offline</span>
+        </div>
+        <h1>Protokol-bevidste Dekodere</h1>
+        <p class="sec-hero-sub">
+          Genkender og dekoder automatisk <strong>Socket.IO</strong>, <strong>SignalR</strong> (inkl. <code>\x1e</code>-batches), <strong>GraphQL-WS</strong>, <strong>JSON-RPC 2.0</strong>, <strong>MessagePack</strong>, <strong>CBOR</strong> og <strong>gzip/deflate</strong>-komprimerede binære rammer til strukturerede JSON-visninger.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>Hvad funktionen gør</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Subprotokol-dekodning uden støj</h3>
+            <p>Afkoder automatisk Socket.IO namespaces/ack-ID'er/events (<code>42/admin,17["chat:msg",...]</code>), SignalR-hubs med flere rammer i samme besked, GraphQL-operationer og JSON-RPC-metoder.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Binær MessagePack, CBOR &amp; Gzip</h3>
+            <p>Dekoder kompakte binære formater lokalt i ren JavaScript og browserens indbyggede <code>DecompressionStream</code> uden tunge eksterne biblioteker.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Teoretiske sikkerhedsrisici (Hvorfor det skal analyseres)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Dekomprimeringsbombe (Gzip/Zip Bomb DoS):</strong> En ondsindet 4 KB gzip-besked kan udvide sig til flere gigabyte nuller og crashe hele browserprocessen.</li>
+          <li><strong>Manipulerede binære længde-headere (MsgPack / CBOR):</strong> En pakke kan påstå, at et array har <code>2^31</code> elementer og tvinge en uforsigtig parser til øjeblikkeligt hukommelsesnedbrud.</li>
+          <li><strong>Prototype Pollution fra binære maps:</strong> En MessagePack- eller CBOR-map med nøglen <code>__proto__</code> eller <code>constructor</code> kan forurene objekter ved dekodning.</li>
+          <li><strong>CSP-brud eller hukommelseslækage i cache:</strong> Eksterne dekoder-biblioteker med <code>eval</code> eller stærke referencer i en dekodnings-cache kan skabe sikkerheds- eller RAM-problemer.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Hvorfor funktionen IKKE er en sikkerhedsrisiko (Alle vores garantier)</h2>
+        <p>
+          Implementeret i <code>src/utils/decoders/</code> og stress-testet mod rigtige gzip-bomber og ondsindede binære headere i <code>test/decoders.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Streaming Gzip-bombebeskyttelse</h3>
+            <p><code>safeDecompress()</code> læser output chunk-for-chunk med et hårdt loft på <code>MAX_DECOMPRESSED_BYTES = 2 MB</code> og <code>MAX_EXPANSION_RATIO = 50x</code>. Overskrides grænsen, afbrydes strømmen øjeblikkeligt via <code>reader.cancel()</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Nul forudallokering i MsgPack &amp; CBOR</h3>
+            <p>Begge dekodere kontrollerer <code>len &lt;= bytes.length - offset</code>, <code>MAX_DECODE_DEPTH = 16</code>, <code>MAX_COLLECTION_ITEMS = 5.000</code> og <code>MAX_INPUT_BYTES = 1 MB</code> før der allokeres noget som helst. En header på <code>2^31</code> afvises på under 1 ms.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Neutraliseret mod Prototype Pollution</h3>
+            <p><code>safeSetProp()</code> anvender <code>Object.defineProperty</code> og omdøber <code>__proto__</code>, <code>constructor</code> og <code>prototype</code> til <code>[sanitized:...]</code>, så <code>Object.prototype</code> aldrig kan røres.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% DevTools-lokal, nul <code>eval</code> &amp; <code>WeakMap</code>-cache</h3>
+            <p>Al dekodning sker offline i DevTools-panelet uden <code>eval</code> eller eksterne skemaer. Cachen bruger <code>WeakMap</code>, så garbage collection frigør RAM automatisk, når beskeder ryddes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-lang-block="en">
+      <section class="sec-hero">
+        <div class="feat-breadcrumb"><a href="/features">← Back to all features</a></div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Feature #04 · Introduced in v2.4.0 · Bomb-Proof &amp; 100% Offline</span>
+        </div>
+        <h1>Protocol-Aware Decoders</h1>
+        <p class="sec-hero-sub">
+          Automatically detects and decodes <strong>Socket.IO</strong>, <strong>SignalR</strong> (including <code>\x1e</code> batches), <strong>GraphQL-WS</strong>, <strong>JSON-RPC 2.0</strong>, <strong>MessagePack</strong>, <strong>CBOR</strong>, and <strong>gzip/deflate</strong> compressed binary frames into readable structured views.
+        </p>
+      </section>
+
+      <section class="sec-section">
+        <h2>What This Feature Does</h2>
+        <div class="sec-arch-grid">
+          <div class="sec-arch-card">
+            <h3>Clean Subprotocol Unwrapping</h3>
+            <p>Automatically extracts Socket.IO namespaces, ack IDs, and event names (<code>42/admin,17["chat:msg",...]</code>), batched SignalR hub invocations, GraphQL subscriptions, and JSON-RPC calls.</p>
+          </div>
+          <div class="sec-arch-card">
+            <h3>Binary MessagePack, CBOR &amp; Gzip</h3>
+            <p>Decodes compact binary wire formats using audited, zero-eval pure JavaScript and the browser's native <code>DecompressionStream</code> API with zero external bloat.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec-section">
+        <h2>Potential Security Risks (Why It Must Be Analyzed)</h2>
+        <ul class="sec-checklist">
+          <li><strong>Decompression Bomb (Gzip / Deflate DoS):</strong> A crafted 4 KB gzip payload can decompress into gigabytes of zeroes and crash the browser process.</li>
+          <li><strong>Malformed Binary Length Headers (MsgPack / CBOR):</strong> A malicious frame claiming <code>2^31</code> array items could trigger instant OOM allocation in a naive parser.</li>
+          <li><strong>Prototype Pollution via Binary Maps:</strong> Decoding a MessagePack or CBOR map containing <code>__proto__</code> or <code>constructor</code> keys could pollute <code>Object.prototype</code>.</li>
+          <li><strong>CSP Violations &amp; Cache Memory Leaks:</strong> Third-party parsers using <code>eval</code> or unbounded strong-reference caches could violate MV3 CSP or leak memory.</li>
+        </ul>
+      </section>
+
+      <div class="feat-safe-callout">
+        <h2>Why This Feature Is NOT a Security Risk (Every Safeguard)</h2>
+        <p>
+          Engineered in <code>src/utils/decoders/</code> and verified against real crafted gzip bombs and <code>2^31</code> MsgPack length attacks in <code>test/decoders.test.js</code>:
+        </p>
+        <div class="feat-reasons-grid">
+          <div class="feat-reason-card">
+            <h3>1. Streaming Gzip Bomb Guard</h3>
+            <p><code>safeDecompress()</code> streams output incrementally with hard <code>MAX_DECOMPRESSED_BYTES = 2 MB</code> and <code>MAX_EXPANSION_RATIO = 50x</code> limits, immediately aborting via <code>reader.cancel()</code> if exceeded.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>2. Zero Blind Allocations in MsgPack &amp; CBOR</h3>
+            <p>Every collection checks <code>len &lt;= bytes.length - offset</code>, <code>MAX_DECODE_DEPTH = 16</code>, <code>MAX_COLLECTION_ITEMS = 5,000</code>, and <code>MAX_INPUT_BYTES = 1 MB</code> before allocating — rejecting <code>2^31</code> attacks in under 1 ms.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>3. Prototype-Pollution Neutralization</h3>
+            <p><code>safeSetProp()</code> defines properties safely via <code>Object.defineProperty</code> and rewrites <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code> to <code>[sanitized:...]</code>.</p>
+          </div>
+          <div class="feat-reason-card">
+            <h3>4. 100% DevTools-Only, Zero <code>eval</code> &amp; <code>WeakMap</code> Cache</h3>
+            <p>Runs strictly offline inside DevTools with zero <code>eval</code> or remote schema fetches, and caches decoded results in a <code>WeakMap</code> so cleared messages are automatically garbage collected.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 WebSocket Værktøj · websocket.masb.dk</span>
+      <div class="footer-links">
+        <a href="/" data-da="Forside" data-en="Home">Forside</a>
+        <a href="/features" data-da="Funktioner" data-en="Features">Funktioner</a>
+        <a href="/security" data-da="Sikkerhedsrapport" data-en="Security Report">Sikkerhedsrapport</a>
+        <a href="/privacy" data-da="Privatlivspolitik" data-en="Privacy Policy">Privatlivspolitik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/lang-toggle.js"></script>
+</body>
+</html>
