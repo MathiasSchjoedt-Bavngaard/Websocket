@@ -1196,9 +1196,13 @@
 
         // For close event, determine if it's a simulated client-close
         if (eventType === "close") {
-          // Prioritize event's own code and reason
-          const code = event.code;
-          const reason = event.reason;
+          // Prioritize event's own code and reason (bounded to 256 chars for safety)
+          const code = typeof event.code === "number" ? event.code : undefined;
+          const rawReason = typeof event.reason === "string" ? event.reason : "";
+          const reason = rawReason.length > 256 ? rawReason.slice(0, 256) : rawReason;
+          payload.closeCode = code;
+          payload.closeReason = reason;
+          payload.wasClean = Boolean(event.wasClean);
 
           if (connectionInfo.isSimulatingClose) {
             // If it's a simulated client-close, mark as simulated event

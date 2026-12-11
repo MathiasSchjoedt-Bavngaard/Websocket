@@ -26,6 +26,8 @@ import { buildCorrelationIndex } from "../utils/correlationEngine.js";
 import CorrelationBadge from "./CorrelationBadge.jsx";
 import JsonDiffViewer from "./JsonDiffViewer.jsx";
 import { findPreviousComparableMessage } from "../utils/jsonDiff.js";
+import { analyzeHeartbeats, isHeartbeatMessage } from "../utils/heartbeatDetector.js";
+import ConnectionHealthBar from "./ConnectionHealthBar.jsx";
 
 // SVG icon components
 const Icons = {
@@ -115,6 +117,7 @@ const MessageDetails = ({
   const [correlationTick, setCorrelationTick] = useState(() => Date.now());
   const [detailTab, setDetailTab] = useState("viewer"); // 'viewer' | 'diff'
   const [diffBaseMessageId, setDiffBaseMessageId] = useState(null);
+  const [foldHeartbeats, setFoldHeartbeats] = useState(true);
   const groupingCacheRef = useRef(createMessageGroupingCache());
 
   // Automatically clear pinned diff base if the message is cleared or evicted
@@ -153,12 +156,33 @@ const MessageDetails = ({
     }, 0);
   };
 
+  const heartbeatStats = useMemo(() => {
+    const msgs = connection?.messages || [];
+    const hasClose = msgs.some((m) => m.type === "close");
+    return analyzeHeartbeats(msgs, {
+      now: correlationTick,
+      isOpen: !hasClose,
+    });
+  }, [connection?.messages, correlationTick]);
+
+  const latestCloseEvent = useMemo(() => {
+    const msgs = connection?.messages || [];
+    for (let i = msgs.length - 1; i >= 0; i -= 1) {
+      if (msgs[i]?.type === "close") return msgs[i];
+    }
+    return null;
+  }, [connection?.messages]);
+
   const sortedMessages = useMemo(() => {
     let filteredMessages = filterMessages(connection?.messages || [], {
       direction: filterDirection,
       text: filterText,
       invert: filterInvert,
     });
+
+    if (foldHeartbeats) {
+      filteredMessages = filteredMessages.filter((msg) => !isHeartbeatMessage(msg));
+    }
 
     if (correlationFilter === "unanswered") {
       filteredMessages = filteredMessages.filter((msg) => {
@@ -183,6 +207,7 @@ const MessageDetails = ({
     filterText,
     filterInvert,
     sortOrder,
+    foldHeartbeats,
     correlationFilter,
     correlationIndex,
   ]);
@@ -808,6 +833,13 @@ const MessageDetails = ({
                   </div>
                 </div>
               </div>
+
+              <ConnectionHealthBar
+                heartbeatStats={heartbeatStats}
+                foldHeartbeats={foldHeartbeats}
+                onToggleFoldHeartbeats={() => setFoldHeartbeats((v) => !v)}
+                latestCloseEvent={latestCloseEvent}
+              />
 
               {sortedMessages.length === 0 ? (
                 <div className="empty-state">
