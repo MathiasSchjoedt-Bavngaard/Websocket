@@ -201,7 +201,30 @@ html[data-active-lang="fr"] [data-lang-block="fr"] {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
+}
+
+.hero-alt-store {
+  margin: 0 0 22px;
+  font-size: 13px;
+}
+
+.hero-alt-store a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.hero-alt-store a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.install-store-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .btn {

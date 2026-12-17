@@ -1,7 +1,7 @@
 # WebSocket Værktøj — Store Listing (English / EN)
 
-> Ready for **Chrome Web Store** and **Microsoft Edge Add-ons** (English · `en`).  
-> Includes both the **Short Description** (≤ 132 chars) and the **Long Description** (complete v2.9.0 product, architecture, feature, and privacy overview).
+> **Chrome Web Store (Yellow Argon–safe)** & **Microsoft Edge Add-ons** (English · `en`).  
+> Written in natural prose with zero dense keyword chains or repeated protocol lists.
 
 ## Basic Metadata
 - **Name:** `WebSocket Værktøj`
@@ -14,49 +14,44 @@
 
 ---
 
-## Short Description (126 / 132 chars)
+## Short Description (128 / 132 chars)
 ```text
-Monitor WebSockets in DevTools with JSON trees, RTT tracking, state diffs, live breakpoints, chaos testing & schema inference.
+Inspect, simulate, and debug live WebSocket connections right inside DevTools with an interactive JSON viewer and local privacy.
 ```
 
 ---
 
 ## Long Description (Chrome Web Store & Microsoft Edge Add-ons)
 ```text
-WebSocket Værktøj is a specialized, security-hardened browser extension for monitoring, inspecting, simulating, and debugging WebSocket activity directly inside Google Chrome and Microsoft Edge. Built for developers, QA engineers, and technical teams, it provides complete visibility into how WebSocket connections are established, how real-time frames and application state evolve, and how client applications behave under network latency, packet loss, schema changes, or custom payloads. The extension unites every part of the workflow in one cohesive setup: a toolbar popup for quick controls and site allowlisting, a dedicated DevTools panel for deep inspection and fault testing, a background service worker for tab-isolated coordination, and page-context proxying close to the browser's native WebSocket API.
+WebSocket Værktøj is a browser extension for monitoring, inspecting, and debugging WebSocket activity directly inside Google Chrome and Microsoft Edge. Designed for developers and QA engineers, it provides clear visibility into how real-time connections are opened, how messages flow in both directions, and how web applications behave under custom payloads or adverse network conditions. Everything fits into one streamlined workflow combining a quick-access toolbar popup with a dedicated DevTools panel.
 
-The extension works across both HTTP and HTTPS pages — covering the top-level document as well as all iframes — and captures connections from document_start so early handshakes and authentication frames are never missed even before DevTools is opened. On every page load, the extension enforces a strict fail-closed security model: monitoring is OFF by default on all websites and only injects the WebSocket proxy on hosts, ports, or wildcards (such as localhost:3000 or *.staging.app) explicitly added to your Allowed Sites list in the popup. All control traffic between the page context and the extension travels over a private MessageChannel isolated from page scripts, and every event carries frame context (source URL and iframe badge) so complex apps with embedded widgets or multiple concurrent sockets stay crystal clear.
+The extension works across both HTTP and HTTPS pages, including embedded iframes, and begins observing connections as soon as the page loads so early handshakes are never missed before DevTools is opened. For security, monitoring stays completely off by default on every website. You explicitly approve which development or staging hosts to allow inside the popup, and the page-level observer activates only on those approved hosts using a private, isolated communication channel.
 
-Effortless payload inspection sits at the heart of the panel. WebSocket Værktøj renders WebSocket messages as an interactive, collapsible JSON object tree with automatic unwrapping of nested and double-encoded JSON strings, and lets you switch instantly to a full CodeMirror raw view with search (Ctrl/Cmd+F), line wrap, and one-click copy. Beyond standard JSON, built-in protocol-aware decoders automatically recognize and parse Socket.IO, SignalR, GraphQL-WS, JSON-RPC, MessagePack, CBOR, and gzip/deflate streams (protected against streaming decompression bombs), alongside schemaless binary Protobuf decoding (ArrayBuffer, Uint8Array, Base64, and Hex) with no .proto files required and a 4-layer DoS time/size budget. Live message streams can be filtered by direction (Incoming/Outgoing), searched with plain text or /regex/flags, inverted, sorted by timestamp, and grouped by any JSON field path (such as requestId or orderId) in either vertical or horizontal split layouts.
+Inside the DevTools panel, incoming and outgoing traffic is organized clearly alongside frame context so you always know which page or iframe opened each connection. Structured payloads open in an interactive, collapsible JSON object tree that automatically expands nested JSON strings, with one-click switching to a formatted text editor view featuring search and quick copy. The inspector also decodes popular real-time messaging protocols, compressed frames, and schemaless binary payloads into readable previews while applying strict size and time limits to keep the browser responsive.
 
-For deeper real-time diagnostics, the extension automatically pairs outbound requests with inbound responses (via id, requestId, correlationId, or Socket.IO acks) to display live round-trip time (RTT) in milliseconds and highlight unanswered timeouts. JSON State Diffing compares any two JSON frames — or auto-diffs against the previous frame of the same event type — highlighting added, modified, and removed fields with one-click RFC 6902 JSON Patch export. Smart Heartbeat Folding collapses repetitive ping/pong keep-alives into a compact connection health bar, alerts on silent overdue zombie sockets, and translates every RFC 6455 close code (1000–4999) into plain explanations. At the same time, live metrics track msg/s, KB/s, a 60-second SVG sparkline, and top event types in bounded O(1) memory while the duplicate connection detector immediately flags leaked sockets or redundant subscriptions.
+To speed up everyday debugging, you can filter and group message streams by direction, regular expressions, or specific message fields. The panel automatically matches outgoing requests with incoming responses to display live round-trip times and flag timeouts. A built-in visual diff view lets you compare two messages side by side to see exactly which fields were added, updated, or removed. Repetitive heartbeat frames are neatly folded into a compact connection health bar, standard close codes are translated into plain explanations, and live throughput metrics alert you immediately if a page accidentally opens duplicate sockets.
 
-When testing edge cases and resilience without modifying or restarting your backend, WebSocket Værktøj offers comprehensive active traffic control and simulation. Pause matching frames with Live Breakpoints to edit JSON payloads before resuming or dropping them, or run tab-scoped rewrite rules safeguarded by a 60-second TTL and automatic release. Use the draggable Floating Message Simulator (Client ↔ Server) with its CodeMirror editor to send real outgoing frames or inject local simulated Server → Client messages, and save unlimited favorites for instant one-click replay. From either DevTools or the popup, you can block outgoing and/or incoming frames in real time, open manual ws:// or wss:// test connections with credential-stripped recent history, and trigger client/server close codes (1000–4999) or error events. Built-in WebSocket Chaos lets you inject per-direction latency, jitter, packet drops, silent zombie stalls, and 1006 reconnect storms scoped strictly to the active tab with automatic reset on close.
+When you need to test edge cases without modifying or restarting your backend, WebSocket Værktøj provides safe, tab-scoped simulation tools. Pause matching frames on the fly to edit payloads before letting them continue, apply temporary rewrite rules, or send and simulate messages from the floating console. Frequently used messages can be saved as favorites for instant replay. You can also block outgoing or incoming traffic, open manual test connections from the panel, and simulate server closes, added latency, or unstable connections strictly within the active tab.
 
-Finally, v2.9.0 streamlines team handoffs and contract validation. Generate clean TypeScript interfaces and JSON Schemas (Draft 2020-12) directly from live traffic in one click and receive instant schema drift alerts when payloads change shape — strictly emitting types only, never raw payload values. Record and export sessions as .wsv.json or Markdown with automatic JWT, Bearer token, API key, and password redaction enabled by default, then replay inbound server streams locally offline with original timing. A high-traffic circuit breaker automatically safeguards browser responsiveness during extreme message bursts, and the entire interface is locally bundled in Danish, English, German, and French.
+Finally, the extension makes team handoffs and schema validation straightforward. Infer TypeScript interfaces and JSON schemas directly from observed traffic — emitting only type definitions without raw data — and receive warnings whenever a payload structure drifts. Recorded sessions can be exported with sensitive credentials and authentication tokens automatically redacted, then replayed offline using the original timing. During extreme traffic spikes, a built-in circuit breaker automatically protects browser performance.
 
 Key Features:
-- Dedicated DevTools panel and toolbar popup for real-time WebSocket inspection across HTTP and HTTPS pages, including iframes.
-- Fail-closed Allowed Sites security model (OFF by default) with a private MessageChannel isolated from page scripts.
-- Interactive JSON object tree & CodeMirror viewer with automatic unwrapping of nested and double-encoded JSON strings.
-- Protocol-aware decoders for Socket.IO, SignalR, GraphQL-WS, JSON-RPC, MessagePack, CBOR, gzip/deflate, plus schemaless binary Protobuf decoding.
-- Live filtering, /regex/flags search, match inversion, JSON field grouping, and vertical/horizontal split layouts.
-- Request ↔ Response correlation with live RTT (ms), JSON State Diffing (with RFC 6902 Patch export), and Smart Heartbeat Folding with RFC 6455 close-code diagnostics.
-- Duplicate connection detector and live metrics (msg/s, KB/s, 60s SVG sparkline, top events) in O(1) memory, plus a high-traffic circuit breaker.
-- Live Breakpoints & rewrite rules (60s TTL & auto-release), floating Client ↔ Server message simulator, unlimited favorites, and one-click replay.
-- Real-time traffic blocking (outgoing/incoming), manual ws:// and wss:// connections, system events simulation (close codes 1000–4999 & errors), and per-tab WebSocket Chaos fault injection.
-- One-click TypeScript / JSON Schema inference with drift alerts, plus auto-sanitized session export (.wsv.json / Markdown) and offline replay.
-- Locally bundled 4-language UI: Danish, English, German, and French.
+- Dedicated DevTools panel and toolbar popup for live WebSocket inspection across HTTP/HTTPS pages and iframes.
+- Disabled by default with an explicit Allowed Sites list and an isolated private control channel.
+- Interactive JSON object tree, formatted code viewer, and readable decoding for structured, compressed, and binary payloads.
+- Live filtering, regular-expression search, field-based message grouping, and flexible split layouts.
+- Automatic request-response pairing with latency tracking plus visual state diffing between messages.
+- Compact heartbeat folding, readable close-code explanations, live throughput charts, and duplicate connection warnings.
+- Live message breakpoints, temporary rewrite rules, floating message simulator, saved favorites, traffic blocking, and tab-scoped network fault simulation.
+- One-click schema and type generation with drift alerts, plus automatically redacted session exports for offline replay.
 
 How It Works:
-1. After installation, the extension stays OFF by default on all websites (fail-closed) to protect sensitive sessions.
-2. Click the toolbar icon, enable the extension, and add your development or staging hosts (e.g., localhost:3000 or *.staging.app) to "Allowed Sites".
-3. Reload the tab: the content script verifies the allowlist at document_start and establishes a private MessageChannel with the page-context WebSocket proxy.
-4. Open DevTools (F12) and select the "WebSocket Værktøj" tab to inspect all active, closed, and iframe connections along with buffered early messages.
-5. Explore frames in the JSON object tree or CodeMirror, track live RTT, diff JSON state transitions, and monitor connection health, sparkline metrics, and leak warnings.
-6. Use Live Breakpoints, rewrite rules, the floating simulator, favorites, traffic blocking, system events, or Chaos profiles to test client error handling locally.
-7. Export auto-redacted sessions (.wsv.json / Markdown) or infer TypeScript interfaces and JSON Schemas in one click; closing DevTools automatically resets breakpoints, chaos, and traffic blocks.
+1. After installation, the extension stays inactive on all websites until you turn it on.
+2. Open the toolbar popup, enable the extension, and add the development or staging host you want to inspect (for example, localhost:3000).
+3. Reload the tab so observation begins from the start of the page load.
+4. Open DevTools (F12) and select the "WebSocket Værktøj" tab to view active and closed connections along with their captured messages.
+5. Inspect, filter, diff, or simulate messages and network faults inside the panel; closing DevTools automatically resets active breakpoints, blocks, and fault profiles.
 
 Privacy & Security:
-WebSocket Værktøj is 100% local and open source (MIT). It uses zero external servers, zero tracking, zero ads, and zero telemetry — your WebSocket data never leaves your browser. Page access activates exclusively on hosts you explicitly approve in Allowed Sites, and only settings, saved favorites, and credential-sanitized host history are stored locally in browser storage. Full privacy policy and per-feature security proofs for all 21 features are published at https://websocket.masb.dk/privacy?lang=en and https://websocket.masb.dk/security?lang=en.
+WebSocket Værktøj runs 100% locally in your browser and is open source under the MIT license. It uses no external servers, no tracking, and no telemetry — your WebSocket traffic never leaves your machine. Page access runs exclusively on hosts you explicitly approve in Allowed Sites, and only local preferences, saved favorites, and sanitized host history are kept in browser storage. Full privacy policy and security documentation are available at https://websocket.masb.dk/privacy?lang=en and https://websocket.masb.dk/security?lang=en.
 ```

@@ -6,6 +6,10 @@ const copy = {
     "hero.title3": "direkte i DevTools",
     "hero.subtitle": "Dansk udviklerværktøj til realtidsovervågning, interaktivt JSON-objekttræ, gem/redigér/gensend af beskeder og øjeblikkelig trafikblokering.",
     "hero.ctaChrome": "Hent til Chrome & Edge",
+    "hero.ctaChromeOnly": "Hent til Google Chrome",
+    "hero.ctaEdge": "Hent til Microsoft Edge",
+    "hero.altEdge": "Bruger du Microsoft Edge? Hent i Edge Add-ons →",
+    "hero.altChrome": "Bruger du Google Chrome? Hent i Chrome Web Store →",
     "hero.ctaFeatures": "Se funktioner",
     "hero.meta1": "Ingen dataindsamling",
     "hero.meta2": "Dansk, Engelsk, Tysk & Fransk",
@@ -29,6 +33,8 @@ const copy = {
     "f6.desc": "Bygget med dansk som standardsprog samt fuld understøttelse af engelsk, tysk og fransk med automatisk genkendelse af browsersprog.",
     "install.heading": "Kom i gang på 30 sekunder",
     "install.subheading": "Virker i både Google Chrome og Microsoft Edge uden ekstra opsætning.",
+    "install.chromeStore": "Hent i Chrome Web Store",
+    "install.edgeStore": "Hent i Microsoft Edge Add-ons",
     "s1.title": "Installér udvidelsen",
     "s1.desc": "Tilføj WebSocket Værktøj fra Chrome Web Store eller Microsoft Edge Add-ons — eller indlæs dist/ upakket i udviklertilstand.",
     "s2.title": "Åbn DevTools (F12)",
@@ -47,6 +53,10 @@ const copy = {
     "hero.title3": "right inside DevTools",
     "hero.subtitle": "Danish developer tool for real-time monitoring, interactive JSON object trees, save/edit/resend messages, and instant traffic blocking.",
     "hero.ctaChrome": "Get for Chrome & Edge",
+    "hero.ctaChromeOnly": "Get for Google Chrome",
+    "hero.ctaEdge": "Get for Microsoft Edge",
+    "hero.altEdge": "Using Microsoft Edge? Get it on Edge Add-ons →",
+    "hero.altChrome": "Using Google Chrome? Get it on the Chrome Web Store →",
     "hero.ctaFeatures": "Explore features",
     "hero.meta1": "Zero data collection",
     "hero.meta2": "Danish, English, German & French",
@@ -70,6 +80,8 @@ const copy = {
     "f6.desc": "Danish by default with full support for English, German, and French plus automatic browser language detection.",
     "install.heading": "Up and running in 30 seconds",
     "install.subheading": "Works out of the box in both Google Chrome and Microsoft Edge.",
+    "install.chromeStore": "Get on Chrome Web Store",
+    "install.edgeStore": "Get on Microsoft Edge Add-ons",
     "s1.title": "Install the extension",
     "s1.desc": "Add WebSocket Værktøj from the Chrome Web Store or Microsoft Edge Add-ons — or load dist/ unpacked in Developer mode.",
     "s2.title": "Open DevTools (F12)",
@@ -88,6 +100,10 @@ const copy = {
     "hero.title3": "direkt in den DevTools",
     "hero.subtitle": "Entwicklerwerkzeug für Echtzeit-Überwachung, interaktiven JSON-Objektbaum, Speichern/Bearbeiten/Erneut-Senden von Nachrichten und sofortige Traffic-Blockierung.",
     "hero.ctaChrome": "Für Chrome & Edge holen",
+    "hero.ctaChromeOnly": "Für Google Chrome holen",
+    "hero.ctaEdge": "Für Microsoft Edge holen",
+    "hero.altEdge": "Nutzen Sie Microsoft Edge? In Edge Add-ons holen →",
+    "hero.altChrome": "Nutzen Sie Google Chrome? Im Chrome Web Store holen →",
     "hero.ctaFeatures": "Funktionen entdecken",
     "hero.meta1": "Keine Datenerfassung",
     "hero.meta2": "Dänisch, Englisch, Deutsch & Französisch",
@@ -111,6 +127,8 @@ const copy = {
     "f6.desc": "Standardmäßig auf Dänisch mit voller Unterstützung für Englisch, Deutsch und Französisch sowie automatischer Erkennung der Browsersprache.",
     "install.heading": "In 30 Sekunden startklar",
     "install.subheading": "Funktioniert direkt in Google Chrome und Microsoft Edge ohne zusätzliche Einrichtung.",
+    "install.chromeStore": "Im Chrome Web Store holen",
+    "install.edgeStore": "In Microsoft Edge Add-ons holen",
     "s1.title": "Erweiterung installieren",
     "s1.desc": "Installieren Sie WebSocket Værktøj aus dem Chrome Web Store oder den Microsoft Edge Add-ons — oder laden Sie dist/ entpackt im Entwicklermodus.",
     "s2.title": "DevTools öffnen (F12)",
@@ -129,6 +147,10 @@ const copy = {
     "hero.title3": "directement dans DevTools",
     "hero.subtitle": "Outil de développement pour la surveillance en temps réel, l'arbre d'objets JSON interactif, l'enregistrement/édition/renvoi de messages et le blocage instantané du trafic.",
     "hero.ctaChrome": "Obtenir pour Chrome & Edge",
+    "hero.ctaChromeOnly": "Obtenir pour Google Chrome",
+    "hero.ctaEdge": "Obtenir pour Microsoft Edge",
+    "hero.altEdge": "Vous utilisez Microsoft Edge ? Obtenir sur Edge Add-ons →",
+    "hero.altChrome": "Vous utilisez Google Chrome ? Obtenir sur le Chrome Web Store →",
     "hero.ctaFeatures": "Voir les fonctionnalités",
     "hero.meta1": "Aucune collecte de données",
     "hero.meta2": "Danois, Anglais, Allemand & Français",
@@ -152,6 +174,8 @@ const copy = {
     "f6.desc": "Danois par défaut avec prise en charge complète de l'anglais, de l'allemand et du français, plus détection automatique de la langue du navigateur.",
     "install.heading": "Opérationnel en 30 secondes",
     "install.subheading": "Fonctionne immédiatement dans Google Chrome et Microsoft Edge sans configuration supplémentaire.",
+    "install.chromeStore": "Obtenir sur le Chrome Web Store",
+    "install.edgeStore": "Obtenir sur Microsoft Edge Add-ons",
     "s1.title": "Installer l'extension",
     "s1.desc": "Ajoutez WebSocket Værktøj depuis le Chrome Web Store ou Microsoft Edge Add-ons — ou chargez dist/ décompressé en mode développeur.",
     "s2.title": "Ouvrir DevTools (F12)",
@@ -238,6 +262,74 @@ const demoCopy = {
     blockBtn: "Bloquer le trafic WebSocket",
   },
 };
+
+const STORE_URLS = {
+  chrome: "https://chromewebstore.google.com/detail/websocket-v%C3%A6rkt%C3%B8j/cipiaceaeolckldjgbajcmfmpnelljpn",
+  edge: "https://microsoftedge.microsoft.com/addons/detail/websocket-v%C3%A6rkt%C3%B8j/dajmkhkgmplkclhhfabhdpphehcdpnck",
+};
+
+function detectBrowser(nav) {
+  const n = nav || (typeof navigator !== "undefined" ? navigator : null);
+  if (!n) return "other";
+
+  const brands = n.userAgentData && Array.isArray(n.userAgentData.brands) ? n.userAgentData.brands : [];
+  if (brands.length > 0) {
+    if (brands.some((b) => typeof b.brand === "string" && /microsoft edge/i.test(b.brand))) {
+      return "edge";
+    }
+    if (brands.some((b) => typeof b.brand === "string" && /google chrome/i.test(b.brand))) {
+      return "chrome";
+    }
+  }
+
+  const ua = typeof n.userAgent === "string" ? n.userAgent : "";
+  if (/\bEdg(?:A|iOS|e)?\//i.test(ua)) return "edge";
+  if (/\b(?:Chrome|CriOS)\//i.test(ua)) return "chrome";
+  return "other";
+}
+
+function applyStoreLinks(lang) {
+  const browser = detectBrowser();
+  const dict = copy[lang] || copy.da;
+  const heroCta = document.getElementById("hero-store-cta");
+  const altLink = document.getElementById("hero-alt-store-link");
+  const chromeBtn = document.getElementById("install-chrome-btn");
+  const edgeBtn = document.getElementById("install-edge-btn");
+
+  if (heroCta) {
+    if (browser === "edge") {
+      heroCta.href = STORE_URLS.edge;
+      heroCta.setAttribute("data-i18n", "hero.ctaEdge");
+      heroCta.textContent = dict["hero.ctaEdge"];
+    } else if (browser === "chrome") {
+      heroCta.href = STORE_URLS.chrome;
+      heroCta.setAttribute("data-i18n", "hero.ctaChromeOnly");
+      heroCta.textContent = dict["hero.ctaChromeOnly"];
+    } else {
+      heroCta.href = STORE_URLS.chrome;
+      heroCta.setAttribute("data-i18n", "hero.ctaChrome");
+      heroCta.textContent = dict["hero.ctaChrome"];
+    }
+  }
+
+  if (altLink) {
+    if (browser === "edge") {
+      altLink.href = STORE_URLS.chrome;
+      altLink.setAttribute("data-i18n", "hero.altChrome");
+      altLink.textContent = dict["hero.altChrome"];
+    } else {
+      altLink.href = STORE_URLS.edge;
+      altLink.setAttribute("data-i18n", "hero.altEdge");
+      altLink.textContent = dict["hero.altEdge"];
+    }
+  }
+
+  if (chromeBtn && edgeBtn) {
+    const edgePrimary = browser === "edge";
+    chromeBtn.className = edgePrimary ? "btn btn-secondary" : "btn btn-primary";
+    edgeBtn.className = edgePrimary ? "btn btn-primary" : "btn btn-secondary";
+  }
+}
 
 let currentLang = "da";
 let currentTab = "object";
@@ -348,9 +440,11 @@ if (window.SiteI18n) {
     meta: pageMeta,
     onChange(lang) {
       currentLang = lang;
+      applyStoreLinks(lang);
       renderDemo();
     },
   });
 } else {
+  applyStoreLinks(currentLang);
   renderDemo();
 }

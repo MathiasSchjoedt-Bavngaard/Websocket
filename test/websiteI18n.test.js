@@ -181,3 +181,67 @@ test("security.html contains comprehensive 2000+ word v2.9.0 security audit in a
     assert.ok(match[1].includes("/browser-parity"), `security.html [${lang}] should link to /browser-parity`);
   }
 });
+
+test("app.js detects Edge and Chrome and maps to the published store URLs", async () => {
+  const appJs = await readFile(new URL("../website/app.js", import.meta.url), "utf8");
+  const sandbox = {
+    document: {
+      querySelectorAll: () => [],
+      getElementById: () => null,
+    },
+    window: {},
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(`${appJs}\nthis.__detectBrowser = detectBrowser; this.__STORE_URLS = STORE_URLS;`, sandbox);
+
+  assert.equal(
+    sandbox.__STORE_URLS.edge,
+    "https://microsoftedge.microsoft.com/addons/detail/websocket-v%C3%A6rkt%C3%B8j/dajmkhkgmplkclhhfabhdpphehcdpnck",
+  );
+  assert.equal(
+    sandbox.__STORE_URLS.chrome,
+    "https://chromewebstore.google.com/detail/websocket-v%C3%A6rkt%C3%B8j/cipiaceaeolckldjgbajcmfmpnelljpn",
+  );
+
+  // Edge via User-Agent Client Hints
+  assert.equal(
+    sandbox.__detectBrowser({
+      userAgentData: { brands: [{ brand: "Chromium" }, { brand: "Microsoft Edge" }] },
+      userAgent: "Mozilla/5.0 Chrome/130.0.0.0",
+    }),
+    "edge",
+  );
+  // Edge via User-Agent string (desktop & mobile)
+  assert.equal(
+    sandbox.__detectBrowser({
+      userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0",
+    }),
+    "edge",
+  );
+  assert.equal(
+    sandbox.__detectBrowser({ userAgent: "Mozilla/5.0 Mobile Safari/537.36 EdgA/130.0.0.0" }),
+    "edge",
+  );
+
+  // Chrome via User-Agent Client Hints & UA string
+  assert.equal(
+    sandbox.__detectBrowser({
+      userAgentData: { brands: [{ brand: "Chromium" }, { brand: "Google Chrome" }] },
+    }),
+    "chrome",
+  );
+  assert.equal(
+    sandbox.__detectBrowser({
+      userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36",
+    }),
+    "chrome",
+  );
+
+  // Non-Chromium browser fallback
+  assert.equal(
+    sandbox.__detectBrowser({
+      userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:130.0) Gecko/20100101 Firefox/130.0",
+    }),
+    "other",
+  );
+});
